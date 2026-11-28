@@ -95,7 +95,8 @@ return {
     TG:InitUI()
     local window = TG.UI.State.smalls[2]
     env.eq(window.title.value, "Step 1")
-    env.eq(string.find(window.rows[1].text.value, "Collect:", 1, true) ~= nil, true)
+    env.eq(string.find(window.rows[1].text.value, "Kill boars", 1, true) ~= nil, true)
+    env.eq(window.rows[1].el.tag, "collect")
     env.eq(window.rows[2]:IsShown(), false)
     env.eq(window.title.color[1], 0.55)
     env.eq(window.title.color[2], 0.66)
@@ -216,6 +217,25 @@ return {
     env.eq(TG.db.frame.minimized, true)
     env.eq(main:GetHeight(), 40)
     env.eq(main.scroll:IsShown(), false)
+  end,
+
+  test_trackable_bullet_row_shows_checkbox = function()
+    local TG = fresh()
+    withGuide(TG)
+    TG.IsElementTrackable = function()
+      return true
+    end
+    TG.UI.Icons.forElement = function()
+      return "Interface\\GossipFrame\\GossipGossipIcon"
+    end
+    TG.UI.Icons.isBullet = function()
+      return true
+    end
+    TG.currentGuide.steps[2].elements = { { t = "text", text = "Talk to Einris Brightspear" } }
+    TG:InitUI()
+    local row = TG.UI.State.smalls[1].rows[1]
+    env.eq(row.check:IsShown(), true)
+    env.eq(row.itemIcon.path, "Interface\\GossipFrame\\GossipGossipIcon")
   end,
 
   test_checkbox_click_marks_manual_done = function()

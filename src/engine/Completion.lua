@@ -152,9 +152,14 @@ function TG:DetectElementDone(el)
       end
     end
     if itemId then
+      if self:QuestStarterAcceptedForItem(itemId) then
+        return true
+      end
       return self:GetItemCount(itemId) >= count
     end
     return nil
+  elseif tag == "zone" or tag == "subzone" then
+    return self:ZoneElementDone(el)
   elseif tag == "itemcount" then
     return self:IsItemCountConditionMet(el)
   elseif tag == "xp" then
@@ -208,6 +213,19 @@ end
 function TG:IsStepComplete(step)
   if not step then
     return false
+  end
+  local elements = step.elements or {}
+  if table.getn(elements) > 0 then
+    local allManual = true
+    for _, el in ipairs(elements) do
+      if not el._tgManualDone then
+        allManual = false
+        break
+      end
+    end
+    if allManual then
+      return true
+    end
   end
   local hasManual = self:StepHasManualAction(step)
   if hasManual and not self:StepManualActionsSatisfied(step) then

@@ -104,6 +104,22 @@ return {
     env.eq(TG.UI.Text.element(el), "Rabid Thistle Bear slain (0/20)")
   end,
 
+  test_manual_done_objective_shows_full_progress = function()
+    local TG = fresh()
+    TG.GetObjectiveItemProgress = function()
+      return 0, 6
+    end
+    local el = {
+      t = "cmd",
+      tag = "complete",
+      args = { "1138", "1" },
+      objectiveText = "Fine Crab Chunks (6)",
+    }
+    env.eq(TG.UI.Text.element(el), "Fine Crab Chunks (0/6)")
+    el._tgManualDone = true
+    env.eq(TG.UI.Text.element(el), "Fine Crab Chunks (6/6)")
+  end,
+
   test_complete_item_objective_shows_bag_progress = function()
     local TG = fresh()
     TG.GetObjectiveItemProgress = function()
@@ -183,6 +199,28 @@ return {
     env.eq(entries[1].bulletIcon, true)
     env.eq(entries[2].child, true)
     env.eq(entries[3].child, true)
+  end,
+
+  test_text_and_following_command_share_one_row = function()
+    local TG = fresh()
+    TG.IsElementTrackable = function(_, el)
+      return el.t == "cmd" and el.tag == "collect"
+    end
+    TG.IsElementDone = function()
+      return false
+    end
+    local collect = { t = "cmd", tag = "collect", args = { "769", "10" } }
+    local step = {
+      elements = {
+        { t = "text", text = "Kill boars." },
+        collect,
+      },
+    }
+    local entries = TG.UI.Text.entries(step)
+    env.eq(table.getn(entries), 1)
+    env.eq(entries[1].text, "Kill boars.")
+    env.eq(entries[1].el, collect)
+    env.eq(entries[1].state, false)
   end,
 
   test_automation_only_steps_get_a_label = function()
