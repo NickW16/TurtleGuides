@@ -21,8 +21,10 @@ function TG.cleanRxpColors(s)
   s = string.gsub(s, "|cRXP_ENEMY_", "|cffff0000")
   s = string.gsub(s, "|cRXP_WARN_", "|cffffff00")
   s = string.gsub(s, "|cRXP_LOG_", "|cff00ccff")
-  s = string.gsub(s, "|cRXP_ITEM_", "|cffffd100")
-  s = string.gsub(s, "|cRXP_LOOT_", "|cffffd100")
+  local ui = _G.TurtleGuides and _G.TurtleGuides.UI
+  local itemHex = (ui and ui.Theme and ui.Theme.hex and ui.Theme.hex.item) or "ffffd100"
+  s = string.gsub(s, "|cRXP_ITEM_", "|c" .. itemHex)
+  s = string.gsub(s, "|cRXP_LOOT_", "|c" .. itemHex)
   s = string.gsub(s, "|cRXP_%w+_", "")
   s = string.gsub(s, "|T.-|t", "")
   return s

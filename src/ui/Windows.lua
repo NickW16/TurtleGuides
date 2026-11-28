@@ -4,8 +4,9 @@ local State = TG.UI.State
 local Text = TG.UI.Text
 
 local DOT = "Interface\\Buttons\\WHITE8X8"
-local CHECK_ON = { 0.85, 0.75, 0.40 }
-local CHECK_OFF = { 0.35, 0.35, 0.37 }
+local Theme = TG.UI.Theme
+local CHECK_ON = Theme.check.onFill
+local CHECK_OFF = Theme.check.offBorder
 local CLASS_ICONS = "Interface\\Glues\\CharacterCreate\\UI-CharacterCreate-Classes"
 local CLASS_ICON_COORDS = {
   WARRIOR = { 0, 0.25, 0, 0.25 },
@@ -52,8 +53,13 @@ local function panel(frame, alpha)
     edgeSize = 1,
     insets = { left = 1, right = 1, top = 1, bottom = 1 },
   })
-  frame:SetBackdropColor(0.06, 0.06, 0.06, alpha or 0.90)
-  frame:SetBackdropBorderColor(0.40, 0.36, 0.30, 0.90)
+  frame:SetBackdropColor(
+    Theme.panel.bgMain[1],
+    Theme.panel.bgMain[2],
+    Theme.panel.bgMain[3],
+    alpha or Theme.panel.bgMain[4]
+  )
+  frame:SetBackdropBorderColor(unpack(Theme.panel.windowBorder))
 end
 
 local function stepContentWidth(main)
@@ -64,6 +70,7 @@ end
 local function makeRow(parent, size)
   local row = CreateFrame("Frame", nil, parent)
   row.size = size or BODY_SIZE
+  row.headerSize = math.max(8, row.size - 1)
   row:SetHeight(Text.size(row.size) + 4)
   local text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   Text.register(text, row.size)
@@ -98,14 +105,14 @@ local function makeRow(parent, size)
   headerLine:SetHeight(1)
   headerLine:SetPoint("TOPLEFT", row, "TOPLEFT", 0, 0)
   headerLine:SetPoint("TOPRIGHT", row, "TOPRIGHT", 0, 0)
-  headerLine:SetVertexColor(0.85, 0.85, 0.88, 0.15)
+  headerLine:SetVertexColor(unpack(Theme.panel.headerLine))
   headerLine:Hide()
   row.headerLine = headerLine
   local stepNum = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   Text.register(stepNum, 9)
   stepNum:SetJustifyH("RIGHT")
   stepNum:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -2, 1)
-  stepNum:SetTextColor(0.65, 0.65, 0.70)
+  stepNum:SetTextColor(unpack(Theme.text.stepNum))
   stepNum:Hide()
   row.stepNum = stepNum
   local check = CreateFrame("Button", nil, row)
@@ -192,6 +199,7 @@ local function renderRow(
   else
     x = 12
   end
+  local renderSize = isHeader and (row.headerSize or row.size) or row.size
   local textWidth = math.max(20, width - x - 1 - (stepNum and 18 or 0))
   local anchors = {}
   if contentIcons and not isHeader then
@@ -211,14 +219,14 @@ local function renderRow(
       return left.finish < right.finish
     end)
   end
-  local iconSize = Text.size(row.size)
+  local iconSize = Text.size(renderSize)
   local iconPad = 3
   local displayText = text or ""
   for index = table.getn(anchors), 1, -1 do
     local anchor = anchors[index]
     displayText = string.sub(displayText, 1, anchor) .. ICON_MARKER .. "      " .. string.sub(displayText, anchor + 1)
   end
-  local wrapped, lines = Text.wrap(displayText, textWidth, row.size)
+  local wrapped, lines = Text.wrap(displayText, textWidth, renderSize)
   local placements = {}
   local search = 1
   for _ = 1, table.getn(anchors) do
@@ -240,17 +248,18 @@ local function renderRow(
     search = finish + 1
   end
   local finalText = string.gsub(wrapped, ICON_MARKER, "")
+  Text.applyFont(row.text, renderSize)
   row.text:SetWidth(textWidth)
   row.text:SetText(finalText)
   row.text:ClearAllPoints()
   row.text:SetPoint("TOPLEFT", row, "TOPLEFT", x, -1 - topPad)
   local measured = (row.text.GetStringHeight and row.text:GetStringHeight()) or 0
-  local lineStep = lines > 0 and (measured / lines) or Text.lineHeight(row.size)
+  local lineStep = lines > 0 and (measured / lines) or Text.lineHeight(renderSize)
   for _, placement in ipairs(placements) do
     placement.x = x + Text.width(placement.prefix, row.size) - 1
     placement.y = -(topPad + (placement.line - 1) * lineStep)
   end
-  local height = math.max(measured + 2 + topPad, lines * Text.lineHeight(row.size) + topPad)
+  local height = math.max(measured + 2 + topPad, lines * Text.lineHeight(renderSize) + topPad)
   if isHeader then
     row.icon:Hide()
     row.itemIcon:Hide()
@@ -263,7 +272,7 @@ local function renderRow(
     row.headerLine:SetPoint("TOPLEFT", row, "TOPLEFT", 0, 0)
     row.headerLine:SetPoint("TOPRIGHT", row, "TOPRIGHT", 0, 0)
     row.headerLine:Show()
-    row.text:SetTextColor(0.58, 0.58, 0.62)
+    row.text:SetTextColor(unpack(Theme.text.bodyFaint))
     row.text:SetAlpha(0.90)
     return height
   end
@@ -276,7 +285,7 @@ local function renderRow(
   else
     row.headerLine:Hide()
   end
-  row.text:SetTextColor(0.90, 0.90, 0.90)
+  row.text:SetTextColor(unpack(Theme.text.body))
   row.text:SetAlpha(1.00)
   local pool = row.contentIcons
   local holders = row.contentIconHolders
@@ -289,7 +298,7 @@ local function renderRow(
     texture:SetWidth(iconSize)
     texture:SetHeight(iconSize)
     texture:SetTexture(texturePath)
-    texture:SetVertexColor(1.00, 1.00, 1.00, 1.00)
+    texture:SetVertexColor(unpack(Theme.text.white))
     texture:SetPoint("TOPLEFT", holder, "TOPLEFT", iconPad, -iconPad)
     texture:Show()
     holder:Show()
@@ -319,7 +328,7 @@ local function renderRow(
     if icon then
       row.itemIcon:Show()
       row.itemIcon:SetTexture(icon)
-      row.itemIcon:SetVertexColor(1.00, 1.00, 1.00, 1.00)
+      row.itemIcon:SetVertexColor(unpack(Theme.text.white))
       row.itemIcon:ClearAllPoints()
       row.itemIcon:SetPoint("TOPLEFT", row, "TOPLEFT", 10, -1 - topPad)
     else
@@ -330,7 +339,7 @@ local function renderRow(
       row.icon:ClearAllPoints()
       row.icon:SetPoint("TOPLEFT", row, "TOPLEFT", 13, -5 - topPad)
       row.icon:SetTexture(DOT)
-      row.icon:SetVertexColor(0.60, 0.60, 0.60, 0.80)
+      row.icon:SetVertexColor(unpack(Theme.control.rowBullet))
     end
     return height
   end
@@ -364,19 +373,19 @@ local function renderRow(
     row.check:ClearAllPoints()
     row.check:SetPoint("TOPLEFT", row, "TOPLEFT", 3, -1 - topPad)
     if state == true then
-      row.check:SetBackdropColor(0.20, 0.28, 0.20, 1)
+      row.check:SetBackdropColor(unpack(Theme.check.onBg))
       row.check:SetBackdropBorderColor(CHECK_ON[1], CHECK_ON[2], CHECK_ON[3], 1)
       row.check.fill:SetVertexColor(CHECK_ON[1], CHECK_ON[2], CHECK_ON[3], 1)
       row.check.fill:Show()
-      row.text:SetTextColor(0.55, 0.90, 0.55)
+      row.text:SetTextColor(unpack(Theme.text.completed))
     else
-      row.check:SetBackdropColor(0.10, 0.10, 0.10, 1)
+      row.check:SetBackdropColor(unpack(Theme.check.offBg))
       row.check:SetBackdropBorderColor(CHECK_OFF[1], CHECK_OFF[2], CHECK_OFF[3], 1)
       row.check.fill:Hide()
       if state == false then
-        row.text:SetTextColor(0.90, 0.90, 0.90)
+        row.text:SetTextColor(unpack(Theme.text.body))
       else
-        row.text:SetTextColor(0.65, 0.65, 0.65)
+        row.text:SetTextColor(unpack(Theme.text.bodyDim))
       end
     end
   else
@@ -387,7 +396,7 @@ local function renderRow(
     row.icon:ClearAllPoints()
     row.icon:SetPoint("TOPLEFT", row, "TOPLEFT", 7, -5 - topPad)
     row.icon:SetTexture(DOT)
-    row.icon:SetVertexColor(0.60, 0.60, 0.60, 0.80)
+    row.icon:SetVertexColor(unpack(Theme.control.rowBullet))
   end
   return height
 end
@@ -405,10 +414,11 @@ local function makeSmallWindow(index)
   borderMask:SetPoint("BOTTOMLEFT", plaque, "BOTTOMLEFT", 1, 1)
   borderMask:SetPoint("BOTTOMRIGHT", plaque, "BOTTOMRIGHT", -1, 1)
   borderMask:SetHeight(1)
-  borderMask:SetVertexColor(0.05, 0.07, 0.11, 1.00)
+  borderMask:SetVertexColor(unpack(Theme.panel.borderMask))
+  plaque.borderMask = borderMask
   local title = plaque:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   title:SetPoint("LEFT", plaque, "LEFT", 8, 0)
-  title:SetTextColor(0.85, 0.85, 0.88)
+  Theme:Bind(title, "SetTextColor", Theme.text.heading)
   Text.register(title, BODY_SIZE)
   frame.title = title
   frame.plaque = plaque
@@ -423,9 +433,9 @@ end
 local function updateSmallWindow(frame, title, entries, width, dim)
   frame.title:SetText(title)
   if dim then
-    frame.title:SetTextColor(0.55, 0.66, 0.82)
+    frame.title:SetTextColor(unpack(Theme.text.headerActive))
   else
-    frame.title:SetTextColor(0.85, 0.85, 0.88)
+    frame.title:SetTextColor(unpack(Theme.text.heading))
   end
   frame.plaque:SetWidth(Text.width(title, BODY_SIZE) + 18)
   local y = -10
@@ -469,15 +479,29 @@ local function iconButton(parent, texture, label, onClick, size)
   local button = CreateFrame("Button", nil, parent)
   button:SetWidth(size or 14)
   button:SetHeight(size or 14)
+  button:SetBackdrop({
+    bgFile = DOT,
+    edgeFile = DOT,
+    tile = true,
+    tileSize = 4,
+    edgeSize = 1,
+    insets = { left = 1, right = 1, top = 1, bottom = 1 },
+  })
+  Theme:Bind(button, "SetBackdropColor", Theme.panel.inputBgSolid)
+  Theme:Bind(button, "SetBackdropBorderColor", Theme.panel.buttonBorder)
   button:SetNormalTexture(texture)
   button:SetPushedTexture(texture)
   local icon = button.GetNormalTexture and button:GetNormalTexture() or nil
   if icon and icon.SetVertexColor then
-    icon:SetVertexColor(0.82, 0.82, 0.82, 1.00)
+    if Theme.Bind then
+      Theme:Bind(icon, "SetVertexColor", Theme.accent)
+    else
+      icon:SetVertexColor(unpack(Theme.accent))
+    end
   end
   button:SetScript("OnEnter", function()
     if icon and icon.SetVertexColor then
-      icon:SetVertexColor(1.00, 1.00, 1.00, 1.00)
+      icon:SetVertexColor(unpack(Theme.accent))
     end
     if not GameTooltip then
       return
@@ -488,7 +512,7 @@ local function iconButton(parent, texture, label, onClick, size)
   end)
   button:SetScript("OnLeave", function()
     if icon and icon.SetVertexColor then
-      icon:SetVertexColor(0.82, 0.82, 0.82, 1.00)
+      icon:SetVertexColor(unpack(Theme.accent))
     end
     if GameTooltip then
       GameTooltip:Hide()
@@ -517,7 +541,7 @@ local function applyMinimizeVisual(main, minimized)
     main.minimizeBtn:SetPushedTexture(texture)
     local icon = main.minimizeBtn.GetNormalTexture and main.minimizeBtn:GetNormalTexture() or nil
     if icon and icon.SetVertexColor then
-      icon:SetVertexColor(0.82, 0.82, 0.82, 1.00)
+      icon:SetVertexColor(unpack(Theme.accent))
     end
   end
 end
@@ -603,7 +627,7 @@ function TG:InitUI()
   topbar:SetPoint("TOPLEFT", main, "TOPLEFT", 1, -1)
   topbar:SetPoint("TOPRIGHT", main, "TOPRIGHT", -1, -1)
   topbar:SetHeight(24)
-  topbar:SetVertexColor(0.92, 0.90, 0.86, 1.00)
+  topbar:SetVertexColor(unpack(Theme.panel.topbar))
   main.topbar = topbar
 
   local topbarLine = main:CreateTexture(nil, "ARTWORK")
@@ -611,7 +635,8 @@ function TG:InitUI()
   topbarLine:SetPoint("TOPLEFT", main, "TOPLEFT", 1, -25)
   topbarLine:SetPoint("TOPRIGHT", main, "TOPRIGHT", -1, -25)
   topbarLine:SetHeight(1)
-  topbarLine:SetVertexColor(0.85, 0.85, 0.88, 0.08)
+  topbarLine:SetVertexColor(unpack(Theme.panel.topbarLine))
+  main.topbarLine = topbarLine
 
   local classBtn = CreateFrame("Frame", nil, main)
   classBtn:SetWidth(28)
@@ -644,7 +669,7 @@ function TG:InitUI()
   title:SetPoint("RIGHT", main, "RIGHT", -24, 0)
   title:SetJustifyH("LEFT")
   title:SetText("TurtleGuide")
-  title:SetTextColor(0.90, 0.90, 0.92)
+  Theme:Bind(title, "SetTextColor", Theme.text.heading)
   Text.register(title, 12)
   main.title = title
 
@@ -679,12 +704,13 @@ function TG:InitUI()
   footer:SetPoint("BOTTOMLEFT", main, "BOTTOMLEFT", 1, 1)
   footer:SetPoint("BOTTOMRIGHT", main, "BOTTOMRIGHT", -1, 1)
   footer:SetHeight(16)
-  footer:SetVertexColor(0.92, 0.90, 0.86, 1.00)
+  footer:SetVertexColor(unpack(Theme.panel.footer))
+  main.footer = footer
 
   local progress = main:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   progress:SetPoint("BOTTOMLEFT", main, "BOTTOMLEFT", 6, 3)
   progress:SetText("")
-  progress:SetTextColor(0.85, 0.85, 0.88)
+  progress:SetTextColor(unpack(Theme.text.progress))
   Text.register(progress, BODY_SIZE)
   main.progress = progress
 
@@ -693,7 +719,7 @@ function TG:InitUI()
   guideName:SetPoint("RIGHT", main, "RIGHT", -54, 0)
   guideName:SetJustifyH("LEFT")
   guideName:SetText("")
-  guideName:SetTextColor(0.75, 0.75, 0.75)
+  guideName:SetTextColor(unpack(Theme.text.guideName))
   Text.register(guideName, BODY_SIZE)
   main.guideName = guideName
 
@@ -717,14 +743,15 @@ function TG:InitUI()
   local settingsIcon = settingsBtn:CreateTexture(nil, "ARTWORK")
   settingsIcon:SetAllPoints(settingsBtn)
   settingsIcon:SetTexture("Interface\\AddOns\\TurtleGuides\\Media\\Cog_Filled")
-  settingsIcon:SetVertexColor(0.85, 0.75, 0.40)
+  settingsIcon:SetVertexColor(unpack(Theme.accent))
+  main.settingsIcon = settingsIcon
   settingsBtn:SetScript("OnClick", function()
     if TG.ShowGuidePicker then
       TG:ShowGuidePicker()
     end
   end)
   settingsBtn:SetScript("OnEnter", function()
-    settingsIcon:SetVertexColor(1.00, 0.92, 0.55)
+    settingsIcon:SetVertexColor(unpack(Theme.accent))
     if GameTooltip then
       GameTooltip:SetOwner(settingsBtn, "ANCHOR_RIGHT")
       GameTooltip:SetText("Guides")
@@ -732,7 +759,7 @@ function TG:InitUI()
     end
   end)
   settingsBtn:SetScript("OnLeave", function()
-    settingsIcon:SetVertexColor(0.85, 0.75, 0.40)
+    settingsIcon:SetVertexColor(unpack(Theme.accent))
     if GameTooltip then
       GameTooltip:Hide()
     end
@@ -750,17 +777,17 @@ function TG:InitUI()
     row:SetWidth(8 - i)
     row:SetHeight(1)
     row:SetPoint("BOTTOMRIGHT", resizer, "BOTTOMRIGHT", 0, i)
-    row:SetVertexColor(0.72, 0.72, 0.76, 0.55)
+    row:SetVertexColor(unpack(Theme.menu.row))
     table.insert(resizer.pixels, row)
   end
   resizer:SetScript("OnEnter", function()
     for _, pixel in ipairs(resizer.pixels) do
-      pixel:SetVertexColor(0.90, 0.90, 0.92, 0.85)
+      pixel:SetVertexColor(unpack(Theme.menu.dot))
     end
   end)
   resizer:SetScript("OnLeave", function()
     for _, pixel in ipairs(resizer.pixels) do
-      pixel:SetVertexColor(0.72, 0.72, 0.76, 0.55)
+      pixel:SetVertexColor(unpack(Theme.menu.dotAlt))
     end
   end)
   resizer:RegisterForDrag("LeftButton")
@@ -835,7 +862,104 @@ function TG:ToggleUI()
   end
 end
 
-function TG:ApplyTheme() end
+local function applyBackdrop(frame, bg, border)
+  if frame and frame.SetBackdropColor and bg then
+    frame:SetBackdropColor(unpack(bg))
+  end
+  if frame and frame.SetBackdropBorderColor and border then
+    frame:SetBackdropBorderColor(unpack(border))
+  end
+end
+
+local function applyTextColor(fs, color)
+  if fs and fs.SetTextColor and color then
+    fs:SetTextColor(unpack(color))
+  end
+end
+
+local function applyVertex(tex, color)
+  if tex and tex.SetVertexColor and color then
+    tex:SetVertexColor(unpack(color))
+  end
+end
+
+function TG:RefreshTheme()
+  local main = State.main
+  if main then
+    applyBackdrop(main, Theme.panel.bgMain, Theme.panel.windowBorder)
+    applyVertex(main.headerLine, Theme.panel.headerLine)
+    applyTextColor(main.title, Theme.text.heading)
+    applyVertex(main.topbar, Theme.panel.topbar)
+    applyVertex(main.topbarLine, Theme.panel.topbarLine)
+    applyVertex(main.footer, Theme.panel.footer)
+    applyTextColor(main.progress, Theme.text.progress)
+    applyTextColor(main.guideName, Theme.text.guideName)
+    applyVertex(main.settingsIcon, Theme.accent)
+    applyVertex(main.borderMask, Theme.panel.borderMask)
+  end
+  for _, small in ipairs(State.smalls or {}) do
+    if small then
+      applyBackdrop(small, Theme.panel.bgMain, Theme.panel.windowBorder)
+      applyTextColor(small.title, Theme.text.heading)
+      if small.plaque then
+        applyBackdrop(small.plaque, Theme.panel.bgMain, Theme.panel.windowBorder)
+        applyVertex(small.plaque.borderMask, Theme.panel.borderMask)
+      end
+    end
+  end
+  local picker = State.picker
+  if picker then
+    applyBackdrop(picker, Theme.panel.bg, Theme.panel.windowBorder)
+    applyTextColor(picker.title, Theme.text.title)
+    applyVertex(picker.topbar, Theme.panel.topbar)
+    applyVertex(picker.topbarLine, Theme.panel.topbarLine)
+    applyVertex(picker.footerBg, Theme.panel.footer)
+    applyVertex(picker.footerLine, Theme.panel.footerLine)
+    applyTextColor(picker.version, Theme.text.muted)
+    if picker.fieldBox then
+      applyBackdrop(picker.fieldBox, Theme.panel.inputBg, nil)
+    end
+    if picker.search and picker.search.SetTextColor then
+      picker.search:SetTextColor(unpack(Theme.text.input))
+    end
+    applyTextColor(picker.placeholder, Theme.text.placeholder)
+    for _, tab in ipairs(picker.viewTabs or {}) do
+      local color = tab.view == picker._view and Theme.accent or Theme.text.muted
+      applyTextColor(tab.text, color)
+    end
+  end
+  local settings = State.settings
+  if settings then
+    applyBackdrop(settings, nil, nil)
+  end
+  if self.RefreshFonts then
+    self:RefreshFonts()
+  end
+  if self.RefreshSettings then
+    self:RefreshSettings()
+  end
+  if self.RefreshGuidePicker then
+    self:RefreshGuidePicker()
+  end
+  if self.UpdateUI then
+    self:UpdateUI()
+  end
+end
+
+if Theme and Theme.OnChange then
+  Theme:OnChange(function()
+    if TG.RefreshTheme then
+      TG:RefreshTheme()
+    end
+  end)
+end
+
+function TG:ApplyTheme()
+  if Theme and Theme.ApplyFromDB then
+    Theme:ApplyFromDB()
+  end
+  self:RefreshTheme()
+end
 
 function TG:RefreshFonts()
   Text.refresh()

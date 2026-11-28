@@ -1,5 +1,6 @@
 -- minimap button
 local TG = _G.TurtleGuides
+local Theme = TG.UI.Theme
 local button
 
 function TG:InitMinimap()
@@ -35,22 +36,29 @@ function TG:InitMinimap()
   end)
   button:SetScript("OnEnter", function()
     GameTooltip:SetOwner(this, "ANCHOR_LEFT")
-    GameTooltip:AddLine("|cffffd100TurtleGuides|r")
+    local muted = Theme.text.minimapMuted
+    local white = Theme.text.white
+    GameTooltip:AddLine("|c" .. Theme.hex.title .. "TurtleGuides|r")
     if TG.currentGuide then
-      GameTooltip:AddLine((TG.currentGuide.group or "") .. " - " .. (TG.currentGuide.name or ""), 1, 1, 1)
+      GameTooltip:AddLine(
+        (TG.currentGuide.group or "") .. " - " .. (TG.currentGuide.name or ""),
+        white[1],
+        white[2],
+        white[3]
+      )
       GameTooltip:AddLine(
         "Step " .. (TG.currentStepIndex or 1) .. " / " .. table.getn(TG.currentGuide.steps or {}),
-        0.7,
-        0.7,
-        0.7
+        muted[1],
+        muted[2],
+        muted[3]
       )
     else
-      GameTooltip:AddLine("No guide selected", 0.7, 0.7, 0.7)
+      GameTooltip:AddLine("No guide selected", muted[1], muted[2], muted[3])
     end
     GameTooltip:AddLine(" ")
-    GameTooltip:AddLine("|cffffffffLeft-click:|r Toggle window", 1, 1, 1)
-    GameTooltip:AddLine("|cffffffffRight-click:|r Settings", 1, 1, 1)
-    GameTooltip:AddLine("|cffffffffDrag:|r Move button", 1, 1, 1)
+    GameTooltip:AddLine("|c" .. Theme.hex.white .. "Left-click:|r Toggle window", white[1], white[2], white[3])
+    GameTooltip:AddLine("|c" .. Theme.hex.white .. "Right-click:|r Settings", white[1], white[2], white[3])
+    GameTooltip:AddLine("|c" .. Theme.hex.white .. "Drag:|r Move button", white[1], white[2], white[3])
     GameTooltip:Show()
   end)
   button:SetScript("OnLeave", function()

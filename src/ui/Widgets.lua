@@ -3,6 +3,7 @@ local TG = _G.TurtleGuides
 local Widgets = {}
 TG.UI = TG.UI or {}
 TG.UI.Widgets = Widgets
+local Theme = TG.UI.Theme
 
 function Widgets.makeCheck(parent, label, x, y, get, set)
   local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
@@ -42,7 +43,7 @@ function Widgets.makeSlider(parent, label, x, y, minVal, maxVal, step, get, set)
   slider:SetMinMaxValues(minVal, maxVal)
   slider:SetValueStep(step)
   slider:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8" })
-  slider:SetBackdropColor(0.12, 0.14, 0.18, 0.90)
+  slider:SetBackdropColor(unpack(Theme.control.sliderBg))
   local thumb = slider:CreateTexture(nil, "OVERLAY")
   thumb:SetTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
   thumb:SetWidth(22)

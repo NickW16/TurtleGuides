@@ -101,7 +101,7 @@ return {
     env.eq(window.title.color[1], 0.55)
     env.eq(window.title.color[2], 0.66)
     env.eq(window.title.color[3], 0.82)
-    env.eq(TG.UI.State.smalls[1].title.color[1], 0.85)
+    env.eq(TG.UI.State.smalls[1].title.color[1], 0.99)
   end,
 
   test_class_icon_uses_vanilla_sheet = function()
