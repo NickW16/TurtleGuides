@@ -4,6 +4,18 @@ local Icons = {}
 TG.UI = TG.UI or {}
 TG.UI.Icons = Icons
 
+-- guide text uses the classic gold item code (from cleanRxpColors) while
+-- Text.display wraps bare names with the active theme item color; match both
+local function iconPatterns()
+  local theme = TG.UI and TG.UI.Theme
+  local itemHex = (theme and theme.hex and theme.hex.item) or "ffffd100"
+  local patterns = { "%[([^]]+)%]", "|cRXP_LOOT_([^|]+)|r", "|cRXP_ITEM_([^|]+)|r", "|cffffd100([^|]+)|r" }
+  if itemHex ~= "ffffd100" then
+    table.insert(patterns, "|c" .. itemHex .. "([^|]+)|r")
+  end
+  return patterns
+end
+
 local SIZE = 10
 local AVAILABLE_ICON = "Interface\\GossipFrame\\AvailableQuestIcon"
 local ACTIVE_ICON = "Interface\\GossipFrame\\ActiveQuestIcon"
@@ -182,7 +194,7 @@ function Icons.content(text)
   if icon then
     return icon
   end
-  local patterns = { "%[([^]]+)%]", "|cRXP_LOOT_([^|]+)|r", "|cRXP_ITEM_([^|]+)|r", "|cffffd100([^|]+)|r" }
+  local patterns = iconPatterns()
   for _, pattern in ipairs(patterns) do
     string.gsub(text, pattern, function(name)
       if not icon then
@@ -195,7 +207,7 @@ end
 
 function Icons.contents(text)
   local matches = {}
-  local patterns = { "%[([^]]+)%]", "|cRXP_LOOT_([^|]+)|r", "|cRXP_ITEM_([^|]+)|r", "|cffffd100([^|]+)|r" }
+  local patterns = iconPatterns()
   for _, pattern in ipairs(patterns) do
     local search = 1
     while true do

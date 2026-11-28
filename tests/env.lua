@@ -422,7 +422,32 @@ function env.reset()
 end
 
 function env.load(...)
-  for _, file in ipairs({ ... }) do
+  local files = { ... }
+  local needsTheme = false
+  local hasTheme = false
+  local firstUi = nil
+  for i, file in ipairs(files) do
+    if file == "src/ui/Theme.lua" then
+      hasTheme = true
+    elseif string.find(file, "^src/ui/") then
+      needsTheme = true
+      if not firstUi then
+        firstUi = i
+      end
+    end
+  end
+  local loadFiles = {}
+  for i, file in ipairs(files) do
+    if needsTheme and not hasTheme and i == firstUi then
+      table.insert(loadFiles, "src/ui/Theme.lua")
+      hasTheme = true
+    end
+    table.insert(loadFiles, file)
+  end
+  if needsTheme and not hasTheme then
+    table.insert(loadFiles, 1, "src/ui/Theme.lua")
+  end
+  for _, file in ipairs(loadFiles) do
     dofile(file)
   end
   return _G.TurtleGuides

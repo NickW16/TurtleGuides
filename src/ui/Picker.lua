@@ -1,6 +1,7 @@
 local TG = _G.TurtleGuides
 local State = TG.UI.State
 local Text = TG.UI.Text
+local Theme = TG.UI.Theme
 
 local ROW_HEIGHT = 16
 local WINDOW_W = 280
@@ -9,9 +10,9 @@ local FOOTER_H = 16
 local SCROLLBAR_W = 8
 local BAR = "Interface\\AddOns\\TurtleGuides\\Media\\BarTexture"
 local DOT = "Interface\\Buttons\\WHITE8X8"
-local TITLE_COLOR = { 0.85, 0.85, 0.88 }
-local MUTED = { 0.70, 0.70, 0.72 }
-local ACTIVE_COLOR = { 0.85, 0.75, 0.40 }
+local TITLE_COLOR = Theme.text.title
+local MUTED = Theme.text.muted
+local ACTIVE_COLOR = Theme.accent
 local GITHUB_URL = "https://github.com/NickW16/TurtleGuides"
 local KOFI_URL = "https://ko-fi.com/vittv"
 
@@ -58,8 +59,8 @@ local function panel(frame)
     edgeSize = 1,
     insets = { left = 1, right = 1, top = 1, bottom = 1 },
   })
-  frame:SetBackdropColor(0.06, 0.06, 0.06, 0.95)
-  frame:SetBackdropBorderColor(0.40, 0.36, 0.30, 0.90)
+  frame:SetBackdropColor(unpack(Theme.panel.bg))
+  frame:SetBackdropBorderColor(unpack(Theme.panel.windowBorder))
 end
 
 local function showLinkPopup(url)
@@ -93,19 +94,19 @@ local function showLinkPopup(url)
       edgeSize = 1,
       insets = { left = 1, right = 1, top = 1, bottom = 1 },
     })
-    close:SetBackdropColor(0, 0, 0, 0)
-    close:SetBackdropBorderColor(0.40, 0.36, 0.30, 0.90)
+    Theme:Bind(close, "SetBackdropColor", Theme.control.closeBg)
+    Theme:Bind(close, "SetBackdropBorderColor", Theme.panel.buttonBorder)
     local closeIcon = close:CreateTexture(nil, "ARTWORK")
     closeIcon:SetWidth(10)
     closeIcon:SetHeight(10)
     closeIcon:SetPoint("CENTER", close, "CENTER", 0, 0)
     closeIcon:SetTexture("Interface\\AddOns\\TurtleGuides\\Media\\Close")
-    closeIcon:SetVertexColor(0.85, 0.75, 0.40, 1)
+    Theme:Bind(closeIcon, "SetVertexColor", Theme.accent)
     close:SetScript("OnEnter", function()
-      closeIcon:SetVertexColor(1.00, 0.92, 0.55, 1)
+      closeIcon:SetVertexColor(unpack(Theme.accent))
     end)
     close:SetScript("OnLeave", function()
-      closeIcon:SetVertexColor(0.85, 0.75, 0.40, 1)
+      closeIcon:SetVertexColor(unpack(Theme.accent))
     end)
     close:SetScript("OnClick", function()
       popup:Hide()
@@ -117,9 +118,9 @@ local function showLinkPopup(url)
     box:SetAutoFocus(false)
     box:SetTextInsets(6, 6, 0, 0)
     box:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8" })
-    box:SetBackdropColor(0.10, 0.10, 0.10, 0.95)
+    box:SetBackdropColor(unpack(Theme.panel.inputBg))
     if box.SetTextColor then
-      box:SetTextColor(0.95, 0.95, 0.95)
+      box:SetTextColor(unpack(Theme.text.input))
     end
     if box.SetFont then
       Text.register(box, 11)
@@ -288,7 +289,7 @@ local function makePickerRow(picker, i)
   chevron:SetWidth(12)
   chevron:SetHeight(12)
   chevron:SetPoint("LEFT", row, "LEFT", 2, 0)
-  chevron:SetVertexColor(0.82, 0.82, 0.82)
+  Theme:Bind(chevron, "SetVertexColor", Theme.control.chevron)
   row.chevron = chevron
   row:SetScript("OnClick", function()
     if row.index then
@@ -337,14 +338,16 @@ function TG:CreateGuidePicker()
   topbar:SetPoint("TOPLEFT", picker, "TOPLEFT", 1, -1)
   topbar:SetPoint("TOPRIGHT", picker, "TOPRIGHT", -1, -1)
   topbar:SetHeight(20)
-  topbar:SetVertexColor(0.92, 0.90, 0.86, 1.00)
+  topbar:SetVertexColor(unpack(Theme.panel.topbar))
+  picker.topbar = topbar
 
   local topbarLine = picker:CreateTexture(nil, "ARTWORK")
   topbarLine:SetTexture(DOT)
   topbarLine:SetPoint("TOPLEFT", picker, "TOPLEFT", 1, -21)
   topbarLine:SetPoint("TOPRIGHT", picker, "TOPRIGHT", -1, -21)
   topbarLine:SetHeight(1)
-  topbarLine:SetVertexColor(0.85, 0.85, 0.88, 0.08)
+  topbarLine:SetVertexColor(unpack(Theme.panel.topbarLine))
+  picker.topbarLine = topbarLine
 
   local title = picker:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   title:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -5)
@@ -366,20 +369,20 @@ function TG:CreateGuidePicker()
     edgeSize = 1,
     insets = { left = 1, right = 1, top = 1, bottom = 1 },
   })
-  close:SetBackdropColor(0, 0, 0, 0)
-  close:SetBackdropBorderColor(0.40, 0.36, 0.30, 0.90)
+  Theme:Bind(close, "SetBackdropColor", Theme.control.closeBg)
+  Theme:Bind(close, "SetBackdropBorderColor", Theme.panel.buttonBorder)
   local closeIcon = close:CreateTexture(nil, "ARTWORK")
   closeIcon:SetWidth(10)
   closeIcon:SetHeight(10)
   closeIcon:SetPoint("CENTER", close, "CENTER", 0, 0)
   closeIcon:SetTexture("Interface\\AddOns\\TurtleGuides\\Media\\Close")
-  closeIcon:SetVertexColor(0.85, 0.75, 0.40, 1)
+  Theme:Bind(closeIcon, "SetVertexColor", Theme.accent)
   close.icon = closeIcon
   close:SetScript("OnEnter", function()
-    closeIcon:SetVertexColor(1.00, 0.92, 0.55, 1)
+    closeIcon:SetVertexColor(unpack(Theme.accent))
   end)
   close:SetScript("OnLeave", function()
-    closeIcon:SetVertexColor(0.85, 0.75, 0.40, 1)
+    closeIcon:SetVertexColor(unpack(Theme.accent))
   end)
   close:SetScript("OnClick", function()
     TG:HideMenu()
@@ -412,14 +415,16 @@ function TG:CreateGuidePicker()
   footerBg:SetPoint("BOTTOMLEFT", picker, "BOTTOMLEFT", 1, 1)
   footerBg:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -1, 1)
   footerBg:SetHeight(FOOTER_H)
-  footerBg:SetVertexColor(0.92, 0.90, 0.86, 1.00)
+  footerBg:SetVertexColor(unpack(Theme.panel.footer))
+  picker.footerBg = footerBg
 
   local footerLine = picker:CreateTexture(nil, "ARTWORK")
   footerLine:SetTexture(DOT)
   footerLine:SetPoint("BOTTOMLEFT", picker, "BOTTOMLEFT", 1, FOOTER_H)
   footerLine:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -1, FOOTER_H)
   footerLine:SetHeight(1)
-  footerLine:SetVertexColor(0.85, 0.85, 0.88, 0.08)
+  footerLine:SetVertexColor(unpack(Theme.panel.footerLine))
+  picker.footerLine = footerLine
 
   local function footerLink(name, label, texturePath, x, onClick)
     local button = CreateFrame("Button", nil, picker)
@@ -430,12 +435,12 @@ function TG:CreateGuidePicker()
     icon:SetHeight(12)
     icon:SetPoint("LEFT", button, "LEFT", 0, 0)
     icon:SetTexture(texturePath)
-    icon:SetVertexColor(0.80, 0.80, 0.82, 1)
+    Theme:Bind(icon, "SetVertexColor", Theme.control.iconMuted)
 
     local text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     text:SetPoint("LEFT", icon, "RIGHT", 4, 0)
     text:SetText(label)
-    text:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
+    Theme:Bind(text, "SetTextColor", MUTED)
     Text.register(text, 10)
 
     button:SetWidth(16 + math.max(28, (text:GetStringWidth() or 28) + 2))
@@ -443,11 +448,11 @@ function TG:CreateGuidePicker()
     button.label = text
     button.name = name
     button:SetScript("OnEnter", function()
-      icon:SetVertexColor(1, 1, 1, 1)
-      text:SetTextColor(1, 1, 1)
+      icon:SetVertexColor(unpack(Theme.text.white))
+      text:SetTextColor(unpack(Theme.text.white))
     end)
     button:SetScript("OnLeave", function()
-      icon:SetVertexColor(0.80, 0.80, 0.82, 1)
+      icon:SetVertexColor(unpack(Theme.control.iconMuted))
       text:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
     end)
     button:SetScript("OnClick", onClick)
@@ -473,7 +478,7 @@ function TG:CreateGuidePicker()
   fieldBox:SetHeight(22)
   fieldBox:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -32)
   fieldBox:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8" })
-  fieldBox:SetBackdropColor(0.10, 0.10, 0.10, 0.95)
+  fieldBox:SetBackdropColor(unpack(Theme.panel.inputBg))
   picker.fieldBox = fieldBox
 
   local search = CreateFrame("EditBox", "TurtleGuidesPickerSearch", picker)
@@ -483,7 +488,7 @@ function TG:CreateGuidePicker()
   search:SetAutoFocus(false)
   search:SetText("")
   if search.SetTextColor then
-    search:SetTextColor(0.95, 0.95, 0.95)
+    search:SetTextColor(unpack(Theme.text.input))
   end
   if search.SetFont then
     Text.register(search, 12)
@@ -509,7 +514,7 @@ function TG:CreateGuidePicker()
   placeholder:SetPoint("LEFT", fieldBox, "LEFT", 16, 0)
   placeholder:SetText("Search Guides")
   Text.register(placeholder, 12)
-  placeholder:SetTextColor(0.4, 0.4, 0.4, 1)
+  placeholder:SetTextColor(unpack(Theme.text.placeholder))
   placeholder:SetAlpha(1)
   picker.placeholder = placeholder
 
@@ -556,7 +561,7 @@ function TG:RefreshGuidePicker()
   end
   local query = string.lower(picker.search:GetText() or "")
   picker.placeholder:SetText(query == "" and "Search Guides" or "")
-  picker.placeholder:SetTextColor(0.4, 0.4, 0.4, 1)
+  picker.placeholder:SetTextColor(unpack(Theme.text.placeholder))
 
   local recommended = {}
   if self.SuggestGuides then
@@ -617,13 +622,13 @@ function TG:RefreshGuidePicker()
         row.text:SetTextColor(ACTIVE_COLOR[1], ACTIVE_COLOR[2], ACTIVE_COLOR[3])
         row.text:ClearAllPoints()
         row.text:SetPoint("LEFT", row, "LEFT", 16, 0)
-        row.chevron:SetVertexColor(0.82, 0.82, 0.82)
+        row.chevron:SetVertexColor(unpack(Theme.control.chevron))
         row.chevron:SetTexture(
           item.hidden and "Interface\\AddOns\\TurtleGuides\\Media\\ChevronDown_Flat"
             or "Interface\\AddOns\\TurtleGuides\\Media\\ChevronUp_Flat"
         )
         row.chevron:Show()
-        row.background:SetVertexColor(0.13, 0.13, 0.14, 0.75)
+        row.background:SetVertexColor(unpack(Theme.picker.categoryBg))
         row.index = nil
         row.category = item.category
       else
@@ -632,21 +637,21 @@ function TG:RefreshGuidePicker()
           .. (item.guide.name or "")
         row.text:SetText(label)
         if i == selected then
-          row.text:SetTextColor(0.85, 0.85, 0.88)
+          row.text:SetTextColor(unpack(Theme.picker.categoryText))
         elseif item.rec then
-          row.text:SetTextColor(0.50, 0.78, 0.95)
+          row.text:SetTextColor(unpack(Theme.text.link))
         else
-          row.text:SetTextColor(0.88, 0.88, 0.88)
+          row.text:SetTextColor(unpack(Theme.picker.rowText))
         end
         row.text:ClearAllPoints()
         row.text:SetPoint("LEFT", row, "LEFT", 16, 0)
         row.chevron:Hide()
         if i == selected then
-          row.background:SetVertexColor(0.20, 0.18, 0.12, 0.85)
+          row.background:SetVertexColor(unpack(Theme.picker.rowBgSelected))
         elseif math.mod(i, 2) == 0 then
-          row.background:SetVertexColor(0.10, 0.10, 0.11, 0.60)
+          row.background:SetVertexColor(unpack(Theme.picker.rowBgAlt))
         else
-          row.background:SetVertexColor(0.07, 0.07, 0.08, 0.60)
+          row.background:SetVertexColor(unpack(Theme.picker.rowBg))
         end
         row.index = i
         row.category = nil

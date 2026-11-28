@@ -5,6 +5,7 @@ local trim = TG.Util.strtrim
 local Text = {}
 TG.UI = TG.UI or {}
 TG.UI.Text = Text
+local Theme = TG.UI.Theme
 
 local function strip(text)
   if not text or text == "" then
@@ -22,7 +23,11 @@ end
 
 Text.strip = strip
 
-local ITEM_COLOR = "|cffffd100"
+local ITEM_COLOR = "|c" .. (Theme.hex and Theme.hex.item or "ffffd100")
+
+function Text:SetItemColor(hex)
+  ITEM_COLOR = "|c" .. (hex or (Theme.hex and Theme.hex.item) or "ffffd100")
+end
 
 local function display(text)
   if not text or text == "" then

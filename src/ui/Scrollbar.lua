@@ -3,6 +3,7 @@ local TG = _G.TurtleGuides
 local Scrollbar = {}
 TG.UI = TG.UI or {}
 TG.UI.Scrollbar = Scrollbar
+local Theme = TG.UI.Theme
 
 local TRACK_TEX = "Interface\\AddOns\\TurtleGuides\\Media\\ScrollTrack"
 local THUMB_TEX = "Interface\\AddOns\\TurtleGuides\\Media\\ScrollThumb"
@@ -32,6 +33,9 @@ function Scrollbar.create(scroll, content, width)
   local upTex = up:CreateTexture(nil, "ARTWORK")
   upTex:SetAllPoints(up)
   upTex:SetTexture("Interface\\AddOns\\TurtleGuides\\Media\\ScrollUp")
+  if Theme.Bind then
+    Theme:Bind(upTex, "SetVertexColor", Theme.control.scrollbar)
+  end
   up.tex = upTex
   up:EnableMouse(true)
 
@@ -42,6 +46,9 @@ function Scrollbar.create(scroll, content, width)
   local downTex = down:CreateTexture(nil, "ARTWORK")
   downTex:SetAllPoints(down)
   downTex:SetTexture("Interface\\AddOns\\TurtleGuides\\Media\\ScrollDown")
+  if Theme.Bind then
+    Theme:Bind(downTex, "SetVertexColor", Theme.control.scrollbar)
+  end
   down.tex = downTex
   down:EnableMouse(true)
 
@@ -50,14 +57,22 @@ function Scrollbar.create(scroll, content, width)
   track:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, -btnH)
   track:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 0, btnH)
   track:SetBackdrop({ bgFile = TRACK_TEX })
-  track:SetBackdropColor(1, 1, 1, 1)
+  if Theme.Bind then
+    Theme:Bind(track, "SetBackdropColor", Theme.control.scrollbar)
+  else
+    track:SetBackdropColor(unpack(Theme.control.scrollbar))
+  end
   track:EnableMouse(true)
 
   local thumb = CreateFrame("Frame", nil, scroll)
   thumb:SetWidth(width)
   thumb:SetHeight(22)
   thumb:SetBackdrop({ bgFile = THUMB_TEX })
-  thumb:SetBackdropColor(1, 1, 1, 1)
+  if Theme.Bind then
+    Theme:Bind(thumb, "SetBackdropColor", Theme.control.scrollbar)
+  else
+    thumb:SetBackdropColor(unpack(Theme.control.scrollbar))
+  end
   thumb:EnableMouse(true)
   thumb:SetMovable(true)
   if thumb.SetFrameLevel then

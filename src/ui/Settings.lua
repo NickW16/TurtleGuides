@@ -1,14 +1,14 @@
 local TG = _G.TurtleGuides
 local State = TG.UI.State
 local Text = TG.UI.Text
+local Theme = TG.UI.Theme
 
 local ROW_H = 18
 local HEADER_H = 18
 local DOT = "Interface\\Buttons\\WHITE8X8"
-local TITLE = { 0.85, 0.85, 0.88 }
-local MUTED = { 0.72, 0.72, 0.74 }
-local ON = { 0.85, 0.75, 0.40 }
-local OFF = { 0.35, 0.35, 0.37 }
+local MUTED = Theme.text.mutedSoft
+local ON = Theme.accent
+local OFF = Theme.check.offBorder
 
 local function makeCheckbox(parent)
   local box = CreateFrame("Frame", nil, parent)
@@ -57,10 +57,11 @@ function TG:CreateSettings()
     {
       name = "Display",
       items = {
+        { kind = "theme" },
+        { kind = "font" },
         { "showArrow", "Show arrow" },
         { "locked", "Lock frames" },
         { "showMinimap", "Show minimap button" },
-        { kind = "font" },
       },
     },
     {
@@ -93,13 +94,14 @@ function TG:CreateSettings()
 
   frame.rows = {}
   frame.fontRows = {}
+  frame.themeValue = nil
   local y = -4
 
   for _, cat in ipairs(categories) do
     local header = content:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     header:SetPoint("TOPLEFT", content, "TOPLEFT", 4, y)
     header:SetText(cat.name)
-    header:SetTextColor(TITLE[1], TITLE[2], TITLE[3])
+    Theme:Bind(header, "SetTextColor", Theme.check.onFill)
     Text.register(header, 10)
     y = y - HEADER_H
 
@@ -113,12 +115,12 @@ function TG:CreateSettings()
         local label = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         label:SetPoint("LEFT", row, "LEFT", 0, 0)
         label:SetText("Font size")
-        label:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
+        Theme:Bind(label, "SetTextColor", Theme.text.heading)
         Text.register(label, 10)
 
         local function stepButton(anchor, x, text, delta)
           local button = CreateFrame("Button", nil, row)
-          button:SetWidth(18)
+          button:SetWidth(16)
           button:SetHeight(16)
           button:SetPoint("RIGHT", anchor, "RIGHT", x, 0)
           button:SetBackdrop({
@@ -129,12 +131,12 @@ function TG:CreateSettings()
             edgeSize = 1,
             insets = { left = 1, right = 1, top = 1, bottom = 1 },
           })
-          button:SetBackdropColor(0.12, 0.12, 0.12, 1)
-          button:SetBackdropBorderColor(0.40, 0.36, 0.30, 0.90)
+          Theme:Bind(button, "SetBackdropColor", Theme.panel.inputBgSolid)
+          Theme:Bind(button, "SetBackdropBorderColor", Theme.panel.buttonBorder)
           local t = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-          t:SetPoint("CENTER", button, "CENTER", 0, 0)
+          t:SetPoint("CENTER", button, "CENTER", 0, 1)
           t:SetText(text)
-          t:SetTextColor(TITLE[1], TITLE[2], TITLE[3])
+          Theme:Bind(t, "SetTextColor", ON)
           Text.register(t, 11)
           button.text = t
           button:SetScript("OnClick", function()
@@ -161,16 +163,118 @@ function TG:CreateSettings()
           edgeSize = 1,
           insets = { left = 1, right = 1, top = 1, bottom = 1 },
         })
-        valueBg:SetBackdropColor(0.08, 0.08, 0.08, 1)
-        valueBg:SetBackdropBorderColor(0.25, 0.25, 0.27, 1)
+        Theme:Bind(valueBg, "SetBackdropColor", Theme.panel.valueBg)
+        Theme:Bind(valueBg, "SetBackdropBorderColor", Theme.panel.buttonBorder)
 
         local value = valueBg:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         value:SetPoint("CENTER", valueBg, "CENTER", 0, 0)
-        value:SetTextColor(ON[1], ON[2], ON[3])
+        Theme:Bind(value, "SetTextColor", ON)
         Text.register(value, 10)
         frame.fontValue = value
 
         stepButton(valueBg, -36, "-", -0.1)
+        table.insert(frame.fontRows, row)
+      elseif def.kind == "theme" then
+        local row = CreateFrame("Frame", nil, content)
+        row:SetPoint("TOPLEFT", content, "TOPLEFT", 16, y)
+        row:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, y)
+        row:SetHeight(ROW_H)
+
+        local label = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        label:SetPoint("LEFT", row, "LEFT", 0, 0)
+        label:SetText("Theme")
+        Theme:Bind(label, "SetTextColor", Theme.text.heading)
+        Text.register(label, 10)
+
+        local function themeStep(anchor, x, texture, delta)
+          local button = CreateFrame("Button", nil, row)
+          button:SetWidth(16)
+          button:SetHeight(16)
+          button:SetPoint("RIGHT", anchor, "RIGHT", x, 0)
+          button:SetBackdrop({
+            bgFile = DOT,
+            edgeFile = DOT,
+            tile = true,
+            tileSize = 4,
+            edgeSize = 1,
+            insets = { left = 1, right = 1, top = 1, bottom = 1 },
+          })
+          Theme:Bind(button, "SetBackdropColor", Theme.panel.inputBgSolid)
+          Theme:Bind(button, "SetBackdropBorderColor", Theme.panel.buttonBorder)
+          button:SetNormalTexture(texture)
+          button:SetPushedTexture(texture)
+          local icon = button.GetNormalTexture and button:GetNormalTexture() or nil
+          if icon then
+            if icon.SetPoint then
+              icon:ClearAllPoints()
+              icon:SetPoint("CENTER", button, "CENTER", 0, 0)
+            end
+            if icon.SetWidth then
+              icon:SetWidth(10)
+              icon:SetHeight(10)
+            end
+          end
+          if icon and icon.SetVertexColor then
+            Theme:Bind(icon, "SetVertexColor", Theme.accent)
+          end
+          button:SetScript("OnEnter", function()
+            if icon and icon.SetVertexColor then
+              icon:SetVertexColor(unpack(Theme.accent))
+            end
+          end)
+          button:SetScript("OnLeave", function()
+            if icon and icon.SetVertexColor then
+              icon:SetVertexColor(unpack(Theme.accent))
+            end
+          end)
+          button:SetScript("OnClick", function()
+            local order = Theme.order or { "charcoal" }
+            local current = TG.db.theme or "charcoal"
+            local idx = 1
+            for i, name in ipairs(order) do
+              if name == current then
+                idx = i
+                break
+              end
+            end
+            idx = idx + delta
+            if idx < 1 then
+              idx = table.getn(order)
+            elseif idx > table.getn(order) then
+              idx = 1
+            end
+            TG.db.theme = order[idx]
+            if TG.ApplyTheme then
+              TG:ApplyTheme()
+            end
+            TG:RefreshSettings()
+          end)
+          return button
+        end
+
+        local plus = themeStep(row, 0, "Interface\\AddOns\\TurtleGuides\\Media\\NavChevronRight", 1)
+        local valueBg = CreateFrame("Frame", nil, row)
+        valueBg:SetWidth(62)
+        valueBg:SetHeight(16)
+        valueBg:SetPoint("RIGHT", plus, "LEFT", -2, 0)
+        valueBg:SetBackdrop({
+          bgFile = DOT,
+          edgeFile = DOT,
+          tile = true,
+          tileSize = 4,
+          edgeSize = 1,
+          insets = { left = 1, right = 1, top = 1, bottom = 1 },
+        })
+        Theme:Bind(valueBg, "SetBackdropColor", Theme.panel.valueBg)
+        Theme:Bind(valueBg, "SetBackdropBorderColor", Theme.panel.buttonBorder)
+
+        local value = valueBg:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        value:SetPoint("CENTER", valueBg, "CENTER", 0, 0)
+        Theme:Bind(value, "SetTextColor", ON)
+        Text.register(value, 10)
+        frame.themeValue = value
+
+        themeStep(valueBg, -64, "Interface\\AddOns\\TurtleGuides\\Media\\NavChevronLeft", -1)
         table.insert(frame.fontRows, row)
       else
         local row = CreateFrame("Button", nil, content)
@@ -227,7 +331,7 @@ function TG:CreateSettings()
               insets = { left = 1, right = 1, top = 1, bottom = 1 },
             })
             swatch:SetBackdropColor(c.r, c.g, c.b, 1)
-            swatch:SetBackdropBorderColor(0.2, 0.2, 0.2, 1)
+            swatch:SetBackdropBorderColor(unpack(Theme.settings.swatchBorder))
             swatch.colorKey = c.key
             swatch:SetScript("OnClick", function()
               row._skipToggle = true
@@ -261,31 +365,41 @@ function TG:RefreshSettings()
     row.checked = enabled
     if row.box then
       if enabled then
-        row.box:SetBackdropColor(0.20, 0.28, 0.20, 1)
+        row.box:SetBackdropColor(unpack(Theme.check.onBg))
         row.box:SetBackdropBorderColor(ON[1], ON[2], ON[3], 1)
         row.box.fill:SetVertexColor(ON[1], ON[2], ON[3], 1)
         row.box.fill:Show()
       else
-        row.box:SetBackdropColor(0.10, 0.10, 0.10, 1)
+        row.box:SetBackdropColor(unpack(Theme.check.offBg))
         row.box:SetBackdropBorderColor(OFF[1], OFF[2], OFF[3], 1)
         row.box.fill:Hide()
       end
     end
     row.text:SetText(row.label)
-    row.text:SetTextColor(enabled and 0.90 or MUTED[1], enabled and 0.92 or MUTED[2], enabled and 0.90 or MUTED[3])
+    local body = Theme.text.body
+    row.text:SetTextColor(
+      enabled and body[1] or MUTED[1],
+      enabled and body[2] or MUTED[2],
+      enabled and body[3] or MUTED[3]
+    )
     if row.swatches then
       local selected = TG.db and TG.db.arrowColor or "royal"
       for key, swatch in pairs(row.swatches) do
         if key == selected then
-          swatch:SetBackdropBorderColor(1, 1, 1, 1)
+          swatch:SetBackdropBorderColor(unpack(Theme.settings.swatchSelected))
         else
-          swatch:SetBackdropBorderColor(0.2, 0.2, 0.2, 1)
+          swatch:SetBackdropBorderColor(unpack(Theme.settings.swatchBorder))
         end
       end
     end
   end
   if frame.fontValue then
     frame.fontValue:SetText(string.format("%.1f", tonumber(TG.db.fontScale) or 1.0))
+  end
+  if frame.themeValue then
+    local name = TG.db and TG.db.theme or "charcoal"
+    local palette = Theme.Get and Theme:Get(name) or nil
+    frame.themeValue:SetText((palette and palette.label) or name)
   end
   if frame.content and frame.GetWidth then
     local width = (frame:GetWidth() or 240) - 8

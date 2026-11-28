@@ -3,6 +3,9 @@ local TG = _G.TurtleGuides
 
 function TG:OnInitialize()
   self:InitDB()
+  if self.ApplyTheme then
+    self:ApplyTheme()
+  end
   if self.InitCompat then
     self:InitCompat()
   end
