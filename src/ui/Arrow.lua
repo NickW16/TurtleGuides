@@ -17,6 +17,15 @@ local DIAL_SHEET = {
   h = 1 / 8,
 }
 
+local RIM_SHEET = {
+  texture = "Interface\\AddOns\\TurtleGuides\\Media\\ArrowRim",
+  w = 1 / 8,
+  h = 1 / 8,
+}
+
+local POINTER_SIZE = 72
+local RIM_LIFT = 0.4
+
 local ARROW_COLORS = {
   { key = "royal", r = 0.30, g = 0.50, b = 1.00 },
   { key = "purple", r = 0.72, g = 0.45, b = 1.00 },
@@ -26,7 +35,7 @@ local ARROW_COLORS = {
   { key = "white", r = 1.00, g = 1.00, b = 1.00 },
 }
 
-local frame, ring, dial, pointer, distText, stepText, driver
+local frame, ring, dial, pointer, rim, distText, stepText, driver
 
 function TG:ArrowColors()
   return ARROW_COLORS
@@ -48,6 +57,7 @@ function TG:ApplyArrowColor()
   end
   local c = self:GetArrowColor()
   pointer:SetVertexColor(c.r, c.g, c.b, 1)
+  rim:SetVertexColor(c.r + (1 - c.r) * RIM_LIFT, c.g + (1 - c.g) * RIM_LIFT, c.b + (1 - c.b) * RIM_LIFT, 1)
 end
 
 local function point(dx, dy)
@@ -55,6 +65,7 @@ local function point(dx, dy)
   if not facing then
     if pointer then
       pointer:Hide()
+      rim:Hide()
     end
     return false
   end
@@ -62,7 +73,9 @@ local function point(dx, dy)
   local index = Geometry.pointerCell(rel)
   local col, row = Geometry.cellCoords(index)
   pointer:SetTexCoord(col * SHEET.w, (col + 1) * SHEET.w, row * SHEET.h, (row + 1) * SHEET.h)
+  rim:SetTexCoord(col * RIM_SHEET.w, (col + 1) * RIM_SHEET.w, row * RIM_SHEET.h, (row + 1) * RIM_SHEET.h)
   pointer:Show()
+  rim:Show()
   return true
 end
 
@@ -166,10 +179,16 @@ local function build()
 
   pointer = frame:CreateTexture(nil, "OVERLAY")
   pointer:SetTexture(SHEET.texture)
-  pointer:SetWidth(SHEET.width)
-  pointer:SetHeight(SHEET.height)
-  pointer:SetPoint("TOP", frame, "TOP", 0, 0)
+  pointer:SetWidth(POINTER_SIZE)
+  pointer:SetHeight(POINTER_SIZE)
+  pointer:SetPoint("CENTER", ring, "CENTER", 0, 0)
   pointer:SetTexCoord(0, SHEET.w, 0, SHEET.h)
+  rim = frame:CreateTexture(nil, "OVERLAY")
+  rim:SetTexture(RIM_SHEET.texture)
+  rim:SetWidth(POINTER_SIZE)
+  rim:SetHeight(POINTER_SIZE)
+  rim:SetPoint("CENTER", ring, "CENTER", 0, 0)
+  rim:SetTexCoord(0, RIM_SHEET.w, 0, RIM_SHEET.h)
   TG:ApplyArrowColor()
 
   distText = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -179,7 +198,7 @@ local function build()
   stepText = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   stepText:SetShadowColor(0, 0, 0, 1)
   stepText:SetShadowOffset(1, -1)
-  stepText:SetPoint("TOP", pointer, "BOTTOM", 0, -2)
+  stepText:SetPoint("TOP", ring, "BOTTOM", 0, -2)
 
   distText:SetPoint("TOP", stepText, "BOTTOM", 0, -2)
 

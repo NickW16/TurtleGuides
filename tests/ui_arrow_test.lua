@@ -33,8 +33,17 @@ return {
     local TG = fresh()
     TG:InitArrow()
     env.eq(table.getn(env.frames), 3)
-    env.eq(table.getn(env.textures), 3)
+    env.eq(table.getn(env.textures), 4)
     env.eq(table.getn(env.texts), 2)
+  end,
+
+  test_rim_is_brighter_than_pointer = function()
+    local TG = fresh()
+    TG.db.arrowColor = "royal"
+    TG:InitArrow()
+    env.eq(env.textures[4].color[1] > env.textures[3].color[1], true)
+    env.eq(env.textures[4].color[2] > env.textures[3].color[2], true)
+    env.eq(env.textures[4].color[3] >= env.textures[3].color[3], true)
   end,
 
   test_waypoint_updates_rendering = function()
