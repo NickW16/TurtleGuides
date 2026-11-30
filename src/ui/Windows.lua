@@ -475,23 +475,25 @@ local function updateSmallWindow(frame, title, entries, width, dim)
   frame:SetHeight(4 + math.abs(y))
 end
 
-local function iconButton(parent, texture, label, onClick, size)
+local function iconButton(parent, texture, label, onClick, size, noBorder)
   local button = CreateFrame("Button", nil, parent)
   button:SetWidth(size or 14)
   button:SetHeight(size or 14)
-  button:SetBackdrop({
-    bgFile = DOT,
-    edgeFile = DOT,
-    tile = true,
-    tileSize = 4,
-    edgeSize = 1,
-    insets = { left = 1, right = 1, top = 1, bottom = 1 },
-  })
+  local backdrop = { bgFile = DOT, tile = true, tileSize = 4 }
+  if not noBorder then
+    backdrop.edgeFile = DOT
+    backdrop.edgeSize = 1
+    backdrop.insets = { left = 1, right = 1, top = 1, bottom = 1 }
+  end
+  button:SetBackdrop(backdrop)
   Theme:Bind(button, "SetBackdropColor", Theme.panel.inputBgSolid)
-  Theme:Bind(button, "SetBackdropBorderColor", Theme.panel.buttonBorder)
+  if not noBorder then
+    Theme:Bind(button, "SetBackdropBorderColor", Theme.panel.buttonBorder)
+  end
   button:SetNormalTexture(texture)
   button:SetPushedTexture(texture)
   local icon = button.GetNormalTexture and button:GetNormalTexture() or nil
+  button.icon = icon
   if icon and icon.SetVertexColor then
     if Theme.Bind then
       Theme:Bind(icon, "SetVertexColor", Theme.accent)
@@ -1104,10 +1106,16 @@ function TG:UpdateUI()
   end
   self._uiStep = index
   main.scrollbar:update()
+  if self.RefreshStepPreview and State.picker and State.picker._view == "steps" then
+    self:RefreshStepPreview()
+  end
 end
 
 TG.UI.Windows = {
   rows = function()
     return rows
   end,
+  createRow = makeRow,
+  renderRow = renderRow,
+  iconButton = iconButton,
 }
