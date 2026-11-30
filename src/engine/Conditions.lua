@@ -235,16 +235,25 @@ local function isXpCapElement(el)
   if not el or el.t ~= "cmd" or el.tag ~= "xp" or not TG.ParseXpArg then
     return false
   end
-  local op = select(1, TG:ParseXpArg(el.args and el.args[1]))
-  return op == "<"
+  if not el.args or not el.args[2] then
+    return false
+  end
+  local op = select(1, TG:ParseXpArg(el.args[1]))
+  return op == "<" or op == ">"
 end
 
 local function checkXpCap(el)
   local op, level = TG:ParseXpArg(el.args and el.args[1])
-  if op ~= "<" or not level or not UnitLevel then
+  if not level or not UnitLevel then
     return nil
   end
-  return UnitLevel("player") < level
+  if op == "<" then
+    return UnitLevel("player") < level
+  end
+  if op == ">" then
+    return UnitLevel("player") >= level
+  end
+  return nil
 end
 
 local function equippedItemId(slot)
