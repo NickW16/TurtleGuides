@@ -1025,6 +1025,7 @@ step
     >>Turn in your Blood Shards for the Spirit of the Wind buff from Mangletooth. If you accidentally sold any shards, skip this step
 .target Mangletooth
 >>Talk to |cRXP_FRIENDLY_Mangletooth|r
+    .accept 889 >> Accept Spirit of the Wind
     .turnin 889 >> Turn in Spirit of the Wind
 step
     .goto Thunder Bluff,32.0,66.9,60 >>Run to the lift and take it into Thunder Bluff

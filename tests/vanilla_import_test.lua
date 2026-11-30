@@ -51,6 +51,84 @@ local function header(text)
   return text:match("^(.-)\nstep") or text
 end
 
+-- quests started by items, talents, or NPCs outside the vendored guides
+local TURNIN_WITHOUT_ACCEPT = {
+  [247] = true,
+  [254] = true,
+  [308] = true,
+  [349] = true,
+  [473] = true,
+  [619] = true,
+  [926] = true,
+  [927] = true,
+  [941] = true,
+  [972] = true,
+  [1191] = true,
+  [1267] = true,
+  [1714] = true,
+  [1792] = true,
+  [1822] = true,
+  [1942] = true,
+  [3421] = true,
+  [3503] = true,
+  [3570] = true,
+  [4485] = true,
+  [4486] = true,
+  [4488] = true,
+  [4736] = true,
+  [4968] = true,
+  [5057] = true,
+  [5059] = true,
+  [5060] = true,
+  [5066] = true,
+  [5091] = true,
+  [5238] = true,
+  [5405] = true,
+  [5421] = true,
+  [5634] = true,
+  [5652] = true,
+  [5679] = true,
+  [5680] = true,
+  [5923] = true,
+  [6383] = true,
+  [78088] = true,
+  [78823] = true,
+  [8275] = true,
+  -- item-started SoD/Speedrun quests
+  [7791] = true,
+  [7792] = true,
+  [7793] = true,
+  [7794] = true,
+  [7795] = true,
+  [7798] = true,
+  [7799] = true,
+  [7800] = true,
+  [7802] = true,
+  [7803] = true,
+  [7804] = true,
+  [7805] = true,
+  [7807] = true,
+  [7808] = true,
+  [7809] = true,
+  [7811] = true,
+  [7813] = true,
+  [7814] = true,
+  [7817] = true,
+  [7818] = true,
+  [7820] = true,
+  [7821] = true,
+  [7822] = true,
+  [7823] = true,
+  [7824] = true,
+  [7826] = true,
+  [7827] = true,
+  [7831] = true,
+  [7833] = true,
+  [7834] = true,
+  [7835] = true,
+  [7836] = true,
+}
+
 return {
   test_vanilla_import_registers_all_guides = function()
     local TG = fresh()
@@ -167,5 +245,29 @@ return {
       end
     end
     env.eq(found, true, "Tundra MacGrann accept step missing")
+  end,
+
+  test_vendored_turnins_have_an_accept = function()
+    local accepted, turned = {}, {}
+    for _, file in ipairs(guideFiles) do
+      local fh = assert(io.open(file, "r"))
+      for line in fh:lines() do
+        local tag, raw = string.match(line, "^%s*%.(%a+)%s+(-?%d+)")
+        if tag == "accept" or tag == "turnin" then
+          local id = math.abs(tonumber(raw))
+          if tag == "accept" then
+            accepted[id] = true
+          else
+            turned[id] = true
+          end
+        end
+      end
+      fh:close()
+    end
+    for id in pairs(turned) do
+      if not accepted[id] and not TURNIN_WITHOUT_ACCEPT[id] then
+        error("vendored guide turns in quest " .. id .. " with no accept step", 2)
+      end
+    end
   end,
 }

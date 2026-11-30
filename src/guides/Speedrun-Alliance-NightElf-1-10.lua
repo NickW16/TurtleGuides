@@ -293,6 +293,7 @@ step << Priest
     .target Shanda
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Shanda|r up stairs
 	.turnin 3119 >> Turn in Hallowed Sigil << !sod
+    .accept 77574 >> Accept Meditation of Elune << sod
     .turnin 77574 >> Turn in Meditation of Elune << sod
 	.trainer >> Train your class spells
 step
