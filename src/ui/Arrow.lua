@@ -23,7 +23,7 @@ local RIM_SHEET = {
   h = 1 / 8,
 }
 
-local POINTER_SIZE = 72
+local POINTER_SIZE = 50
 local RIM_LIFT = 0.4
 
 local ARROW_COLORS = {
