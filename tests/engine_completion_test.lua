@@ -292,6 +292,20 @@ return {
     env.eq(TG:IsStepComplete(step), true)
   end,
 
+  test_timer_does_not_block_completion = function()
+    local TG = loadEngine()
+    local step = {
+      elements = {
+        { t = "text", text = "Talk to Pelturas Whitemoon" },
+        { t = "cmd", tag = "turnin", args = { "1033" }, _tgManualDone = true },
+        { t = "cmd", tag = "timer", args = { "17", "Elune's Tear RP" } },
+        { t = "cmd", tag = "accept", args = { "1034" }, _tgManualDone = true },
+      },
+    }
+    env.eq(TG:StepHasManualAction(step), false)
+    env.eq(TG:IsStepComplete(step), true)
+  end,
+
   test_skip_if_missing_turnin_and_complete = function()
     local TG = loadEngine()
     local turnin = {

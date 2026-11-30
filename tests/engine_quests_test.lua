@@ -209,6 +209,27 @@ return {
     env.eq(byTitle.title, "Right Title")
   end,
 
+  test_duplicate_title_does_not_bleed_id_evidence = function()
+    local TG = fresh()
+    TG.cdb = {}
+    _G.GetNumQuestLogEntries = function()
+      return 1
+    end
+    _G.GetQuestLogTitle = function()
+      return "Raene's Cleansing", 19, nil, false, false, nil, nil, 991
+    end
+    TG:InvalidateQuestLedger()
+
+    local other = TG:GetQuestEvidence(1023, "Raene's Cleansing")
+    env.eq(other.id, 1023)
+    env.eq(other.inLog, false)
+    env.eq(other.turnedIn, false)
+
+    local current = TG:GetQuestEvidence(991, "Raene's Cleansing")
+    env.eq(current.id, 991)
+    env.eq(current.inLog, true)
+  end,
+
   test_element_quest_ids_fallback_normalizes_negative_id = function()
     local TG = fresh()
     local el = { args = { "-414" } }
