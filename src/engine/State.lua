@@ -45,7 +45,6 @@ Shared.MANUAL_ACTION_TAGS = {
   abandon = true,
   repair = true,
   mail = true,
-  timer = true,
   skipgossip = true,
 }
 

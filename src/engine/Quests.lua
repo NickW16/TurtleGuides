@@ -224,10 +224,11 @@ end
 function TG:GetQuestEvidence(id, title)
   local ledger = self:GetQuestLedger()
   local numericId = tonumber(id)
-  local rec = numericId and ledger.byId[numericId] or nil
   local key = titleKey(title)
+  local rec = numericId and ledger.byId[numericId] or nil
   local titleRec = key and ledger.byTitle[key] or nil
-  if not rec and titleRec and titleRec.ids[1] then
+  local trustId = numericId ~= nil and ledger.canReadIds
+  if not rec and not trustId and titleRec and titleRec.ids[1] then
     rec = ledger.byId[titleRec.ids[1]]
   end
   if not rec and not titleRec then
@@ -238,8 +239,8 @@ function TG:GetQuestEvidence(id, title)
   end
 
   local result = {
-    id = rec and rec.id or (titleRec and titleRec.ids[1] or nil),
-    title = (rec and rec.title) or (titleRec and titleRec.title) or title,
+    id = rec and rec.id or (trustId and numericId or (titleRec and titleRec.ids[1] or nil)),
+    title = (rec and rec.title) or (not trustId and titleRec and titleRec.title) or title,
     inLog = false,
     complete = false,
     turnedIn = false,
@@ -250,7 +251,7 @@ function TG:GetQuestEvidence(id, title)
     result.complete = rec.complete == true
     result.logIndex = rec.logIndex
   end
-  if titleRec then
+  if titleRec and not trustId then
     result.inLog = result.inLog or titleRec.inLog == true
     result.complete = result.complete or titleRec.complete == true
     result.logIndex = result.logIndex or titleRec.logIndex
@@ -263,7 +264,7 @@ function TG:GetQuestEvidence(id, title)
       result.turnedIn = true
     end
   end
-  if key and not result.inLog and ledger.turnedInTitles[key] then
+  if key and not result.inLog and not trustId and ledger.turnedInTitles[key] then
     result.turnedIn = true
   end
   return result

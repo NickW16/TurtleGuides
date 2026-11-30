@@ -21,6 +21,21 @@ local function fresh()
 end
 
 return {
+  test_xp_level_gates_both_directions = function()
+    local TG = fresh()
+    local level = 24
+    _G.UnitLevel = function()
+      return level
+    end
+    local below = { elements = { { t = "cmd", tag = "xp", args = { "<25", "1" } } } }
+    local above = { elements = { { t = "cmd", tag = "xp", args = { ">25", "1" } } } }
+    env.eq(TG:EvaluateConditions(below), true)
+    env.eq(TG:EvaluateConditions(above), false)
+    level = 25
+    env.eq(TG:EvaluateConditions(below), false)
+    env.eq(TG:EvaluateConditions(above), true)
+  end,
+
   test_item_count_condition_met = function()
     local TG = fresh()
     _G.GetContainerNumSlots = function()

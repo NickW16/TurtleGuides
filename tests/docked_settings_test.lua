@@ -9,6 +9,7 @@ local function fresh()
     "src/ui/Icons.lua",
     "src/ui/Text.lua",
     "src/ui/Scrollbar.lua",
+    "src/ui/Windows.lua",
     "src/ui/Picker.lua",
     "src/ui/Settings.lua"
   )

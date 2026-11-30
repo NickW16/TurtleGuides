@@ -8,6 +8,8 @@ local WINDOW_W = 280
 local WINDOW_H = 360
 local FOOTER_H = 16
 local SCROLLBAR_W = 8
+local STEPS_PER_PAGE = 10
+local MAX_STEP_ENTRIES = 6
 local BAR = "Interface\\AddOns\\TurtleGuides\\Media\\BarTexture"
 local DOT = "Interface\\Buttons\\WHITE8X8"
 local TITLE_COLOR = Theme.text.title
@@ -49,6 +51,7 @@ end
 local results = {}
 local selected = 1
 local collapsed = {}
+local stepsPage = 1
 
 local function panel(frame)
   frame:SetBackdrop({
@@ -149,7 +152,7 @@ local function applyMenuLayout(picker)
   picker.search:SetWidth(width - 28)
   picker.scroll:ClearAllPoints()
   picker.scroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -60)
-  picker.scroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, 8 + FOOTER_H)
+  picker.scroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, FOOTER_H)
   local contentW = width - SCROLLBAR_W
   picker.content:SetWidth(contentW)
   for _, row in ipairs(picker.rows or {}) do
@@ -161,6 +164,143 @@ local function applyMenuLayout(picker)
     settings:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -32)
     settings:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, 8 + FOOTER_H)
   end
+end
+
+local function applyStepsLayout(picker)
+  picker.stepScroll:ClearAllPoints()
+  picker.stepScroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -40)
+  picker.stepScroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, FOOTER_H)
+  local contentW = WINDOW_W - 16 - SCROLLBAR_W
+  picker.stepContent:SetWidth(contentW)
+  for _, row in ipairs(picker.stepRows or {}) do
+    row:SetWidth(contentW)
+  end
+end
+
+local function getStepRow(picker, index, width)
+  while table.getn(picker.stepRows) < index do
+    local row = TG.UI.Windows.createRow(picker.stepContent)
+    row:SetWidth(width)
+    table.insert(picker.stepRows, row)
+  end
+  return picker.stepRows[index]
+end
+
+local function ensureStepRows(picker)
+  local needed = STEPS_PER_PAGE * (1 + MAX_STEP_ENTRIES)
+  while table.getn(picker.stepRows) < needed do
+    local row = TG.UI.Windows.createRow(picker.stepContent)
+    row:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
+    row:Hide()
+    table.insert(picker.stepRows, row)
+  end
+end
+
+local function placeStepRow(row, content, width, y, height)
+  row:SetWidth(width)
+  row:ClearAllPoints()
+  row:SetPoint("TOPLEFT", content, "TOPLEFT", 0, y)
+  row:SetHeight(height)
+  row:Show()
+  return y - height - 1
+end
+
+function TG:RefreshStepPreview()
+  local picker = State.picker
+  if not picker or not picker.stepScroll:IsShown() then
+    return
+  end
+  local Windows = TG.UI.Windows
+  if not Windows or not Windows.renderRow or not Windows.createRow then
+    return
+  end
+  local guide = self.currentGuide
+  local steps = guide and guide.steps or {}
+  local total = table.getn(steps)
+  local pages = math.max(1, math.ceil(total / STEPS_PER_PAGE))
+  stepsPage = math.max(1, math.min(pages, stepsPage))
+  local from = (stepsPage - 1) * STEPS_PER_PAGE + 1
+  local to = math.min(total, from + STEPS_PER_PAGE - 1)
+  picker.pageLabel:SetText(stepsPage .. "/" .. pages)
+  local gap = 8
+  local labelW = picker.pageLabel:GetStringWidth() or 20
+  local prevW = picker.pagePrev:GetWidth()
+  local nextW = picker.pageNext:GetWidth()
+  picker.pageNav:SetWidth(prevW + gap + labelW + gap + nextW)
+  picker.pagePrev:ClearAllPoints()
+  picker.pagePrev:SetPoint("LEFT", picker.pageNav, "LEFT", 0, 0)
+  picker.pageLabel:ClearAllPoints()
+  picker.pageLabel:SetPoint("LEFT", picker.pageNav, "LEFT", prevW + gap, 0)
+  picker.pageNext:ClearAllPoints()
+  picker.pageNext:SetPoint("LEFT", picker.pageNav, "LEFT", prevW + gap + labelW + gap, 0)
+  local prevColor = stepsPage > 1 and Theme.accent or Theme.control.iconMuted
+  local nextColor = stepsPage < pages and Theme.accent or Theme.control.iconMuted
+  if picker.pagePrev.icon then
+    picker.pagePrev.icon:SetVertexColor(unpack(prevColor))
+  end
+  if picker.pageNext.icon then
+    picker.pageNext.icon:SetVertexColor(unpack(nextColor))
+  end
+
+  local width = picker.stepContent:GetWidth() or (WINDOW_W - 16 - SCROLLBAR_W)
+  local used, y = 0, -2
+
+  if total == 0 then
+    local row = getStepRow(picker, 1, width)
+    used = 1
+    local height =
+      Windows.renderRow(row, "No guide selected", nil, nil, true, width, nil, nil, nil, nil, nil, false, nil, false)
+    y = placeStepRow(row, picker.stepContent, width, y, height)
+  else
+    for i = from, to do
+      local step = steps[i]
+      local header = getStepRow(picker, used + 1, width)
+      used = used + 1
+      local height =
+        Windows.renderRow(header, "Step " .. i, nil, nil, true, width, nil, nil, nil, nil, nil, false, nil, false)
+      if i == self.currentStepIndex then
+        header.text:SetTextColor(ACTIVE_COLOR[1], ACTIVE_COLOR[2], ACTIVE_COLOR[3])
+      end
+      y = placeStepRow(header, picker.stepContent, width, y, height)
+
+      local entries = Text.entries(step)
+      local count = math.min(table.getn(entries), MAX_STEP_ENTRIES)
+      if count == 0 then
+        count = 1
+        entries = { { text = "", state = "note" } }
+      end
+      for j = 1, count do
+        local row = getStepRow(picker, used + 1, width)
+        used = used + 1
+        local entry = entries[j]
+        local rowHeight = Windows.renderRow(
+          row,
+          entry.text,
+          entry.state,
+          entry.el,
+          false,
+          width,
+          entry.icon,
+          entry.iconColor,
+          entry.bulletIcon,
+          entry.child,
+          entry.contentIcon,
+          false,
+          nil,
+          false,
+          entry.contentIcons
+        )
+        y = placeStepRow(row, picker.stepContent, width, y, rowHeight)
+      end
+      y = y - 3
+    end
+  end
+
+  for i = used + 1, table.getn(picker.stepRows) do
+    picker.stepRows[i]:Hide()
+  end
+  picker.stepContent:SetHeight(math.max(20, math.abs(y) + 4))
+  picker.stepScrollbar:update()
 end
 
 local function moveSelection(delta)
@@ -214,25 +354,53 @@ function TG:ShowMenu(view)
     self:CreateGuidePicker()
   end
   local picker = State.picker
-  local guides = view ~= "settings"
-  if not guides and not State.settings then
+  local isGuides = view == "guides"
+  local isSteps = view == "steps"
+  local isSettings = not isGuides and not isSteps
+  if isSettings and not State.settings then
     self:CreateSettings()
   end
   for _, el in ipairs(picker.guideElements or {}) do
-    if guides then
+    if isGuides then
       el:Show()
     else
       el:Hide()
     end
   end
   if State.settings then
-    if guides then
-      State.settings:Hide()
-    else
+    if isSettings then
       State.settings:Show()
+    else
+      State.settings:Hide()
     end
   end
-  picker._view = guides and "guides" or "settings"
+  for _, el in ipairs(picker.stepElements or {}) do
+    if isSteps then
+      el:Show()
+    else
+      el:Hide()
+    end
+  end
+  for _, el in ipairs(picker.footerElements or {}) do
+    if isSteps then
+      el:Hide()
+    else
+      el:Show()
+    end
+  end
+  if isSteps then
+    stepsPage = 1
+  end
+  if picker.stepGuideLabel then
+    local guide = self.currentGuide
+    if guide then
+      local label = routeLabel(guide.category, guide.group, guide.category)
+      picker.stepGuideLabel:SetText(label .. " - " .. (guide.name or ""))
+    else
+      picker.stepGuideLabel:SetText("No guide selected")
+    end
+  end
+  picker._view = isSteps and "steps" or (isGuides and "guides" or "settings")
   if picker.title then
     picker.title:SetText("TurtleGuides")
   end
@@ -241,10 +409,16 @@ function TG:ShowMenu(view)
     local color = active and ACTIVE_COLOR or MUTED
     tab.text:SetTextColor(color[1], color[2], color[3])
   end
-  applyMenuLayout(picker)
+  if isSteps then
+    applyStepsLayout(picker)
+  else
+    applyMenuLayout(picker)
+  end
   picker:Show()
   captureEscape(picker.close)
-  if guides then
+  if isSteps then
+    self:RefreshStepPreview()
+  elseif isGuides then
     self:RefreshGuidePicker()
   elseif self.RefreshSettings then
     self:RefreshSettings()
@@ -398,7 +572,7 @@ function TG:CreateGuidePicker()
     text:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
     Text.register(text, 10)
     button.text = text
-    button:SetWidth(math.max(40, (text:GetStringWidth() or 40) + 2))
+    button:SetWidth((text:GetStringWidth() or 40) + 4)
     button:SetScript("OnClick", function()
       TG:ShowMenu(view)
     end)
@@ -407,8 +581,9 @@ function TG:CreateGuidePicker()
   end
 
   picker.settingsTab = viewTab("Settings", "settings", close, -8)
-  picker.guidesTab = viewTab("Guides", "guides", picker.settingsTab, -8)
-  picker.viewTabs = { picker.guidesTab, picker.settingsTab }
+  picker.stepsTab = viewTab("Steps", "steps", picker.settingsTab, -8)
+  picker.guidesTab = viewTab("Guides", "guides", picker.stepsTab, -8)
+  picker.viewTabs = { picker.guidesTab, picker.stepsTab, picker.settingsTab }
 
   local footerBg = picker:CreateTexture(nil, "BORDER")
   footerBg:SetTexture(BAR)
@@ -472,6 +647,7 @@ function TG:CreateGuidePicker()
   version:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
   Text.register(version, 10)
   picker.version = version
+  picker.footerElements = { picker.githubButton, picker.kofiButton, version }
 
   local fieldBox = CreateFrame("Frame", nil, picker)
   fieldBox:SetWidth(WINDOW_W - 16)
@@ -520,7 +696,7 @@ function TG:CreateGuidePicker()
 
   local scroll = CreateFrame("ScrollFrame", "TurtleGuidesPickerScroll", picker)
   scroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -60)
-  scroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, 8 + FOOTER_H)
+  scroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, FOOTER_H)
   local content = CreateFrame("Frame", nil, scroll)
   content:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
   content:SetHeight(1)
@@ -529,6 +705,54 @@ function TG:CreateGuidePicker()
   picker.content = content
   picker.guideElements = { fieldBox, search, placeholder, scroll }
   picker.scrollbar = TG.UI.Scrollbar.create(scroll, content)
+
+  local stepScroll = CreateFrame("ScrollFrame", "TurtleGuidesPickerStepScroll", picker)
+  stepScroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -40)
+  stepScroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, FOOTER_H)
+  stepScroll:EnableMouse(true)
+  local stepContent = CreateFrame("Frame", nil, stepScroll)
+  stepContent:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
+  stepContent:SetHeight(1)
+  stepScroll:SetScrollChild(stepContent)
+  picker.stepScroll = stepScroll
+  picker.stepContent = stepContent
+  picker.stepScrollbar = TG.UI.Scrollbar.create(stepScroll, stepContent)
+  picker.stepRows = {}
+  ensureStepRows(picker)
+
+  local stepGuideLabel = picker:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  stepGuideLabel:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -24)
+  Text.register(stepGuideLabel, 11)
+  Theme:Bind(stepGuideLabel, "SetTextColor", Theme.text.link)
+  picker.stepGuideLabel = stepGuideLabel
+
+  local pageNav = CreateFrame("Frame", nil, picker)
+  pageNav:SetHeight(10)
+  pageNav:SetPoint("BOTTOM", picker, "BOTTOM", 0, 3)
+  picker.pageNav = pageNav
+
+  local function footerArrow(texture, label, delta)
+    return TG.UI.Windows.iconButton(pageNav, texture, label, function()
+      stepsPage = math.max(1, stepsPage + delta)
+      TG:RefreshStepPreview()
+    end, 10, true)
+  end
+
+  local pagePrev = footerArrow("Interface\\AddOns\\TurtleGuides\\Media\\NavChevronLeft", "Previous page", -1)
+  local pageLabel = pageNav:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  Theme:Bind(pageLabel, "SetTextColor", MUTED)
+  Text.register(pageLabel, 10)
+  local pageNext = footerArrow("Interface\\AddOns\\TurtleGuides\\Media\\NavChevronRight", "Next page", 1)
+  picker.pagePrev = pagePrev
+  picker.pageLabel = pageLabel
+  picker.pageNext = pageNext
+
+  picker.stepElements = { stepGuideLabel, stepScroll, pageNav, pagePrev, pageLabel, pageNext }
+  stepGuideLabel:Hide()
+  stepScroll:Hide()
+  pagePrev:Hide()
+  pageLabel:Hide()
+  pageNext:Hide()
 
   picker.rows = {}
   for i = 1, 16 do

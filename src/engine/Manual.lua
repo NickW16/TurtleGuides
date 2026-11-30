@@ -214,6 +214,9 @@ function TG:SignalManualAction(tag, step)
 end
 
 function TG:ManualActionDetected(el, stepKey)
+  if el and el._tgManualDone then
+    return true
+  end
   local tag = el and el.tag
   if tag == "hs" or tag == "hearth" then
     local signals = self._manualSignals
@@ -233,7 +236,7 @@ function TG:ManualActionDetected(el, stepKey)
     if place and bind and samePlace(place, bind) then
       return true
     end
-    if self._bindSignal and (not place or not bind or samePlace(place, bind)) then
+    if self._bindSignal then
       return true
     end
     return false

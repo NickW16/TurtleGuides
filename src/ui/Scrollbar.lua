@@ -54,8 +54,11 @@ function Scrollbar.create(scroll, content, width)
 
   local track = CreateFrame("Frame", nil, scroll)
   track:SetWidth(width)
-  track:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, -btnH)
-  track:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 0, btnH)
+  track:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, 0)
+  track:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 0, 0)
+  if track.SetFrameLevel then
+    track:SetFrameLevel(math.max(0, (scroll:GetFrameLevel() or 1) - 1))
+  end
   track:SetBackdrop({ bgFile = TRACK_TEX })
   if Theme.Bind then
     Theme:Bind(track, "SetBackdropColor", Theme.control.scrollbar)

@@ -203,9 +203,16 @@ function Text.element(el)
     return "Have: " .. colorName(itemName(args[1]), ITEM_COLOR)
   elseif tag == "xp" then
     local level = tonumber(args[1])
+    local op = ">="
     if TG.ParseXpArg then
-      local _, parsedLevel = TG:ParseXpArg(args[1])
-      level = parsedLevel or level
+      op, level = TG:ParseXpArg(args[1])
+      level = level or tonumber(args[1])
+    end
+    if op == "<" and level then
+      return "Level below " .. level
+    end
+    if op == ">" and level then
+      return "Level " .. level .. "+"
     end
     return level and ("Reach level " .. level) or "Gain experience"
   elseif tag == "hs" or tag == "hearth" then

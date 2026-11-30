@@ -957,6 +957,7 @@ step << Human Paladin
     .isQuestComplete 77617
     .goto Elwynn Forest,50.433,42.124
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Brother Sammuel|r
+    .accept 77617 >> Accept Relics of the Light
     .turnin 77617 >> Turn in Relics of the Light
     .target Brother Sammuel
 step << Human Paladin

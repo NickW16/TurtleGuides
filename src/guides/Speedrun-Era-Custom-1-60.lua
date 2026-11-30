@@ -10429,6 +10429,11 @@ step
 .goto Ashenvale,14.79,31.29
 .turnin 1009 >> Turn in Ruuzel
 step
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Raene Wolfrunner|r
+.target Raene Wolfrunner
+.goto Ashenvale,36.61,49.58
+.accept 991 >> Accept Raene's Cleansing
+step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Teronis' Corpse|r
 .target Teronis' Corpse
 .goto Ashenvale,20.31,42.33
@@ -13715,6 +13720,13 @@ step << Rogue
 >>|cRXP_WARN_Remember to re-equip your main weapon if you switched to a|r |T135641:0|t[Dagger] |cRXP_WARN_earlier|r << Rogue
 .turnin 2359 >> Turn in Klaven's Tower
 .target Master Mathias Shaw
+.accept 2607 >> Accept The Touch of Zanzil
+step << fRogue 
+.goto Stormwind City,78.0,58.8
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Doc Mixilpixil|r
+.turnin 2607 >> Turn in The Touch of Zanzil
+.target Doc Mixilpixil
+.accept 2608 >> Accept The Touch of Zanzil
 step << fRogue 
 .goto Stormwind City,78.1,59.0
 >>Type /lay on the chat and wait until the quest complete itself

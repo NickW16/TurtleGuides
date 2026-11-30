@@ -18,6 +18,20 @@ return {
     env.eq(TG.UI.Text.wrap("[Hearthstone]    from your bag", 400, 10), "[Hearthstone]    from your bag")
   end,
 
+  test_text_element_labels_xp_gates = function()
+    local TG = fresh()
+    local op
+    TG.ParseXpArg = function()
+      return op, 25, nil
+    end
+    op = "<"
+    env.eq(TG.UI.Text.element({ t = "cmd", tag = "xp", args = { "<25", "1" } }), "Level below 25")
+    op = ">"
+    env.eq(TG.UI.Text.element({ t = "cmd", tag = "xp", args = { ">25", "1" } }), "Level 25+")
+    op = ">="
+    env.eq(TG.UI.Text.element({ t = "cmd", tag = "xp", args = { "25", "1" } }), "Reach level 25")
+  end,
+
   test_text_element_preserves_colors = function()
     local TG = fresh()
     env.eq(TG.UI.Text.element({ t = "text", text = "|cffff0000Hello|r world" }), "|cffff0000Hello|r world")

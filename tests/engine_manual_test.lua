@@ -115,6 +115,27 @@ return {
     env.eq(TG:ManualActionDetected(el, "unused"), true)
   end,
 
+  test_home_action_accepts_bind_change_with_different_name = function()
+    local TG = fresh()
+    _G.GetBindLocation = function()
+      return "Deepwater Inn"
+    end
+    local el = { t = "cmd", tag = "home", text = "Set your Hearthstone to Menethil Harbor" }
+    env.eq(TG:ManualActionDetected(el, "unused"), false)
+    TG._bindSignal = true
+    env.eq(TG:ManualActionDetected(el, "unused"), true)
+  end,
+
+  test_manual_checkbox_satisfies_manual_action = function()
+    local TG = fresh()
+    local el = { t = "cmd", tag = "home", text = "Set your Hearthstone to Menethil Harbor" }
+    local step = { elements = { { t = "text", text = "Talk to Innkeeper Helbrek" }, el } }
+    TG._testStep = step
+    env.eq(TG:StepManualActionsSatisfied(step), false)
+    el._tgManualDone = true
+    env.eq(TG:StepManualActionsSatisfied(step), true)
+  end,
+
   test_manual_checkbox_override = function()
     local TG = fresh()
     local el = { t = "cmd", tag = "accept" }
