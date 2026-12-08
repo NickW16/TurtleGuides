@@ -222,14 +222,14 @@ local function renderRow(
   local iconSize = Text.size(renderSize)
   local iconPad = 3
   local displayText = text or ""
-  for index = table.getn(anchors), 1, -1 do
+  for index = #anchors, 1, -1 do
     local anchor = anchors[index]
     displayText = string.sub(displayText, 1, anchor) .. ICON_MARKER .. "      " .. string.sub(displayText, anchor + 1)
   end
   local wrapped, lines = Text.wrap(displayText, textWidth, renderSize)
   local placements = {}
   local search = 1
-  for _ = 1, table.getn(anchors) do
+  for _ = 1, #anchors do
     local start, finish = string.find(wrapped, ICON_MARKER, search, true)
     if not start then
       break
@@ -308,7 +308,7 @@ local function renderRow(
   end
   if not isHeader then
     for _, item in ipairs(contentIcons or {}) do
-      if used < table.getn(pool) then
+      if used < #pool then
         used = used + 1
         applyIcon(used, item.texture, placements[used])
       end
@@ -318,7 +318,7 @@ local function renderRow(
       applyIcon(1, contentIcon, placements[1])
     end
   end
-  for index = used + 1, table.getn(pool) do
+  for index = used + 1, #pool do
     pool[index]:Hide()
     holders[index]:Hide()
   end
@@ -984,7 +984,7 @@ local function auxEntries(step)
       table.insert(result, entry)
     end
   end
-  if table.getn(result) == 0 and table.getn(all) > 0 then
+  if #result == 0 and #all > 0 then
     table.insert(result, all[1])
   end
   return result
@@ -1019,7 +1019,7 @@ function TG:UpdateUI()
   end
   local index = self.currentStepIndex or 1
   local steps = guide.steps or {}
-  local total = table.getn(steps)
+  local total = #steps
   main.title:SetText((guide.name and guide.name ~= "" and guide.name) or "TurtleGuide")
   main.guideName:SetText(guideLabel(guide))
   main.progress:SetText(index .. "/" .. total)
@@ -1029,7 +1029,7 @@ function TG:UpdateUI()
   local smallData = { { title = "Step " .. index, entries = Text.entries(current) } }
   local auxSteps = (self.GetActiveAuxSteps and self:GetActiveAuxSteps()) or {}
   for _, aux in ipairs(auxSteps) do
-    if aux ~= current and table.getn(smallData) < MAX_SMALL then
+    if aux ~= current and #smallData < MAX_SMALL then
       table.insert(smallData, { title = "Step " .. tostring(aux.index), entries = auxEntries(aux), dim = true })
     end
   end
@@ -1055,7 +1055,7 @@ function TG:UpdateUI()
   local last = math.min(total, index + MAX_STEPS)
   for stepIndex = index + 1, last do
     local entries = Text.entries(steps[stepIndex])
-    local count = math.min(table.getn(entries), MAX_TASKS)
+    local count = math.min(#entries, MAX_TASKS)
     if count == 0 then
       count = 1
       entries = { { text = "", state = "note" } }
@@ -1103,7 +1103,7 @@ function TG:UpdateUI()
     end
     y = y - (GROUP_GAP - ROW_GAP)
   end
-  for i = used + 1, table.getn(rows) do
+  for i = used + 1, #rows do
     rows[i]:Hide()
   end
   main.content:SetHeight(math.max(20, math.abs(y) + 4))

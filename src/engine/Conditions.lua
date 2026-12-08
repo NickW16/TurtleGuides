@@ -5,6 +5,25 @@ local Quests = TG.Engine.Quests
 local Conditions = {}
 TG.Engine.Conditions = Conditions
 
+local function bagSlots(bag)
+  if TG.GetContainerNumSlots then
+    return TG:GetContainerNumSlots(bag)
+  end
+  if GetContainerNumSlots then
+    return GetContainerNumSlots(bag)
+  end
+  return 0
+end
+
+local function bagLink(bag, slot)
+  if TG.GetContainerItemLink then
+    return TG:GetContainerItemLink(bag, slot)
+  end
+  if GetContainerItemLink then
+    return GetContainerItemLink(bag, slot)
+  end
+end
+
 function TG:IsSoftcoreStep(step)
   if not step then
     return false
@@ -23,10 +42,7 @@ function TG:ShouldSkipStepForHardcoreMode(step)
 end
 
 local function canReadBags()
-  if not GetContainerNumSlots then
-    return false
-  end
-  local ok, slots = pcall(GetContainerNumSlots, 0)
+  local ok, slots = pcall(bagSlots, 0)
   return ok and type(slots) == "number"
 end
 
@@ -68,26 +84,31 @@ local function itemCooldown(id)
       return start, duration
     end
   end
-  if not GetContainerNumSlots then
-    return nil
-  end
   local found = false
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = bagSlots(bag) or 0
     for slot = 1, slots do
       local itemId
-      if GetContainerItemID then
+      local C = _G.C_Container
+      if C and C.GetContainerItemID then
+        itemId = C.GetContainerItemID(bag, slot)
+      elseif GetContainerItemID then
         itemId = GetContainerItemID(bag, slot)
       end
-      if not itemId and GetContainerItemLink then
-        local link = GetContainerItemLink(bag, slot)
+      if not itemId then
+        local link = bagLink(bag, slot)
         if link and TG.GetItemIdFromLink then
           itemId = TG:GetItemIdFromLink(link)
         end
       end
       if tonumber(itemId) == id then
         found = true
-        if GetContainerItemCooldown then
+        if C and C.GetContainerItemCooldown then
+          local start, duration = C.GetContainerItemCooldown(bag, slot)
+          if start and duration and duration > 0 then
+            return start, duration
+          end
+        elseif GetContainerItemCooldown then
           local start, duration = GetContainerItemCooldown(bag, slot)
           if start and duration and duration > 0 then
             return start, duration
@@ -202,7 +223,7 @@ local function checkQuestComplete(id)
 end
 
 local function elementQuestIds(el)
-  if el and el.questIds and table.getn(el.questIds) > 0 then
+  if el and el.questIds and #el.questIds > 0 then
     return el.questIds
   end
   local ids = {}

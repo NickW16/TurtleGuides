@@ -13,6 +13,34 @@ local function autoOn()
   return TG.db and TG.db.autoTurnIn
 end
 
+local function bagSlots(bag)
+  if TG.GetContainerNumSlots then
+    return TG:GetContainerNumSlots(bag)
+  end
+  if GetContainerNumSlots then
+    return GetContainerNumSlots(bag)
+  end
+  return 0
+end
+
+local function bagLink(bag, slot)
+  if TG.GetContainerItemLink then
+    return TG:GetContainerItemLink(bag, slot)
+  end
+  if GetContainerItemLink then
+    return GetContainerItemLink(bag, slot)
+  end
+end
+
+local function bagInfo(bag, slot)
+  if TG.GetContainerItemInfo then
+    return TG:GetContainerItemInfo(bag, slot)
+  end
+  if GetContainerItemInfo then
+    return GetContainerItemInfo(bag, slot)
+  end
+end
+
 local function canAutoTurnin(questId)
   local now = GetTime and GetTime() or 0
   if TG._lastAutoTurninQuest == questId and (now - TG._lastAutoTurnin) < TG._autoTurninCooldown then
@@ -28,9 +56,9 @@ end
 
 local function hasBagSpace()
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = bagSlots(bag) or 0
     for slot = 1, slots do
-      local _, count = GetContainerItemInfo(bag, slot)
+      local _, count = bagInfo(bag, slot)
       if not count then
         return true
       end
@@ -287,7 +315,7 @@ function TG:AutoSelectTaxiGossip()
     return false
   end
   local options = { GetGossipOptions() }
-  for i = 1, table.getn(options) - 1, 2 do
+  for i = 1, #options - 1, 2 do
     local kind = options[i + 1]
     if kind and string.lower(tostring(kind)) == "taxi" then
       if SelectGossipOption then
@@ -381,9 +409,9 @@ function TG:AutoUseQuestItems()
     return
   end
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = bagSlots(bag) or 0
     for slot = 1, slots do
-      local link = GetContainerItemLink(bag, slot)
+      local link = bagLink(bag, slot)
       if link then
         local id = tonumber(string.match(link, "item:(%d+)"))
         if id and ids[id] then
@@ -392,7 +420,11 @@ function TG:AutoUseQuestItems()
           end
           TG._autoUseStep = TG.currentStepIndex
           TG._autoUseItem = id
-          UseContainerItem(bag, slot)
+          if TG.UseContainerItem then
+            TG:UseContainerItem(bag, slot)
+          elseif UseContainerItem then
+            UseContainerItem(bag, slot)
+          end
           if TG.SignalManualAction then
             TG:SignalManualAction("use")
           end

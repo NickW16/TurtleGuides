@@ -151,8 +151,8 @@ local function buildGuideItemIdMap()
   if guideItemIdByName then
     return
   end
-  local hasGuides = TG.guides and table.getn(TG.guides) > 0
-  local hasRaw = TG.rawGuides and table.getn(TG.rawGuides) > 0
+  local hasGuides = TG.guides and #TG.guides > 0
+  local hasRaw = TG.rawGuides and #TG.rawGuides > 0
   if not hasGuides and not hasRaw then
     return
   end
@@ -272,15 +272,14 @@ function TG:GetItemCountByName(name)
   local count = 0
   local found = false
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag)
+    local slots = bagNumSlots(bag)
     if slots then
       for slot = 1, slots do
-        local link = GetContainerItemLink(bag, slot)
+        local link = bagItemLink(bag, slot)
         if link then
           local iname = GetItemInfo and GetItemInfo(link)
           if iname and string.lower(iname) == string.lower(name) then
-            local _, c = GetContainerItemInfo(bag, slot)
-            count = count + (c or 1)
+            count = count + bagItemCount(bag, slot)
             found = true
           end
         end

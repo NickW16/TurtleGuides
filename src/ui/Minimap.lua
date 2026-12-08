@@ -49,7 +49,7 @@ function TG:InitMinimap()
         white[3]
       )
       GameTooltip:AddLine(
-        "Step " .. (TG.currentStepIndex or 1) .. " / " .. table.getn(TG.currentGuide.steps or {}),
+        "Step " .. (TG.currentStepIndex or 1) .. " / " .. #(TG.currentGuide.steps or {}),
         muted[1],
         muted[2],
         muted[3]

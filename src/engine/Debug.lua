@@ -88,7 +88,7 @@ function TG:DebugCurrentStep()
     self:Print(s)
   end
 
-  add("Debug guide: " .. (guide.name or guide.key or "?") .. " step " .. idx .. "/" .. table.getn(guide.steps or {}))
+  add("Debug guide: " .. (guide.name or guide.key or "?") .. " step " .. idx .. "/" .. #(guide.steps or {}))
   add("  guide key: " .. tostring(guide.key or "?"))
   local cursor = self.cdb and self.cdb.guideCursors and self.cdb.guideCursors[guide.key]
     or self.cdb and self.cdb.stepIndex
@@ -112,7 +112,7 @@ function TG:DebugCurrentStep()
     for i, el in ipairs(step.elements) do
       local args = ""
       if el.args then
-        for j = 1, table.getn(el.args) do
+        for j = 1, #el.args do
           if j > 1 then
             args = args .. ","
           end
@@ -124,7 +124,7 @@ function TG:DebugCurrentStep()
         text = string.sub(text, 1, 120) .. "..."
       end
       local ids = ""
-      if el.questIds and table.getn(el.questIds) > 0 then
+      if el.questIds and #el.questIds > 0 then
         ids = table.concat(el.questIds, ",")
       end
       add(

@@ -63,27 +63,29 @@ return {
   end,
 
   test_quest_log_shims_work = function()
-    fresh()
-    env.eq(_G.GetNumQuestLogEntries(), 3)
-    local title, _, _, isHeader, _, complete, questID = _G.GetQuestLogTitle(2)
+    local TG = fresh()
+    env.eq(_G.GetNumQuestLogEntries, nil)
+    env.eq(_G.GetQuestLogTitle, nil)
+    env.eq(TG:GetNumQuestLogEntries(), 3)
+    local title, _, _, isHeader, _, complete, questID = TG:GetQuestLogTitle(2)
     env.eq(title, "First Quest")
     env.eq(isHeader, false)
     env.eq(complete, nil)
     env.eq(questID, 101)
 
-    local t2, _, _, _, _, c2 = _G.GetQuestLogTitle(3)
+    local t2, _, _, _, _, c2 = TG:GetQuestLogTitle(3)
     env.eq(t2, "Second Quest")
     env.eq(c2, 1)
   end,
 
   test_quest_objective_shims_work = function()
-    fresh()
-    env.eq(_G.GetNumQuestLeaderBoards(2), 2)
-    local text, objType, done = _G.GetQuestLogLeaderBoard(1, 2)
+    local TG = fresh()
+    env.eq(TG:GetNumQuestLeaderBoards(2), 2)
+    local text, objType, done = TG:GetQuestLogLeaderBoard(1, 2)
     env.eq(text, "Kill 3 boars")
     env.eq(objType, "monster")
     env.eq(done, nil)
-    local _, _, done2 = _G.GetQuestLogLeaderBoard(2, 2)
+    local _, _, done2 = TG:GetQuestLogLeaderBoard(2, 2)
     env.eq(done2, 1)
   end,
 
@@ -105,9 +107,67 @@ return {
   end,
 
   test_map_position_shim_returns_112_style_coords = function()
-    fresh()
-    local x, y = _G.GetPlayerMapPosition("player")
+    local TG = fresh()
+    env.eq(_G.GetPlayerMapPosition, nil)
+    local x, y = TG:GetPlayerMapPosition("player")
     env.eq(x, 0.25)
     env.eq(y, 0.5)
+  end,
+
+  test_container_use_does_not_taint_global = function()
+    env.reset()
+    _G.GetNumQuestLogEntries = nil
+    _G.GetQuestLogTitle = nil
+    _G.GetNumQuestLeaderBoards = nil
+    _G.GetQuestLogLeaderBoard = nil
+    _G.GetPlayerMapPosition = nil
+    _G.UseContainerItem = nil
+    _G.PickupContainerItem = nil
+    _G.GetContainerNumSlots = nil
+    _G.GetContainerItemLink = nil
+    _G.GetContainerItemInfo = nil
+    _G.GetBuildInfo = function()
+      return "1.0.0", "70334", "Jan 1 2026", 16001
+    end
+    _G.C_QuestLog = nil
+    _G.C_Map = nil
+    local called = {}
+    _G.C_Container = {
+      GetContainerNumSlots = function()
+        return 2
+      end,
+      GetContainerItemLink = function(bag, slot)
+        return "link:" .. bag .. ":" .. slot
+      end,
+      GetContainerItemInfo = function()
+        return { iconFileID = 1, stackCount = 3, isLocked = false }
+      end,
+      UseContainerItem = function(bag, slot)
+        table.insert(called, { bag = bag, slot = slot })
+        return "ok"
+      end,
+      PickupContainerItem = function() end,
+    }
+
+    local TG = env.load("src/Core.lua", "src/compat/Forever.lua")
+
+    -- must not create secure-tainting globals on modern clients
+    env.eq(_G.UseContainerItem, nil)
+    env.eq(_G.PickupContainerItem, nil)
+    env.eq(_G.GetContainerNumSlots, nil)
+    env.eq(_G.GetContainerItemLink, nil)
+    env.eq(_G.GetContainerItemInfo, nil)
+
+    -- addon code uses TG helpers instead
+    local r = TG:UseContainerItem(2, 5)
+    env.eq(r, "ok")
+    env.eq(called[1].bag, 2)
+    env.eq(called[1].slot, 5)
+
+    -- read helpers still work
+    env.eq(TG:GetContainerNumSlots(1), 2)
+    env.eq(TG:GetContainerItemLink(1, 2), "link:1:2")
+    local _, count = TG:GetContainerItemInfo(1, 2)
+    env.eq(count, 3)
   end,
 }

@@ -178,7 +178,7 @@ local function applyStepsLayout(picker)
 end
 
 local function getStepRow(picker, index, width)
-  while table.getn(picker.stepRows) < index do
+  while #picker.stepRows < index do
     local row = TG.UI.Windows.createRow(picker.stepContent)
     row:SetWidth(width)
     table.insert(picker.stepRows, row)
@@ -188,7 +188,7 @@ end
 
 local function ensureStepRows(picker)
   local needed = STEPS_PER_PAGE * (1 + MAX_STEP_ENTRIES)
-  while table.getn(picker.stepRows) < needed do
+  while #picker.stepRows < needed do
     local row = TG.UI.Windows.createRow(picker.stepContent)
     row:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
     row:Hide()
@@ -216,7 +216,7 @@ function TG:RefreshStepPreview()
   end
   local guide = self.currentGuide
   local steps = guide and guide.steps or {}
-  local total = table.getn(steps)
+  local total = #steps
   local pages = math.max(1, math.ceil(total / STEPS_PER_PAGE))
   stepsPage = math.max(1, math.min(pages, stepsPage))
   local from = (stepsPage - 1) * STEPS_PER_PAGE + 1
@@ -264,7 +264,7 @@ function TG:RefreshStepPreview()
       y = placeStepRow(header, picker.stepContent, width, y, height)
 
       local entries = Text.entries(step)
-      local count = math.min(table.getn(entries), MAX_STEP_ENTRIES)
+      local count = math.min(#entries, MAX_STEP_ENTRIES)
       if count == 0 then
         count = 1
         entries = { { text = "", state = "note" } }
@@ -296,7 +296,7 @@ function TG:RefreshStepPreview()
     end
   end
 
-  for i = used + 1, table.getn(picker.stepRows) do
+  for i = used + 1, #picker.stepRows do
     picker.stepRows[i]:Hide()
   end
   picker.stepContent:SetHeight(math.max(20, math.abs(y) + 4))
@@ -304,7 +304,7 @@ function TG:RefreshStepPreview()
 end
 
 local function moveSelection(delta)
-  local count = table.getn(results)
+  local count = #results
   if count == 0 then
     selected = 1
     return
@@ -478,8 +478,8 @@ local function makePickerRow(picker, i)
 end
 
 local function ensureRows(picker, count)
-  while table.getn(picker.rows) < count do
-    makePickerRow(picker, table.getn(picker.rows) + 1)
+  while #picker.rows < count do
+    makePickerRow(picker, #picker.rows + 1)
   end
 end
 
@@ -805,11 +805,11 @@ function TG:RefreshGuidePicker()
         table.insert(matches, guide)
       end
     end
-    if table.getn(matches) > 0 then
+    if #matches > 0 then
       local hidden = (query == "") and collapsed[category.name] and true or false
       table.insert(results, {
         kind = "header",
-        label = category.name .. " (" .. table.getn(matches) .. ")",
+        label = category.name .. " (" .. #matches .. ")",
         category = category.name,
         hidden = hidden,
       })
@@ -834,11 +834,11 @@ function TG:RefreshGuidePicker()
   end
   if firstGuide == 0 then
     selected = 1
-  elseif selected < firstGuide or selected > table.getn(results) or results[selected].kind ~= "guide" then
+  elseif selected < firstGuide or selected > #results or results[selected].kind ~= "guide" then
     selected = firstGuide
   end
 
-  ensureRows(picker, table.getn(results))
+  ensureRows(picker, #results)
   for i, row in ipairs(picker.rows) do
     local item = results[i]
     if item then
@@ -886,7 +886,7 @@ function TG:RefreshGuidePicker()
       row:Hide()
     end
   end
-  picker.content:SetHeight(math.max(1, table.getn(results) * ROW_HEIGHT))
+  picker.content:SetHeight(math.max(1, #results * ROW_HEIGHT))
   picker.scrollbar:ensure(selected, ROW_HEIGHT)
   picker.scrollbar:update()
 end
