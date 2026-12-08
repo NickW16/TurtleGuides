@@ -1,6 +1,6 @@
 # TurtleGuides
 
-Leveling guide addon for Turtle WoW 1.12.1. pfQuest and ClassicAPI are required dependencies. See [Dependencies](docs/DEPENDENCIES.md) for the exact APIs and source files.
+Leveling guide addon for Turtle WoW 1.12.1. It also includes compatibility for the OctoWoW Forever client (Mainline/Camelot 16001). pfQuest and ClassicAPI are required dependencies. See [Dependencies](docs/DEPENDENCIES.md) for the exact APIs and source files.
 
 ## Preview
 
@@ -12,7 +12,9 @@ The parser supports the common RXP-style guide syntax: `.goto`, `.accept`, `.com
 
 ## Install
 
-Copy the `TurtleGuides` folder into your `Interface\AddOns` directory.
+Download the latest release archive (`.zip` or `.tar.gz`) from Releases and extract it into your `Interface\AddOns` directory (the archive already contains the `TurtleGuides` folder).
+
+For development installs, copy the `TurtleGuides` folder into your `Interface\AddOns` directory.
 
 ## Development
 

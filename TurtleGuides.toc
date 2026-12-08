@@ -8,6 +8,7 @@
 ## OptionalDeps: pfQuest, pfQuest-turtle
 
 src\Core.lua
+src\compat\Forever.lua
 src\compat\Runtime.lua
 src\core\Util.lua
 src\compat\Text.lua
