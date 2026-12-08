@@ -69,7 +69,7 @@ end
 local function showLinkPopup(url)
   local popup = State.linkPopup
   if not popup then
-    popup = CreateFrame("Frame", "TurtleGuidesLinkPopup", UIParent)
+    popup = TG:CreateFrame("Frame", "TurtleGuidesLinkPopup", UIParent)
     State.linkPopup = popup
     popup:SetWidth(320)
     popup:SetHeight(72)
@@ -85,7 +85,7 @@ local function showLinkPopup(url)
     label:SetTextColor(TITLE_COLOR[1], TITLE_COLOR[2], TITLE_COLOR[3])
     Text.register(label, 10)
 
-    local close = CreateFrame("Button", nil, popup)
+    local close = TG:CreateFrame("Button", nil, popup)
     close:SetWidth(16)
     close:SetHeight(16)
     close:SetPoint("TOPRIGHT", popup, "TOPRIGHT", -4, -3)
@@ -115,7 +115,7 @@ local function showLinkPopup(url)
       popup:Hide()
     end)
 
-    local box = CreateFrame("EditBox", "TurtleGuidesLinkBox", popup)
+    local box = TG:CreateFrame("EditBox", "TurtleGuidesLinkBox", popup)
     box:SetPoint("TOPLEFT", popup, "TOPLEFT", 8, -28)
     box:SetPoint("BOTTOMRIGHT", popup, "BOTTOMRIGHT", -8, 8)
     box:SetAutoFocus(false)
@@ -131,8 +131,8 @@ local function showLinkPopup(url)
     box:SetScript("OnEscapePressed", function()
       popup:Hide()
     end)
-    box:SetScript("OnEditFocusGained", function()
-      this:HighlightText()
+    box:SetScript("OnEditFocusGained", function(self)
+      (self or this):HighlightText()
     end)
     popup.box = box
   end
@@ -447,7 +447,7 @@ function TG:ToggleMenuView()
 end
 
 local function makePickerRow(picker, i)
-  local row = CreateFrame("Button", nil, picker.content)
+  local row = TG:CreateFrame("Button", nil, picker.content)
   row:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
   row:SetHeight(ROW_HEIGHT)
   row:SetPoint("TOPLEFT", picker.content, "TOPLEFT", 0, -(i - 1) * ROW_HEIGHT)
@@ -484,7 +484,7 @@ local function ensureRows(picker, count)
 end
 
 function TG:CreateGuidePicker()
-  local picker = CreateFrame("Frame", "TurtleGuidesPickerFrame", UIParent)
+  local picker = TG:CreateFrame("Frame", "TurtleGuidesPickerFrame", UIParent)
   State.picker = picker
   picker:SetFrameStrata("HIGH")
   if picker.SetToplevel then
@@ -496,13 +496,14 @@ function TG:CreateGuidePicker()
   picker:SetMovable(true)
   picker:EnableMouse(true)
   picker:RegisterForDrag("LeftButton")
-  picker:SetScript("OnDragStart", function()
+  picker:SetScript("OnDragStart", function(frame)
+    local f = frame or this
     if not TG.db.locked then
-      this:StartMoving()
+      f:StartMoving()
     end
   end)
-  picker:SetScript("OnDragStop", function()
-    this:StopMovingOrSizing()
+  picker:SetScript("OnDragStop", function(frame)
+    (frame or this):StopMovingOrSizing()
   end)
   panel(picker)
   picker:Hide()
@@ -530,7 +531,7 @@ function TG:CreateGuidePicker()
   Text.register(title, 12)
   picker.title = title
 
-  local close = CreateFrame("Button", "TurtleGuidesMenuCloseButton", picker)
+  local close = TG:CreateFrame("Button", "TurtleGuidesMenuCloseButton", picker)
   picker.close = close
   close:SetWidth(16)
   close:SetHeight(16)
@@ -563,7 +564,7 @@ function TG:CreateGuidePicker()
   end)
 
   local function viewTab(label, view, anchor, x)
-    local button = CreateFrame("Button", nil, picker)
+    local button = TG:CreateFrame("Button", nil, picker)
     button:SetHeight(14)
     button:SetPoint("RIGHT", anchor, "LEFT", x, 0)
     local text = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -602,7 +603,7 @@ function TG:CreateGuidePicker()
   picker.footerLine = footerLine
 
   local function footerLink(name, label, texturePath, x, onClick)
-    local button = CreateFrame("Button", nil, picker)
+    local button = TG:CreateFrame("Button", nil, picker)
     button:SetHeight(14)
     button:SetPoint("BOTTOMLEFT", picker, "BOTTOMLEFT", x, 1)
     local icon = button:CreateTexture(nil, "ARTWORK")
@@ -649,7 +650,7 @@ function TG:CreateGuidePicker()
   picker.version = version
   picker.footerElements = { picker.githubButton, picker.kofiButton, version }
 
-  local fieldBox = CreateFrame("Frame", nil, picker)
+  local fieldBox = TG:CreateFrame("Frame", nil, picker)
   fieldBox:SetWidth(WINDOW_W - 16)
   fieldBox:SetHeight(22)
   fieldBox:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -32)
@@ -657,7 +658,7 @@ function TG:CreateGuidePicker()
   fieldBox:SetBackdropColor(unpack(Theme.panel.inputBg))
   picker.fieldBox = fieldBox
 
-  local search = CreateFrame("EditBox", "TurtleGuidesPickerSearch", picker)
+  local search = TG:CreateFrame("EditBox", "TurtleGuidesPickerSearch", picker)
   search:SetWidth(WINDOW_W - 44)
   search:SetHeight(18)
   search:SetPoint("TOPLEFT", fieldBox, "TOPLEFT", 16, -2)
@@ -675,8 +676,8 @@ function TG:CreateGuidePicker()
       TG:RefreshGuidePicker()
     end
   end)
-  search:SetScript("OnKeyDown", function()
-    handleKey(arg1)
+  search:SetScript("OnKeyDown", function(_frame, key)
+    handleKey(key or arg1)
   end)
   search:SetScript("OnEscapePressed", function()
     TG:HideMenu()
@@ -694,10 +695,10 @@ function TG:CreateGuidePicker()
   placeholder:SetAlpha(1)
   picker.placeholder = placeholder
 
-  local scroll = CreateFrame("ScrollFrame", "TurtleGuidesPickerScroll", picker)
+  local scroll = TG:CreateFrame("ScrollFrame", "TurtleGuidesPickerScroll", picker)
   scroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -60)
   scroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, FOOTER_H)
-  local content = CreateFrame("Frame", nil, scroll)
+  local content = TG:CreateFrame("Frame", nil, scroll)
   content:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
   content:SetHeight(1)
   scroll:SetScrollChild(content)
@@ -706,11 +707,11 @@ function TG:CreateGuidePicker()
   picker.guideElements = { fieldBox, search, placeholder, scroll }
   picker.scrollbar = TG.UI.Scrollbar.create(scroll, content)
 
-  local stepScroll = CreateFrame("ScrollFrame", "TurtleGuidesPickerStepScroll", picker)
+  local stepScroll = TG:CreateFrame("ScrollFrame", "TurtleGuidesPickerStepScroll", picker)
   stepScroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -40)
   stepScroll:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, FOOTER_H)
   stepScroll:EnableMouse(true)
-  local stepContent = CreateFrame("Frame", nil, stepScroll)
+  local stepContent = TG:CreateFrame("Frame", nil, stepScroll)
   stepContent:SetWidth(WINDOW_W - 16 - SCROLLBAR_W)
   stepContent:SetHeight(1)
   stepScroll:SetScrollChild(stepContent)
@@ -726,7 +727,7 @@ function TG:CreateGuidePicker()
   Theme:Bind(stepGuideLabel, "SetTextColor", Theme.text.link)
   picker.stepGuideLabel = stepGuideLabel
 
-  local pageNav = CreateFrame("Frame", nil, picker)
+  local pageNav = TG:CreateFrame("Frame", nil, picker)
   pageNav:SetHeight(10)
   pageNav:SetPoint("BOTTOM", picker, "BOTTOM", 0, 3)
   picker.pageNav = pageNav

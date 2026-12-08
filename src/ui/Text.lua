@@ -394,7 +394,7 @@ local measureFont
 
 local function getMeasureFont()
   if not measureFont then
-    local holder = CreateFrame("Frame", nil, UIParent)
+    local holder = TG:CreateFrame("Frame", nil, UIParent)
     holder:Hide()
     measureFont = holder:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     Text.applyFont(measureFont, 10)

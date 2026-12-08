@@ -1,5 +1,6 @@
--- quest log access for the 1.12 client
+-- quest log access for 1.12 and Forever (Mainline/Camelot) clients
 local TG = _G.TurtleGuides
+local G = _G
 
 local function extractDbTitle(v)
   if type(v) == "string" and v ~= "" and v ~= "_" then
@@ -82,18 +83,118 @@ local function parseQuestLinkId(link)
   return tonumber(id)
 end
 
+local function numEntries()
+  if G.C_QuestLog and type(G.C_QuestLog.GetNumQuestLogEntries) == "function" then
+    local n = G.C_QuestLog.GetNumQuestLogEntries()
+    if type(n) == "table" then
+      return tonumber(n.numEntries) or tonumber(n[1]) or 0
+    end
+    return tonumber(n) or 0
+  end
+  if type(G.GetNumQuestLogEntries) == "function" then
+    local n = G.GetNumQuestLogEntries()
+    return tonumber(n) or 0
+  end
+  return 0
+end
+
+local function questInfo(index)
+  if G.C_QuestLog and type(G.C_QuestLog.GetInfo) == "function" then
+    local info = G.C_QuestLog.GetInfo(index)
+    if type(info) == "table" then
+      local complete = info.isComplete
+      if complete == nil and info.questID and G.C_QuestLog.IsComplete then
+        local ok, v = pcall(G.C_QuestLog.IsComplete, info.questID)
+        if ok then
+          complete = v and 1 or nil
+        end
+      elseif complete == true then
+        complete = 1
+      elseif complete == false then
+        complete = nil
+      end
+      return {
+        title = info.title,
+        level = info.level,
+        tag = info.tagInfo or info.frequency,
+        isHeader = info.isHeader,
+        isComplete = complete,
+        questID = info.questID,
+      }
+    end
+    return nil
+  end
+  if type(G.GetQuestLogTitle) == "function" then
+    local title, level, tag, isHeader, _, isComplete, seventh, eighth = G.GetQuestLogTitle(index)
+    if not title and not isHeader then
+      return nil
+    end
+    local questID = tonumber(seventh) or tonumber(eighth) or parseQuestLinkId(eighth) or parseQuestLinkId(seventh)
+    return {
+      title = title,
+      level = level,
+      tag = tag,
+      isHeader = isHeader,
+      isComplete = isComplete,
+      questID = questID,
+    }
+  end
+  return nil
+end
+
+local function questObjectivesByQuestID(questID)
+  local out = {}
+  if not questID or not (G.C_QuestLog and type(G.C_QuestLog.GetQuestObjectives) == "function") then
+    return out
+  end
+  local ok, list = pcall(G.C_QuestLog.GetQuestObjectives, questID)
+  if not ok or type(list) ~= "table" then
+    return out
+  end
+  for i, obj in ipairs(list) do
+    out[i] = {
+      text = obj.text,
+      type = obj.type,
+      done = obj.finished and true or false,
+      numFulfilled = obj.numFulfilled,
+      numRequired = obj.numRequired,
+    }
+  end
+  return out
+end
+
+local function questObjectivesByIndex(index)
+  local info = questInfo(index)
+  if info and info.questID then
+    local objs = questObjectivesByQuestID(info.questID)
+    if table.getn(objs) > 0 then
+      return objs
+    end
+  end
+  local objectives = {}
+  if type(G.GetNumQuestLeaderBoards) ~= "function" or type(G.GetQuestLogLeaderBoard) ~= "function" then
+    return objectives
+  end
+  local num = G.GetNumQuestLeaderBoards(index)
+  for j = 1, (num or 0) do
+    local text, objType, finished = G.GetQuestLogLeaderBoard(j, index)
+    objectives[j] = { text = text, type = objType, done = finished and true or false }
+  end
+  return objectives
+end
+
 function TG:ModernQuestCompleted(id)
   id = tonumber(id)
   if not id then
     return nil
   end
-  if C_QuestLog and type(C_QuestLog.IsQuestFlaggedCompleted) == "function" then
-    local ok, value = pcall(C_QuestLog.IsQuestFlaggedCompleted, id)
+  if G.C_QuestLog and type(G.C_QuestLog.IsQuestFlaggedCompleted) == "function" then
+    local ok, value = pcall(G.C_QuestLog.IsQuestFlaggedCompleted, id)
     if ok then
       return value == true
     end
   end
-  local flagged = _G.IsQuestFlaggedCompleted
+  local flagged = G.IsQuestFlaggedCompleted
   if type(flagged) == "function" then
     local ok, value = pcall(flagged, id)
     if ok then
@@ -105,13 +206,13 @@ end
 
 function TG:IterateQuestLog()
   local i = 0
-  local n = GetNumQuestLogEntries()
+  local n = numEntries()
   return function()
     i = i + 1
     while i <= n do
-      local title, level, tag, isHeader, _, isComplete = GetQuestLogTitle(i)
-      if not isHeader then
-        return i, title, level, tag, isComplete
+      local info = questInfo(i)
+      if info and not info.isHeader then
+        return i, info.title, info.level, info.tag, info.isComplete
       end
       i = i + 1
     end
@@ -124,17 +225,17 @@ function TG:GetQuestLogIndexByTitle(name)
     return nil
   end
   local want = self.stripCodes(name)
-  local n = GetNumQuestLogEntries()
+  local n = numEntries()
   for i = 1, n do
-    local title, _, _, isHeader = GetQuestLogTitle(i)
-    if not isHeader and title == want then
+    local info = questInfo(i)
+    if info and not info.isHeader and info.title == want then
       return i
     end
   end
   local lwant = string.lower(want)
   for i = 1, n do
-    local title, _, _, isHeader = GetQuestLogTitle(i)
-    if not isHeader and title and string.lower(title) == lwant then
+    local info = questInfo(i)
+    if info and not info.isHeader and info.title and string.lower(info.title) == lwant then
       return i
     end
   end
@@ -150,21 +251,8 @@ function TG:IsQuestComplete(title)
   if not idx then
     return nil
   end
-  local _, _, _, _, _, isComplete = GetQuestLogTitle(idx)
-  return isComplete
-end
-
-local function objectivesForIndex(idx)
-  if not idx then
-    return nil
-  end
-  local objectives = {}
-  local num = GetNumQuestLeaderBoards(idx)
-  for j = 1, num do
-    local text, objType, finished = GetQuestLogLeaderBoard(j, idx)
-    objectives[j] = { text = text, type = objType, done = finished and true or false }
-  end
-  return objectives
+  local info = questInfo(idx)
+  return info and info.isComplete
 end
 
 local OBJECTIVE_STOP_WORDS = {
@@ -241,11 +329,19 @@ function TG:FindQuestObjective(el, objectives, fallbackIndex)
 end
 
 function TG:GetQuestObjectives(title)
-  return objectivesForIndex(self:GetQuestLogIndexByTitle(title))
+  local idx = self:GetQuestLogIndexByTitle(title)
+  if not idx then
+    return nil
+  end
+  return questObjectivesByIndex(idx)
 end
 
 function TG:GetQuestObjectivesById(id)
-  return objectivesForIndex(self:GetQuestLogIndexById(id))
+  local idx = self:GetQuestLogIndexById(id)
+  if not idx then
+    return nil
+  end
+  return questObjectivesByIndex(idx)
 end
 
 function TG:GetObjectiveDone(title, objNum)
@@ -258,46 +354,68 @@ end
 
 function TG:GetQuestIdsForLogIndex(index)
   index = tonumber(index)
-  if not index or not GetQuestLogTitle then
+  if not index then
     return nil
   end
-  local ok, title, _, _, isHeader = pcall(GetQuestLogTitle, index)
-  if not ok or not title or isHeader then
+  local info = questInfo(index)
+  if not info or info.isHeader then
     return nil
   end
-
-  local exact, seen = {}, {}
-  local function addExact(candidate)
-    candidate = tonumber(candidate)
-    if candidate and not seen[candidate] then
-      seen[candidate] = true
-      table.insert(exact, candidate)
-    end
-  end
-
-  if C_QuestLog and type(C_QuestLog.GetQuestIDForLogIndex) == "function" then
-    local okId, id = pcall(C_QuestLog.GetQuestIDForLogIndex, index)
+  local title = info.title
+  local logId = tonumber(info.questID)
+  if not logId and G.C_QuestLog and type(G.C_QuestLog.GetQuestIDForLogIndex) == "function" then
+    local okId, id = pcall(G.C_QuestLog.GetQuestIDForLogIndex, index)
     if okId then
-      addExact(id)
+      logId = tonumber(id)
     end
   end
-
-  local _, _, _, _, _, _, seventh, eighth = GetQuestLogTitle(index)
-  addExact(eighth)
-  addExact(seventh)
-
-  local getQuestLink = GetQuestLinkForLogIndex
-  if not getQuestLink and GetQuestLink then
-    getQuestLink = function(logIndex)
-      return GetQuestLink(logIndex)
+  if not logId and type(G.GetQuestLogTitle) == "function" then
+    local _, _, _, _, _, _, seventh, eighth = G.GetQuestLogTitle(index)
+    logId = tonumber(seventh) or tonumber(eighth) or parseQuestLinkId(eighth) or parseQuestLinkId(seventh)
+  end
+  if not logId then
+    local getQuestLink = G.GetQuestLinkForLogIndex
+    if not getQuestLink and type(G.GetQuestLink) == "function" then
+      getQuestLink = function(logIndex)
+        return G.GetQuestLink(logIndex)
+      end
+    end
+    if getQuestLink then
+      local okLink, link = pcall(getQuestLink, index)
+      if okLink then
+        local id = parseQuestLinkId(link)
+        if id and (not questTitleFromDb(id) or not title or questTitleFromDb(id) == title) then
+          logId = id
+        end
+      end
     end
   end
-  if getQuestLink then
-    local okLink, link = pcall(getQuestLink, index)
-    if okLink then
-      local id = parseQuestLinkId(link)
-      if id and (not questTitleFromDb(id) or questTitleFromDb(id) == title) then
-        addExact(id)
+  local byTitle = questIdsByTitle(title)
+
+  local exact = {}
+  if logId and logId > 0 then
+    table.insert(exact, logId)
+  end
+  if pfDatabase and type(pfDatabase.GetQuestIDs) == "function" then
+    local okIds, candidates = pcall(pfDatabase.GetQuestIDs, index)
+    if okIds and type(candidates) == "table" then
+      for _, id in pairs(candidates) do
+        id = tonumber(id)
+        if id and id > 0 then
+          local t = questTitleFromDb(id)
+          if not t or not title or t == title then
+            local exists = false
+            for _, v in ipairs(exact) do
+              if v == id then
+                exists = true
+                break
+              end
+            end
+            if not exists then
+              table.insert(exact, id)
+            end
+          end
+        end
       end
     end
   end
@@ -306,24 +424,42 @@ function TG:GetQuestIdsForLogIndex(index)
     return exact
   end
 
-  if pfDatabase and type(pfDatabase.GetQuestIDs) == "function" then
-    local okIds, candidates = pcall(pfDatabase.GetQuestIDs, index)
-    if okIds and type(candidates) == "table" then
-      local ids = {}
-      for _, candidate in pairs(candidates) do
-        candidate = tonumber(candidate)
-        if candidate and not seen[candidate] then
-          seen[candidate] = true
-          table.insert(ids, candidate)
+  if title and title ~= "" then
+    local out, seen = {}, {}
+    local function addIds(ids)
+      for _, id in ipairs(ids or {}) do
+        if not seen[id] then
+          seen[id] = true
+          table.insert(out, id)
         end
       end
-      if table.getn(ids) == 1 then
-        return ids
+    end
+    addIds(byTitle)
+    if pfDB and type(pfDB["quests"]) == "table" then
+      local seenDataId = {}
+      for _, tbl in pairs(pfDB["quests"]) do
+        local data = type(tbl) == "table" and tbl["data"] or nil
+        if type(data) == "table" then
+          for id, qdata in pairs(data) do
+            id = tonumber(id)
+            if id and qdata and not seenDataId[id] then
+              seenDataId[id] = true
+              local questTitle = questTitleFromDb(id)
+              if questTitle == title and not seen[id] then
+                seen[id] = true
+                table.insert(out, id)
+              end
+            end
+          end
+        end
       end
     end
+    if table.getn(out) == 1 then
+      return out
+    end
+    return nil
   end
 
-  local byTitle = questIdsByTitle(title)
   if table.getn(byTitle) == 1 then
     return byTitle
   end
@@ -340,17 +476,21 @@ function TG:GetQuestLogIndexById(id)
   if not id then
     return nil
   end
-  local ledger = type(self.GetQuestLedger) == "function" and self:GetQuestLedger() or nil
-  if ledger then
-    local rec = ledger.byId[id]
-    return rec and rec.logIndex or nil
-  end
-  local n = GetNumQuestLogEntries()
+  local n = numEntries()
   for i = 1, n do
-    local ids = self:GetQuestIdsForLogIndex(i)
-    if ids then
-      for _, candidate in ipairs(ids) do
-        if candidate == id then
+    local info = questInfo(i)
+    if info and not info.isHeader then
+      local ids = self:GetQuestIdsForLogIndex(i)
+      if ids then
+        for _, candidate in ipairs(ids) do
+          if candidate == id then
+            return i
+          end
+        end
+      end
+      if not ids or table.getn(ids) == 0 then
+        local t = questTitleFromDb(id)
+        if t and info.title == t then
           return i
         end
       end
@@ -364,20 +504,29 @@ function TG:GetQuestTitleById(id)
   if not id then
     return nil
   end
-  local ledger = type(self.GetQuestLedger) == "function" and self:GetQuestLedger() or nil
-  if ledger then
-    local rec = ledger.byId[id]
-    if rec and rec.title and rec.title ~= "" then
-      return rec.title
-    end
-    return questTitleFromDb(id)
-  end
-  local idx = type(self.GetQuestLogIndexById) == "function" and self:GetQuestLogIndexById(id) or nil
+  local idx = self:GetQuestLogIndexById(id)
   if idx then
-    local title = GetQuestLogTitle(idx)
-    if title and title ~= "" then
-      return title
-    end
+    local info = questInfo(idx)
+    return info and info.title or nil
   end
   return questTitleFromDb(id)
+end
+
+function TG:GetQuestLogTitleById(id)
+  return self:GetQuestTitleById(id)
+end
+
+function TG:GuideTracksQuestTitle(guide, title)
+  if not guide or not guide.steps or not title or title == "" then
+    return false
+  end
+  local want = self.stripCodes(title)
+  for _, step in ipairs(guide.steps) do
+    for _, el in ipairs(step.elements or {}) do
+      if el and el.title and self.stripCodes(el.title) == want then
+        return true
+      end
+    end
+  end
+  return false
 end

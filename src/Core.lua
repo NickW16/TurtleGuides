@@ -2,6 +2,10 @@
 local TG = {}
 _G.TurtleGuides = TG
 
+function TG:CreateFrame(kind, name, parent, template)
+  return _G.CreateFrame(kind, name, parent, template)
+end
+
 TG.name = "TurtleGuides"
 TG.version = "0.1.0"
 
