@@ -260,4 +260,28 @@ return {
     env.eq(string.find(wrapped, "|cff", 1, true), nil)
     env.eq(string.find(wrapped, "|r", 1, true), nil)
   end,
+
+  test_complete_without_objective_text_uses_live_objective_progress = function()
+    local TG = fresh()
+    TG.ResolveQuestTitle = function()
+      return "The Hunt Begins", 788
+    end
+    TG.GetQuestObjectives = function()
+      return { [1] = { text = "Mottled Boars slain: 3/10", done = false } }
+    end
+    local el = { t = "cmd", tag = "complete", args = { "788", "1" } }
+    env.eq(TG.UI.Text.element(el), "Mottled Boars slain (3/10)")
+  end,
+
+  test_complete_without_objective_text_falls_back_to_quest_name = function()
+    local TG = fresh()
+    TG.ResolveQuestTitle = function()
+      return "The Hunt Begins", 788
+    end
+    TG.GetQuestObjectives = function()
+      return nil
+    end
+    local el = { t = "cmd", tag = "complete", args = { "788", "1" } }
+    env.eq(TG.UI.Text.element(el), "Complete: The Hunt Begins")
+  end,
 }
