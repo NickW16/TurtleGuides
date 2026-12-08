@@ -125,7 +125,7 @@ local function updateDistance()
     distText:SetText(location ~= "" and ("Go to " .. location) or "~")
   end
   if stepText then
-    local index, total = TG.currentStepIndex, TG.currentGuide and table.getn(TG.currentGuide.steps or {})
+    local index, total = TG.currentStepIndex, TG.currentGuide and #(TG.currentGuide.steps or {})
     stepText:SetText(index and total and ("Step " .. tostring(index) .. "/" .. tostring(total)) or "")
   end
 end

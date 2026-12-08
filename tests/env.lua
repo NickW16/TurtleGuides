@@ -43,6 +43,9 @@ function env.reset()
     return 0
   end
   _G.GetQuestLogLeaderBoard = function() end
+  _G.C_Container = nil
+  _G.UseContainerItem = nil
+  _G.PickupContainerItem = nil
   _G.GetContainerNumSlots = function()
     return 0
   end

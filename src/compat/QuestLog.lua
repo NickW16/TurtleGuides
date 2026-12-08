@@ -167,7 +167,7 @@ local function questObjectivesByIndex(index)
   local info = questInfo(index)
   if info and info.questID then
     local objs = questObjectivesByQuestID(info.questID)
-    if table.getn(objs) > 0 then
+    if #objs > 0 then
       return objs
     end
   end
@@ -289,7 +289,7 @@ end
 
 local function objectiveMatchScore(el, objective)
   local wanted = objectiveWords(el and el.objectiveText)
-  if table.getn(wanted) == 0 then
+  if #wanted == 0 then
     return 0
   end
   local actual = objectiveWords(objective and objective.text)
@@ -419,7 +419,7 @@ function TG:GetQuestIdsForLogIndex(index)
       end
     end
   end
-  if table.getn(exact) > 0 then
+  if #exact > 0 then
     table.sort(exact)
     return exact
   end
@@ -454,13 +454,13 @@ function TG:GetQuestIdsForLogIndex(index)
         end
       end
     end
-    if table.getn(out) == 1 then
+    if #out == 1 then
       return out
     end
     return nil
   end
 
-  if table.getn(byTitle) == 1 then
+  if #byTitle == 1 then
     return byTitle
   end
   return nil
@@ -488,7 +488,7 @@ function TG:GetQuestLogIndexById(id)
           end
         end
       end
-      if not ids or table.getn(ids) == 0 then
+      if not ids or #ids == 0 then
         local t = questTitleFromDb(id)
         if t and info.title == t then
           return i

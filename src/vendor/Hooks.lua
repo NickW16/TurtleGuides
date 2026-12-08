@@ -6,6 +6,9 @@ function TG:HookBagClicks()
   if hooked then
     return
   end
+  if TG.isForever or (_G.C_Container and _G.C_Container.UseContainerItem) then
+    return
+  end
   if type(ContainerFrameItemButton_OnClick) ~= "function" then
     return
   end

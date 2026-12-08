@@ -27,7 +27,7 @@ end
 
 function TG:AnnounceOrphanQuests()
   local orphans = self:GetOrphanQuests()
-  if table.getn(orphans) == 0 then
+  if #orphans == 0 then
     self:Print("No orphan quests found.")
     return
   end

@@ -77,7 +77,7 @@ function TG:WarnStepPrerequisites(step)
         local key = tostring(step) .. ":" .. tostring(id)
         if not self._prereqWarned[key] then
           local missing = Prereqs.missing(self, id)
-          if table.getn(missing) > 0 then
+          if #missing > 0 then
             self._prereqWarned[key] = true
             local parts = {}
             for _, item in ipairs(missing) do

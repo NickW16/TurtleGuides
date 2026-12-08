@@ -239,8 +239,8 @@ function TG:CreateSettings()
             end
             idx = idx + delta
             if idx < 1 then
-              idx = table.getn(order)
-            elseif idx > table.getn(order) then
+              idx = #order
+            elseif idx > #order then
               idx = 1
             end
             TG.db.theme = order[idx]
@@ -316,7 +316,7 @@ function TG:CreateSettings()
           row.swatches = {}
           local colors = TG:ArrowColors()
           local x = 0
-          for i = table.getn(colors), 1, -1 do
+          for i = #colors, 1, -1 do
             local c = colors[i]
             local swatch = TG:CreateFrame("Button", nil, row)
             swatch:SetWidth(10)
