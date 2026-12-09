@@ -68,7 +68,7 @@ local function stepContentWidth(main)
 end
 
 local function makeRow(parent, size)
-  local row = CreateFrame("Frame", nil, parent)
+  local row = TG:CreateFrame("Frame", nil, parent)
   row.size = size or BODY_SIZE
   row.headerSize = math.max(8, row.size - 1)
   row:SetHeight(Text.size(row.size) + 4)
@@ -91,7 +91,7 @@ local function makeRow(parent, size)
   local contentIcons = {}
   local contentHolders = {}
   for _ = 1, 6 do
-    local holder = CreateFrame("Frame", nil, row)
+    local holder = TG:CreateFrame("Frame", nil, row)
     local contentIcon = holder:CreateTexture(nil, "OVERLAY")
     contentIcon:Hide()
     table.insert(contentIcons, contentIcon)
@@ -115,7 +115,7 @@ local function makeRow(parent, size)
   stepNum:SetTextColor(unpack(Theme.text.stepNum))
   stepNum:Hide()
   row.stepNum = stepNum
-  local check = CreateFrame("Button", nil, row)
+  local check = TG:CreateFrame("Button", nil, row)
   check:SetWidth(10)
   check:SetHeight(10)
   check:SetBackdrop({
@@ -222,14 +222,14 @@ local function renderRow(
   local iconSize = Text.size(renderSize)
   local iconPad = 3
   local displayText = text or ""
-  for index = table.getn(anchors), 1, -1 do
+  for index = #anchors, 1, -1 do
     local anchor = anchors[index]
     displayText = string.sub(displayText, 1, anchor) .. ICON_MARKER .. "      " .. string.sub(displayText, anchor + 1)
   end
   local wrapped, lines = Text.wrap(displayText, textWidth, renderSize)
   local placements = {}
   local search = 1
-  for _ = 1, table.getn(anchors) do
+  for _ = 1, #anchors do
     local start, finish = string.find(wrapped, ICON_MARKER, search, true)
     if not start then
       break
@@ -308,7 +308,7 @@ local function renderRow(
   end
   if not isHeader then
     for _, item in ipairs(contentIcons or {}) do
-      if used < table.getn(pool) then
+      if used < #pool then
         used = used + 1
         applyIcon(used, item.texture, placements[used])
       end
@@ -318,7 +318,7 @@ local function renderRow(
       applyIcon(1, contentIcon, placements[1])
     end
   end
-  for index = used + 1, table.getn(pool) do
+  for index = used + 1, #pool do
     pool[index]:Hide()
     holders[index]:Hide()
   end
@@ -402,10 +402,10 @@ local function renderRow(
 end
 
 local function makeSmallWindow(index)
-  local frame = CreateFrame("Frame", "TurtleGuidesStep" .. index, UIParent)
+  local frame = TG:CreateFrame("Frame", "TurtleGuidesStep" .. index, UIParent)
   panel(frame, 0.90)
   frame.size = (index == 1) and (BODY_SIZE + 1) or BODY_SIZE
-  local plaque = CreateFrame("Frame", nil, frame)
+  local plaque = TG:CreateFrame("Frame", nil, frame)
   plaque:SetHeight(16)
   plaque:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 6, -10)
   panel(plaque, 0.96)
@@ -476,7 +476,7 @@ local function updateSmallWindow(frame, title, entries, width, dim)
 end
 
 local function iconButton(parent, texture, label, onClick, size, noBorder)
-  local button = CreateFrame("Button", nil, parent)
+  local button = TG:CreateFrame("Button", nil, parent)
   button:SetWidth(size or 14)
   button:SetHeight(size or 14)
   local backdrop = { bgFile = DOT, tile = true, tileSize = 4 }
@@ -584,7 +584,7 @@ function TG:InitUI()
   if State.main then
     return
   end
-  local main = CreateFrame("Frame", "TurtleGuidesMainFrame", UIParent)
+  local main = TG:CreateFrame("Frame", "TurtleGuidesMainFrame", UIParent)
   State.main = main
   main:SetFrameStrata("MEDIUM")
   panel(main, 0.92)
@@ -603,21 +603,27 @@ function TG:InitUI()
   main:SetPoint(p.point or "RIGHT", UIParent, p.relPoint or "RIGHT", p.x or -40, p.y or 0)
   main:SetMovable(true)
   main:SetResizable(true)
-  main:SetMinResize(170, 38)
+  if main.SetResizeBounds then
+    main:SetResizeBounds(170, 38)
+  elseif main.SetMinResize then
+    main:SetMinResize(170, 38)
+  end
   main:EnableMouse(true)
   main:RegisterForDrag("LeftButton")
-  main:SetScript("OnDragStart", function()
+  main:SetScript("OnDragStart", function(frame)
+    local f = frame or this
     if not TG.db.locked then
-      this:StartMoving()
+      f:StartMoving()
     end
   end)
-  main:SetScript("OnDragStop", function()
-    this:StopMovingOrSizing()
-    local point, _, rel, x, y = this:GetPoint(1)
+  main:SetScript("OnDragStop", function(frame)
+    local f = frame or this
+    f:StopMovingOrSizing()
+    local point, _, rel, x, y = f:GetPoint(1)
     TG.db.frame.point, TG.db.frame.relPoint, TG.db.frame.x, TG.db.frame.y = point, rel, x, y
-    TG.db.frame.w = this:GetWidth()
+    TG.db.frame.w = f:GetWidth()
     if not main._tgMinimized then
-      TG.db.frame.h = this:GetHeight()
+      TG.db.frame.h = f:GetHeight()
     end
     if TG.RefreshMainWindowLayout then
       TG:RefreshMainWindowLayout()
@@ -640,7 +646,7 @@ function TG:InitUI()
   topbarLine:SetVertexColor(unpack(Theme.panel.topbarLine))
   main.topbarLine = topbarLine
 
-  local classBtn = CreateFrame("Frame", nil, main)
+  local classBtn = TG:CreateFrame("Frame", nil, main)
   classBtn:SetWidth(28)
   classBtn:SetHeight(28)
   classBtn:SetPoint("TOPLEFT", main, "TOPLEFT", 0, 0)
@@ -670,7 +676,7 @@ function TG:InitUI()
   title:SetPoint("TOPLEFT", main, "TOPLEFT", 32, -6)
   title:SetPoint("RIGHT", main, "RIGHT", -24, 0)
   title:SetJustifyH("LEFT")
-  title:SetText("TurtleGuide")
+  title:SetText("TurtleGuides")
   Theme:Bind(title, "SetTextColor", Theme.text.heading)
   Text.register(title, 12)
   main.title = title
@@ -687,10 +693,10 @@ function TG:InitUI()
   minimizeBtn:SetPoint("TOPRIGHT", main, "TOPRIGHT", -6, -6)
   main.minimizeBtn = minimizeBtn
 
-  local scroll = CreateFrame("ScrollFrame", "TurtleGuidesStepScroll", main)
+  local scroll = TG:CreateFrame("ScrollFrame", "TurtleGuidesStepScroll", main)
   scroll:SetPoint("TOPLEFT", main, "TOPLEFT", 5, -27)
   scroll:SetPoint("BOTTOMRIGHT", main, "BOTTOMRIGHT", -4, 16)
-  local content = CreateFrame("Frame", nil, scroll)
+  local content = TG:CreateFrame("Frame", nil, scroll)
   content:SetWidth(stepContentWidth(main))
   content:SetHeight(20)
   scroll:SetScrollChild(content)
@@ -738,7 +744,7 @@ function TG:InitUI()
   end, 12)
   prevBtn:SetPoint("RIGHT", nextBtn, "LEFT", -2, 0)
 
-  local settingsBtn = CreateFrame("Button", nil, main)
+  local settingsBtn = TG:CreateFrame("Button", nil, main)
   settingsBtn:SetWidth(12)
   settingsBtn:SetHeight(12)
   settingsBtn:SetPoint("RIGHT", prevBtn, "LEFT", -4, 0)
@@ -768,7 +774,7 @@ function TG:InitUI()
   end)
   main.settingsBtn = settingsBtn
 
-  local resizer = CreateFrame("Button", nil, main)
+  local resizer = TG:CreateFrame("Button", nil, main)
   resizer:SetWidth(12)
   resizer:SetHeight(12)
   resizer:SetPoint("BOTTOMRIGHT", main, "BOTTOMRIGHT", -1, 1)
@@ -978,7 +984,7 @@ local function auxEntries(step)
       table.insert(result, entry)
     end
   end
-  if table.getn(result) == 0 and table.getn(all) > 0 then
+  if #result == 0 and #all > 0 then
     table.insert(result, all[1])
   end
   return result
@@ -1001,7 +1007,7 @@ function TG:UpdateUI()
   end
   local guide = self.currentGuide
   if not guide then
-    main.title:SetText("TurtleGuide")
+    main.title:SetText("TurtleGuides")
     main.guideName:SetText("No guide selected")
     main.progress:SetText("")
     layoutFooter()
@@ -1013,7 +1019,7 @@ function TG:UpdateUI()
   end
   local index = self.currentStepIndex or 1
   local steps = guide.steps or {}
-  local total = table.getn(steps)
+  local total = #steps
   main.title:SetText((guide.name and guide.name ~= "" and guide.name) or "TurtleGuide")
   main.guideName:SetText(guideLabel(guide))
   main.progress:SetText(index .. "/" .. total)
@@ -1023,7 +1029,7 @@ function TG:UpdateUI()
   local smallData = { { title = "Step " .. index, entries = Text.entries(current) } }
   local auxSteps = (self.GetActiveAuxSteps and self:GetActiveAuxSteps()) or {}
   for _, aux in ipairs(auxSteps) do
-    if aux ~= current and table.getn(smallData) < MAX_SMALL then
+    if aux ~= current and #smallData < MAX_SMALL then
       table.insert(smallData, { title = "Step " .. tostring(aux.index), entries = auxEntries(aux), dim = true })
     end
   end
@@ -1049,7 +1055,7 @@ function TG:UpdateUI()
   local last = math.min(total, index + MAX_STEPS)
   for stepIndex = index + 1, last do
     local entries = Text.entries(steps[stepIndex])
-    local count = math.min(table.getn(entries), MAX_TASKS)
+    local count = math.min(#entries, MAX_TASKS)
     if count == 0 then
       count = 1
       entries = { { text = "", state = "note" } }
@@ -1097,7 +1103,7 @@ function TG:UpdateUI()
     end
     y = y - (GROUP_GAP - ROW_GAP)
   end
-  for i = used + 1, table.getn(rows) do
+  for i = used + 1, #rows do
     rows[i]:Hide()
   end
   main.content:SetHeight(math.max(20, math.abs(y) + 4))

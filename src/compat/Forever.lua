@@ -96,6 +96,11 @@ if G.C_QuestLog and type(G.GetQuestLogTitle) ~= "function" then
 
   function G.GetNumQuestLogEntries()
     local n = QL.GetNumQuestLogEntries and QL.GetNumQuestLogEntries() or 0
+-- quest log compat for Forever clients (no global taint)
+function TG:GetNumQuestLogEntries()
+  local QL = G.C_QuestLog
+  if QL and QL.GetNumQuestLogEntries then
+    local n = QL.GetNumQuestLogEntries()
     if type(n) == "table" then
       return tonumber(n.numEntries) or tonumber(n[1]) or 0
     end
@@ -106,6 +111,15 @@ if G.C_QuestLog and type(G.GetQuestLogTitle) ~= "function" then
     if not QL.GetInfo then
       return nil
     end
+  if G.GetNumQuestLogEntries then
+    return G.GetNumQuestLogEntries()
+  end
+  return 0
+end
+
+function TG:GetQuestLogTitle(index)
+  local QL = G.C_QuestLog
+  if QL and QL.GetInfo then
     local info = QL.GetInfo(index)
     if not info then
       return nil
@@ -125,6 +139,14 @@ if G.C_QuestLog and type(G.GetQuestLogTitle) ~= "function" then
   end
 
   function G.GetNumQuestLeaderBoards(index)
+  if G.GetQuestLogTitle then
+    return G.GetQuestLogTitle(index)
+  end
+end
+
+function TG:GetNumQuestLeaderBoards(index)
+  local QL = G.C_QuestLog
+  if QL then
     local info = QL.GetInfo and QL.GetInfo(index)
     local questID = info and info.questID
     if not questID and QL.GetQuestIDForLogIndex then
@@ -144,6 +166,25 @@ if G.C_QuestLog and type(G.GetQuestLogTitle) ~= "function" then
   end
 
   function G.GetQuestLogLeaderBoard(objIndex, questIndex)
+    if questID and QL.GetQuestObjectives then
+      local ok, objs = pcall(QL.GetQuestObjectives, questID)
+      if ok and type(objs) == "table" then
+        return #objs
+      end
+    end
+    if not G.GetNumQuestLeaderBoards then
+      return 0
+    end
+  end
+  if G.GetNumQuestLeaderBoards then
+    return G.GetNumQuestLeaderBoards(index)
+  end
+  return 0
+end
+
+function TG:GetQuestLogLeaderBoard(objIndex, questIndex)
+  local QL = G.C_QuestLog
+  if QL then
     local info = QL.GetInfo and QL.GetInfo(questIndex)
     local questID = info and info.questID
     if not questID and QL.GetQuestIDForLogIndex then
@@ -234,5 +275,105 @@ if G.C_Container then
     function G.PickupContainerItem(bag, slot)
       return C.PickupContainerItem(bag, slot)
     end
+    if questID and QL.GetQuestObjectives then
+      local ok, objs = pcall(QL.GetQuestObjectives, questID)
+      if ok and type(objs) == "table" then
+        local obj = objs[objIndex]
+        if not obj then
+          return nil
+        end
+        local text = obj.text
+        if (not text or text == "") and obj.numFulfilled and obj.numRequired then
+          text = tostring(obj.numFulfilled) .. "/" .. tostring(obj.numRequired)
+        end
+        return text, obj.type, obj.finished and 1 or nil
+      end
+    end
+    if not G.GetQuestLogLeaderBoard then
+      return nil
+    end
+  end
+  if G.GetQuestLogLeaderBoard then
+    return G.GetQuestLogLeaderBoard(objIndex, questIndex)
+  end
+end
+
+-- map position compat for Forever clients (no global taint)
+function TG:GetPlayerMapPosition(unit)
+  if G.C_Map then
+    local mapID = G.C_Map.GetBestMapForUnit and G.C_Map.GetBestMapForUnit(unit or "player")
+    if mapID then
+      local pos = G.C_Map.GetPlayerMapPosition and G.C_Map.GetPlayerMapPosition(mapID, unit or "player")
+      if pos then
+        if pos.GetXY then
+          return pos:GetXY()
+        end
+        if pos.x and pos.y then
+          return pos.x, pos.y
+        end
+      end
+    end
+    if not G.GetPlayerMapPosition then
+      return 0, 0
+    end
+  end
+  if G.GetPlayerMapPosition then
+    return G.GetPlayerMapPosition(unit)
+  end
+  return 0, 0
+end
+
+-- container compat (avoid tainting Blizzard globals on modern clients)
+function TG:GetContainerNumSlots(bag)
+  local C = G.C_Container
+  if C and type(C.GetContainerNumSlots) == "function" then
+    return C.GetContainerNumSlots(bag)
+  end
+  if type(G.GetContainerNumSlots) == "function" then
+    return G.GetContainerNumSlots(bag)
+  end
+  return 0
+end
+
+function TG:GetContainerItemLink(bag, slot)
+  local C = G.C_Container
+  if C and type(C.GetContainerItemLink) == "function" then
+    return C.GetContainerItemLink(bag, slot)
+  end
+  if type(G.GetContainerItemLink) == "function" then
+    return G.GetContainerItemLink(bag, slot)
+  end
+end
+
+function TG:GetContainerItemInfo(bag, slot)
+  local C = G.C_Container
+  if C and type(C.GetContainerItemInfo) == "function" then
+    local info = C.GetContainerItemInfo(bag, slot)
+    if type(info) == "table" then
+      return info.iconFileID,
+        info.stackCount,
+        info.isLocked,
+        info.quality,
+        info.isReadable,
+        info.hasLoot,
+        info.hyperlink
+    end
+    if info ~= nil then
+      return C.GetContainerItemInfo(bag, slot)
+    end
+    return nil
+  end
+  if type(G.GetContainerItemInfo) == "function" then
+    return G.GetContainerItemInfo(bag, slot)
+  end
+end
+
+function TG:UseContainerItem(bag, slot, ...)
+  local C = G.C_Container
+  if C and type(C.UseContainerItem) == "function" then
+    return C.UseContainerItem(bag, slot, ...)
+  end
+  if type(G.UseContainerItem) == "function" then
+    return G.UseContainerItem(bag, slot, ...)
   end
 end

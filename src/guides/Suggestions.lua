@@ -34,7 +34,7 @@ function TG:SuggestGuides()
       end
     end
   end
-  if table.getn(list) == 0 then
+  if #list == 0 then
     local best
     for _, guide in ipairs(self.guides or {}) do
       if self:GuideMatchesPlayer(guide, player) then
@@ -57,14 +57,14 @@ end
 function TG:PrintSuggestions()
   local player = self:PlayerInfo()
   local list = self:SuggestGuides()
-  if table.getn(list) == 0 then
+  if #list == 0 then
     self:Print("Suggested guide: none found for level " .. tostring(player.level) .. ".")
     return list
   end
   self:Print("Suggested guides for level " .. tostring(player.level) .. ":")
-  for i = 1, math.min(3, table.getn(list)) do
+  for i = 1, math.min(3, #list) do
     local suggestion = list[i]
-    local why = table.getn(suggestion.why) > 0 and (", " .. table.concat(suggestion.why, ", ")) or ""
+    local why = #suggestion.why > 0 and (", " .. table.concat(suggestion.why, ", ")) or ""
     self:Print(
       i
         .. ". "

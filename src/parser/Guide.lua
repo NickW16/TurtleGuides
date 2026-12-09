@@ -63,8 +63,8 @@ local function parseGuide(text, source)
             el._tgNoCheckbox = true
           end
         end
-        if table.getn(currentStep.elements) > 0 or currentStep.label or currentStep.completewith then
-          currentStep.index = table.getn(guide.steps) + 1
+        if #currentStep.elements > 0 or currentStep.label or currentStep.completewith then
+          currentStep.index = #guide.steps + 1
           currentStep.stepId = currentStepLine
           currentStep.stepSkip = nil
           currentStep.stepSkipReason = nil
@@ -160,7 +160,7 @@ local function parseGuide(text, source)
             else
               table.insert(currentStep.elements, el)
               if el.t == "cmd" and el.tag == "goto" and el.args then
-                local count = table.getn(el.args)
+                local count = #el.args
                 if count >= 3 then
                   lastGotoZone = el.args[1]
                 elseif count == 2 and lastGotoZone then

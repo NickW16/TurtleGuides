@@ -1,7 +1,49 @@
--- bag and item lookup helpers for the 1.12 client
+-- bag and item lookup helpers for the 1.12 and Forever clients
 local TG = _G.TurtleGuides
 local strtrim = TG.Util.strtrim
 local splitLines = TG.Util.splitLines
+
+local C = _G.C_Container
+
+local function bagNumSlots(bag)
+  if C and C.GetContainerNumSlots then
+    return C.GetContainerNumSlots(bag)
+  end
+  if GetContainerNumSlots then
+    return GetContainerNumSlots(bag)
+  end
+  return nil
+end
+
+local function bagItemLink(bag, slot)
+  if C and C.GetContainerItemLink then
+    return C.GetContainerItemLink(bag, slot)
+  end
+  if GetContainerItemLink then
+    return GetContainerItemLink(bag, slot)
+  end
+  return nil
+end
+
+local function bagItemCount(bag, slot)
+  if C and C.GetContainerItemInfo then
+    local info = C.GetContainerItemInfo(bag, slot)
+    if type(info) == "table" then
+      return tonumber(info.stackCount) or 1
+    end
+    -- some clients return multiple values
+    if info ~= nil then
+      local _, c = C.GetContainerItemInfo(bag, slot)
+      return tonumber(c) or 1
+    end
+    return 1
+  end
+  if GetContainerItemInfo then
+    local _, c = GetContainerItemInfo(bag, slot)
+    return tonumber(c) or 1
+  end
+  return 1
+end
 
 function TG:GetItemCount(itemId)
   itemId = tonumber(itemId)
@@ -10,15 +52,14 @@ function TG:GetItemCount(itemId)
   end
   local count = 0
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag)
+    local slots = bagNumSlots(bag)
     if slots then
       for slot = 1, slots do
-        local link = GetContainerItemLink(bag, slot)
+        local link = bagItemLink(bag, slot)
         if link then
           local _, _, id = string.find(link, "item:(%d+)")
           if tonumber(id) == itemId then
-            local _, c = GetContainerItemInfo(bag, slot)
-            count = count + (c or 1)
+            count = count + bagItemCount(bag, slot)
           end
         end
       end
@@ -110,8 +151,8 @@ local function buildGuideItemIdMap()
   if guideItemIdByName then
     return
   end
-  local hasGuides = TG.guides and table.getn(TG.guides) > 0
-  local hasRaw = TG.rawGuides and table.getn(TG.rawGuides) > 0
+  local hasGuides = TG.guides and #TG.guides > 0
+  local hasRaw = TG.rawGuides and #TG.rawGuides > 0
   if not hasGuides and not hasRaw then
     return
   end
@@ -231,15 +272,14 @@ function TG:GetItemCountByName(name)
   local count = 0
   local found = false
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag)
+    local slots = bagNumSlots(bag)
     if slots then
       for slot = 1, slots do
-        local link = GetContainerItemLink(bag, slot)
+        local link = bagItemLink(bag, slot)
         if link then
           local iname = GetItemInfo and GetItemInfo(link)
           if iname and string.lower(iname) == string.lower(name) then
-            local _, c = GetContainerItemInfo(bag, slot)
-            count = count + (c or 1)
+            count = count + bagItemCount(bag, slot)
             found = true
           end
         end

@@ -1,13 +1,19 @@
 -- event frame, event registry, and update dispatcher
 local TG = _G.TurtleGuides
-local eventFrame = CreateFrame("Frame")
+local eventFrame = TG:CreateFrame("Frame")
 TG.eventFrame = eventFrame
 TG.events = {}
 
 function TG:RegisterEvent(ev, fn)
   if not self.events[ev] then
     self.events[ev] = {}
-    eventFrame:RegisterEvent(ev)
+    if eventFrame.RegisterEvent then
+      local ok = pcall(eventFrame.RegisterEvent, eventFrame, ev)
+      if not ok then
+        self.events[ev] = nil
+        return
+      end
+    end
   end
   if fn then
     table.insert(self.events[ev], fn)
@@ -16,20 +22,27 @@ end
 
 function TG:UnregisterEvent(ev)
   self.events[ev] = nil
-  eventFrame:UnregisterEvent(ev)
+  if eventFrame.UnregisterEvent then
+    pcall(eventFrame.UnregisterEvent, eventFrame, ev)
+  end
 end
 
-eventFrame:SetScript("OnEvent", function()
-  local ev = event
-  local arg1, arg2, arg3, arg4, arg5 = arg1, arg2, arg3, arg4, arg5
+eventFrame:SetScript("OnEvent", function(self, ev, a1, a2, a3, a4, a5)
+  ev = ev or event
+  if ev == nil then
+    return
+  end
+  if a1 == nil and event ~= nil then
+    a1, a2, a3, a4, a5 = arg1, arg2, arg3, arg4, arg5
+  end
   local handlers = TG.events[ev]
   if handlers then
     for _, fn in ipairs(handlers) do
-      fn(ev, arg1, arg2, arg3, arg4, arg5)
+      fn(ev, a1, a2, a3, a4, a5)
     end
   end
   if TG.OnEvent then
-    TG:OnEvent(ev, arg1, arg2, arg3, arg4, arg5)
+    TG:OnEvent(ev, a1, a2, a3, a4, a5)
   end
 end)
 
@@ -58,8 +71,8 @@ TG:AddUpdater("uiFlush", 0, function()
   end
 end)
 
-eventFrame:SetScript("OnUpdate", function()
-  local elapsed = arg1
+eventFrame:SetScript("OnUpdate", function(self, elapsed)
+  elapsed = elapsed or arg1 or 0
   local due = {}
   for name, updater in pairs(TG.updaters) do
     updater.elapsed = updater.elapsed + elapsed

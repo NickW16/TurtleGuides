@@ -7,7 +7,7 @@ function TG:InitMinimap()
   if button then
     return
   end
-  button = CreateFrame("Button", "TurtleGuidesMinimapButton", Minimap)
+  button = TG:CreateFrame("Button", "TurtleGuidesMinimapButton", Minimap)
   button:SetWidth(31)
   button:SetHeight(31)
   button:SetFrameStrata("MEDIUM")
@@ -27,15 +27,17 @@ function TG:InitMinimap()
   button.icon = icon
 
   button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-  button:SetScript("OnClick", function()
-    if arg1 == "RightButton" then
+  button:SetScript("OnClick", function(_frame, mouseButton)
+    local btn = mouseButton or arg1
+    if btn == "RightButton" then
       TG:ShowSettings()
     else
       TG:ToggleUI()
     end
   end)
-  button:SetScript("OnEnter", function()
-    GameTooltip:SetOwner(this, "ANCHOR_LEFT")
+  button:SetScript("OnEnter", function(frame)
+    local owner = frame or this
+    GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
     local muted = Theme.text.minimapMuted
     local white = Theme.text.white
     GameTooltip:AddLine("|c" .. Theme.hex.title .. "TurtleGuides|r")
@@ -47,7 +49,7 @@ function TG:InitMinimap()
         white[3]
       )
       GameTooltip:AddLine(
-        "Step " .. (TG.currentStepIndex or 1) .. " / " .. table.getn(TG.currentGuide.steps or {}),
+        "Step " .. (TG.currentStepIndex or 1) .. " / " .. #(TG.currentGuide.steps or {}),
         muted[1],
         muted[2],
         muted[3]
@@ -66,14 +68,15 @@ function TG:InitMinimap()
   end)
 
   button:RegisterForDrag("LeftButton")
-  button:SetScript("OnDragStart", function()
-    this.dragging = true
+  button:SetScript("OnDragStart", function(frame)
+    (frame or this).dragging = true
   end)
-  button:SetScript("OnDragStop", function()
-    this.dragging = false
+  button:SetScript("OnDragStop", function(frame)
+    (frame or this).dragging = false
   end)
-  button:SetScript("OnUpdate", function()
-    if not this.dragging then
+  button:SetScript("OnUpdate", function(frame)
+    local f = frame or this
+    if not f.dragging then
       return
     end
     local mx, my = Minimap:GetCenter()

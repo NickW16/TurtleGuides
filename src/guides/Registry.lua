@@ -206,14 +206,14 @@ function TG:GetGuidesForPicker()
         table.insert(items, guide)
       end
     end
-    if table.getn(items) > 0 or category == "Speedrun" or category == "Survival" or category == "Turtle Survival" then
+    if #items > 0 or category == "Speedrun" or category == "Survival" or category == "Turtle Survival" then
       table.insert(out, { name = category, guides = items })
     end
   end
   local suggested = self.SuggestGuides and self:SuggestGuides() or {}
-  if table.getn(suggested) > 0 then
+  if #suggested > 0 then
     local recommended = {}
-    for i = 1, math.min(3, table.getn(suggested)) do
+    for i = 1, math.min(3, #suggested) do
       table.insert(recommended, suggested[i].guide)
     end
     table.insert(out, 1, { name = "Recommended for you", guides = recommended })

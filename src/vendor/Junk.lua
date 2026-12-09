@@ -4,6 +4,34 @@ local Junk = {}
 TG.Vendor = TG.Vendor or {}
 TG.Vendor.Junk = Junk
 
+local function bagSlots(bag)
+  if TG.GetContainerNumSlots then
+    return bagSlots(bag)
+  end
+  if GetContainerNumSlots then
+    return GetContainerNumSlots(bag)
+  end
+  return 0
+end
+
+local function bagLink(bag, slot)
+  if TG.GetContainerItemLink then
+    return bagLink(bag, slot)
+  end
+  if GetContainerItemLink then
+    return GetContainerItemLink(bag, slot)
+  end
+end
+
+local function bagInfo(bag, slot)
+  if TG.GetContainerItemInfo then
+    return bagInfo(bag, slot)
+  end
+  if GetContainerItemInfo then
+    return GetContainerItemInfo(bag, slot)
+  end
+end
+
 local SELL_EVERY = 0.2
 local sale = nil
 
@@ -21,7 +49,7 @@ local function endSale()
   end
   local sold = 0
   for _, spot in ipairs(sale.sent) do
-    local now = GetContainerItemLink(spot[1], spot[2])
+    local now = bagLink(spot[1], spot[2])
     if now ~= spot.link then
       sold = sold + 1
     end
@@ -34,11 +62,11 @@ end
 
 local function nextJunkSlot()
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = bagSlots(bag) or 0
     for slot = slots, 1, -1 do
       local key = bag .. "x" .. slot
       if not sale.done[key] and TG:IsItemJunk(bag, slot) then
-        local _, _, locked = GetContainerItemInfo(bag, slot)
+        local _, _, locked = bagInfo(bag, slot)
         if not locked then
           return bag, slot
         end
@@ -77,15 +105,19 @@ local function sellJunkTick()
     return
   end
   sale.done[bag .. "x" .. slot] = true
-  table.insert(sale.sent, { bag, slot, GetContainerItemLink(bag, slot) })
+  table.insert(sale.sent, { bag, slot, bagLink(bag, slot) })
   if ClearCursor then
     ClearCursor()
   end
-  UseContainerItem(bag, slot)
+  if TG.UseContainerItem then
+    TG:UseContainerItem(bag, slot)
+  elseif UseContainerItem then
+    UseContainerItem(bag, slot)
+  end
 end
 
 function TG:IsItemJunk(bag, slot)
-  local link = GetContainerItemLink(bag, slot)
+  local link = bagLink(bag, slot)
   if not link then
     return false
   end
@@ -106,7 +138,7 @@ function TG:ToggleJunkItem(bag, slot)
   if not bag or not slot then
     return
   end
-  local link = GetContainerItemLink(bag, slot)
+  local link = bagLink(bag, slot)
   if not link then
     return
   end
@@ -148,7 +180,7 @@ end
 function TG:GetJunkCount()
   local count = 0
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = bagSlots(bag) or 0
     for slot = 1, slots do
       if self:IsItemJunk(bag, slot) then
         count = count + 1
@@ -161,7 +193,7 @@ end
 function TG:MarkJunkUnderCursor()
   local bag, slot
   for b = 0, 4 do
-    local slots = GetContainerNumSlots(b) or 0
+    local slots = bagSlots(b) or 0
     for sl = 1, slots do
       local frame = _G["ContainerFrame" .. (b + 1) .. "Item" .. sl]
       if frame and frame:IsMouseOver() then
