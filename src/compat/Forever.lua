@@ -11,6 +11,13 @@ end
 TG.isForever = build >= 16000 or (G.C_QuestLog ~= nil and G.C_Map ~= nil and G.GetQuestLogTitle == nil)
 TG.isVanilla = not TG.isForever
 
+-- lua 5.0 name present on 1.12; keep it available on modern lua too
+if not table.getn then
+  table.getn = function(t)
+    return #t
+  end
+end
+
 -- backdrop template for 9.0+/12.x clients
 TG.backdropTemplate = (G.BackdropTemplateMixin and "BackdropTemplate") or nil
 
@@ -83,6 +90,12 @@ function TG:GetAddOnMetadata(name, field)
   return nil
 end
 
+-- 1.12 quest log globals for Forever clients (so existing code paths keep working)
+if G.C_QuestLog and type(G.GetQuestLogTitle) ~= "function" then
+  local QL = G.C_QuestLog
+
+  function G.GetNumQuestLogEntries()
+    local n = QL.GetNumQuestLogEntries and QL.GetNumQuestLogEntries() or 0
 -- quest log compat for Forever clients (no global taint)
 function TG:GetNumQuestLogEntries()
   local QL = G.C_QuestLog
@@ -93,6 +106,11 @@ function TG:GetNumQuestLogEntries()
     end
     return tonumber(n) or 0
   end
+
+  function G.GetQuestLogTitle(index)
+    if not QL.GetInfo then
+      return nil
+    end
   if G.GetNumQuestLogEntries then
     return G.GetNumQuestLogEntries()
   end
@@ -119,6 +137,8 @@ function TG:GetQuestLogTitle(index)
     end
     return info.title, info.level, info.tagInfo, info.isHeader, info.isCollapsed, complete, info.questID
   end
+
+  function G.GetNumQuestLeaderBoards(index)
   if G.GetQuestLogTitle then
     return G.GetQuestLogTitle(index)
   end
@@ -135,6 +155,17 @@ function TG:GetNumQuestLeaderBoards(index)
         questID = id
       end
     end
+    if not questID or not QL.GetQuestObjectives then
+      return 0
+    end
+    local ok, objs = pcall(QL.GetQuestObjectives, questID)
+    if not ok or type(objs) ~= "table" then
+      return 0
+    end
+    return #objs
+  end
+
+  function G.GetQuestLogLeaderBoard(objIndex, questIndex)
     if questID and QL.GetQuestObjectives then
       local ok, objs = pcall(QL.GetQuestObjectives, questID)
       if ok and type(objs) == "table" then
@@ -161,6 +192,88 @@ function TG:GetQuestLogLeaderBoard(objIndex, questIndex)
       if ok then
         questID = id
       end
+    end
+    if not questID or not QL.GetQuestObjectives then
+      return nil
+    end
+    local ok, objs = pcall(QL.GetQuestObjectives, questID)
+    if not ok or type(objs) ~= "table" then
+      return nil
+    end
+    local obj = objs[objIndex]
+    if not obj then
+      return nil
+    end
+    local text = obj.text
+    if (not text or text == "") and obj.numFulfilled and obj.numRequired then
+      text = tostring(obj.numFulfilled) .. "/" .. tostring(obj.numRequired)
+    end
+    return text, obj.type, obj.finished and 1 or nil
+  end
+end
+
+-- 1.12 map position global for Forever clients
+if type(G.GetPlayerMapPosition) ~= "function" and G.C_Map then
+  function G.GetPlayerMapPosition(unit)
+    local mapID = G.C_Map.GetBestMapForUnit and G.C_Map.GetBestMapForUnit(unit or "player")
+    if not mapID then
+      return 0, 0
+    end
+    local pos = G.C_Map.GetPlayerMapPosition and G.C_Map.GetPlayerMapPosition(mapID, unit or "player")
+    if not pos then
+      return 0, 0
+    end
+    if pos.GetXY then
+      return pos:GetXY()
+    end
+    if pos.x and pos.y then
+      return pos.x, pos.y
+    end
+    return 0, 0
+  end
+end
+
+-- 1.12 container globals for Forever clients
+if G.C_Container then
+  local C = G.C_Container
+
+  if type(G.GetContainerNumSlots) ~= "function" and type(C.GetContainerNumSlots) == "function" then
+    function G.GetContainerNumSlots(bag)
+      return C.GetContainerNumSlots(bag)
+    end
+  end
+
+  if type(G.GetContainerItemLink) ~= "function" and type(C.GetContainerItemLink) == "function" then
+    function G.GetContainerItemLink(bag, slot)
+      return C.GetContainerItemLink(bag, slot)
+    end
+  end
+
+  if type(G.GetContainerItemInfo) ~= "function" and type(C.GetContainerItemInfo) == "function" then
+    function G.GetContainerItemInfo(bag, slot)
+      local info = C.GetContainerItemInfo(bag, slot)
+      if type(info) == "table" then
+        return info.iconFileID,
+          info.stackCount,
+          info.isLocked,
+          info.quality,
+          info.isReadable,
+          info.hasLoot,
+          info.hyperlink
+      end
+      return nil
+    end
+  end
+
+  if type(G.UseContainerItem) ~= "function" and type(C.UseContainerItem) == "function" then
+    function G.UseContainerItem(bag, slot, ...)
+      return C.UseContainerItem(bag, slot, ...)
+    end
+  end
+
+  if type(G.PickupContainerItem) ~= "function" and type(C.PickupContainerItem) == "function" then
+    function G.PickupContainerItem(bag, slot)
+      return C.PickupContainerItem(bag, slot)
     end
     if questID and QL.GetQuestObjectives then
       local ok, objs = pcall(QL.GetQuestObjectives, questID)
