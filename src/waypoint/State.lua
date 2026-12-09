@@ -170,7 +170,7 @@ function State.sample()
     yards = math.sqrt(dx * dx + dy * dy) * 10
     status = mapSource or "map"
   elseif wx and tx and not wrongInstance then
-    dx, dy = tx - wx, wy - ty
+    dx, dy = tx - wx, ty - wy
     yards = math.sqrt(dx * dx + dy * dy)
     status = "world"
   elseif wx and not wrongInstance then
@@ -183,7 +183,7 @@ function State.sample()
       cx, cy = TG:ZoneWorldPos(target.zone, centerX, centerY)
     end
     if cx then
-      dx, dy = cx - wx, wy - cy
+      dx, dy = cx - wx, cy - wy
       status = "travel"
     else
       dx, dy = lastDx, lastDy

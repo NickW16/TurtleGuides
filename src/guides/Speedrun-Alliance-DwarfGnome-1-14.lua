@@ -4770,9 +4770,7 @@ step << Priest
     .train 13908 >> Train Desperate Prayer
     .target High Priestess Laurena
 step << Warrior
-    .goto StormwindClassic,76.08,50.14,15,0
-    .goto StormwindClassic,80.22,45.37,15,0
-	.goto StormwindClassic,78.503,45.712
+    .goto Stormwind City,78.5,45.7
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Ilsa Corbin|r
     .trainer >> Train your class spells
     .accept 1638 >> Accept A Warrior's Training
