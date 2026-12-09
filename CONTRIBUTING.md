@@ -64,3 +64,50 @@ mise run check
 ```
 
 It checks formatting, lints, and runs the tests without modifying anything. Use `mise run test` for tests alone and `mise run fix` to format the sources and then lint. Every new module needs tests, and a change is only ready to commit when validation passes. The same command runs in CI on every push and pull request, so make sure it passes locally before pushing.
+
+## Releasing
+
+1. Start from the latest `main`:
+
+   ```sh
+   git switch main
+   git pull --ff-only origin main
+   ```
+
+2. Update `RELEASE.md` with the notes for the version.
+3. Bump the version everywhere:
+
+   ```sh
+   bash scripts/bump-version.sh X.Y.Z
+   ```
+
+   This updates `TurtleGuides.toc`, `src/Core.lua`, `src/ui/Picker.lua`, and `tests/docked_settings_test.lua`.
+
+4. Verify:
+
+   ```sh
+   bash scripts/check-version.sh vX.Y.Z
+   mise run check
+   ```
+
+5. Put all release prep in a single `chore(release): X.Y.Z` commit on a branch, then open a pull request:
+
+   ```sh
+   git switch -c chore/release-X.Y.Z
+   git add RELEASE.md TurtleGuides.toc src/Core.lua src/ui/Picker.lua tests/docked_settings_test.lua
+   git commit -m "chore(release): X.Y.Z"
+   git push -u origin chore/release-X.Y.Z
+   ```
+
+   If release workflow or scripts changed, include those files in the same commit.
+
+6. After the pull request is merged, tag the merged commit on `main` and push the tag:
+
+   ```sh
+   git switch main
+   git pull --ff-only origin main
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+Pushing a `v*` tag runs the release workflow on `ubuntu-22.04`. It verifies the tag matches the addon version, runs `mise run check`, packages `TurtleGuides-vX.Y.Z.zip`, and publishes a draft GitHub release from `RELEASE.md`.
