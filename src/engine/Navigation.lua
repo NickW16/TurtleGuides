@@ -53,7 +53,7 @@ function TG:SetGuide(key, stepIndex, silent, noAutoDetect)
     end
   end
   self.currentGuide = guide
-  local n = #(guide.steps or {})
+  local n = table.getn(guide.steps or {})
   if n < 1 then
     n = 1
   end
@@ -220,11 +220,11 @@ function TG:NextStep(manual, _isSkip)
   if self.ClearManualCheckHold then
     self:ClearManualCheckHold()
   end
-  if self.currentStepIndex < #self.currentGuide.steps then
+  if self.currentStepIndex < table.getn(self.currentGuide.steps) then
     self.currentStepIndex = self.currentStepIndex + 1
     if TG.db and TG.db.hardcoreMode then
       local skipDeathskip = not self.AutoSkipEnabled or self:AutoSkipEnabled()
-      while self.currentStepIndex <= #self.currentGuide.steps do
+      while self.currentStepIndex <= table.getn(self.currentGuide.steps) do
         local step = self.currentGuide.steps[self.currentStepIndex]
         local skip = self.ShouldSkipStepForHardcoreMode and self:ShouldSkipStepForHardcoreMode(step)
         if skipDeathskip and step and step._deathskip then
@@ -237,7 +237,7 @@ function TG:NextStep(manual, _isSkip)
         end
       end
     end
-    local total = #self.currentGuide.steps
+    local total = table.getn(self.currentGuide.steps)
     while self.currentStepIndex <= total do
       local step = self.currentGuide.steps[self.currentStepIndex]
       local shouldSkip = self.ShouldAutoSkipStep and self:ShouldAutoSkipStep(step) or false
@@ -302,7 +302,7 @@ function TG:GoToStep(index)
   if not self.currentGuide then
     return false
   end
-  local total = #(self.currentGuide.steps or {})
+  local total = table.getn(self.currentGuide.steps or {})
   if total == 0 then
     return false
   end
@@ -388,7 +388,7 @@ function TG:FindMyPlace(quiet)
     end
   end
   local steps = guide.steps or {}
-  local n = #steps
+  local n = table.getn(steps)
   if n == 0 then
     if not quiet then
       self:Print("Find my place: this guide has no steps.")

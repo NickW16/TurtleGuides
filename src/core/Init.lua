@@ -56,7 +56,9 @@ if TG.AddUpdater then
     if key and TG.guideByKey and TG.guideByKey[key] then
       local step = TG.cdb.stepIndex or 1
       TG:SetGuide(key, step, true, true)
-      TG:Print("Restored step " .. tostring(TG.currentStepIndex) .. " of " .. tostring(#(TG.currentGuide.steps or {})))
+      TG:Print(
+        "Restored step " .. tostring(TG.currentStepIndex) .. " of " .. tostring(table.getn(TG.currentGuide.steps or {}))
+      )
     end
   end)
 end

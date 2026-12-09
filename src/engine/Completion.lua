@@ -36,7 +36,7 @@ local function questObjectivesForElement(self, title, id)
   if title and self.GetQuestObjectives then
     objectives = self:GetQuestObjectives(title)
   end
-  if (not objectives or #objectives == 0) and id and self.GetQuestObjectivesById then
+  if (not objectives or table.getn(objectives) == 0) and id and self.GetQuestObjectivesById then
     objectives = self:GetQuestObjectivesById(id)
   end
   return objectives
@@ -109,13 +109,15 @@ function TG:DetectElementDone(el)
         if done ~= nil then
           return done
         end
-        local _, _, finished = TG:GetQuestLogLeaderBoard(objNum, logIdx)
-        if finished ~= nil then
-          return finished and true or false
+        if GetQuestLogLeaderBoard then
+          local _, _, finished = GetQuestLogLeaderBoard(objNum, logIdx)
+          if finished ~= nil then
+            return finished and true or false
+          end
         end
         return nil
       end
-      local _, _, _, _, _, isComplete = TG:GetQuestLogTitle(logIdx)
+      local _, _, _, _, _, isComplete = GetQuestLogTitle(logIdx)
       if isComplete == 1 then
         return true
       end
@@ -142,7 +144,7 @@ function TG:DetectElementDone(el)
       if self.GetQuestLogIndexById then
         local idx = self:GetQuestLogIndexById(questId)
         if idx then
-          local _, _, _, _, _, isComplete = TG:GetQuestLogTitle(idx)
+          local _, _, _, _, _, isComplete = GetQuestLogTitle(idx)
           if isComplete == 1 then
             return true
           end
@@ -213,7 +215,7 @@ function TG:IsStepComplete(step)
     return false
   end
   local elements = step.elements or {}
-  if #elements > 0 then
+  if table.getn(elements) > 0 then
     local allManual = true
     for _, el in ipairs(elements) do
       if not el._tgManualDone then
@@ -273,7 +275,7 @@ function TG:RefreshStepCompletionWindow(guide, from, count)
     return
   end
   local steps = guide.steps or {}
-  local n = #steps
+  local n = table.getn(steps)
   local start = math.max(1, from or 1)
   local finish = math.min(n, start + (count or 8) - 1)
   for i = start, finish do

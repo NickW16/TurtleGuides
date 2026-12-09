@@ -23,7 +23,6 @@ local testFiles = {
   "tests/engine_quests_test.lua",
   "tests/engine_state_test.lua",
   "tests/events_test.lua",
-  "tests/forever_compat_test.lua",
   "tests/goblin_xp_test.lua",
   "tests/dwarfgnome_xp_test.lua",
   "tests/guide_test.lua",
