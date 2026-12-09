@@ -5,7 +5,7 @@ local copyFrame
 
 function TG:ShowDebugCopy(text)
   if not copyFrame then
-    copyFrame = TG:CreateFrame("Frame", "TurtleGuidesDebugCopyFrame", UIParent)
+    copyFrame = CreateFrame("Frame", "TurtleGuidesDebugCopyFrame", UIParent)
     copyFrame:SetWidth(520)
     copyFrame:SetHeight(360)
     copyFrame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
@@ -22,28 +22,28 @@ function TG:ShowDebugCopy(text)
     copyFrame:SetMovable(true)
     copyFrame:EnableMouse(true)
     copyFrame:RegisterForDrag("LeftButton")
-    copyFrame:SetScript("OnDragStart", function(frame)
-      (frame or this):StartMoving()
+    copyFrame:SetScript("OnDragStart", function()
+      this:StartMoving()
     end)
-    copyFrame:SetScript("OnDragStop", function(frame)
-      (frame or this):StopMovingOrSizing()
+    copyFrame:SetScript("OnDragStop", function()
+      this:StopMovingOrSizing()
     end)
 
     local title = copyFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     title:SetPoint("TOPLEFT", copyFrame, "TOPLEFT", 8, -8)
     title:SetText("TurtleGuides debug - text is selected, press Ctrl+C to copy")
 
-    local close = TG:CreateFrame("Button", nil, copyFrame, "UIPanelCloseButton")
+    local close = CreateFrame("Button", nil, copyFrame, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", copyFrame, "TOPRIGHT", 2, -2)
     close:SetScript("OnClick", function()
       copyFrame:Hide()
     end)
 
-    local scroll = TG:CreateFrame("ScrollFrame", "TurtleGuidesDebugCopyScroll", copyFrame, "UIPanelScrollFrameTemplate")
+    local scroll = CreateFrame("ScrollFrame", "TurtleGuidesDebugCopyScroll", copyFrame, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", copyFrame, "TOPLEFT", 8, -28)
     scroll:SetPoint("BOTTOMRIGHT", copyFrame, "BOTTOMRIGHT", -28, 8)
 
-    local edit = TG:CreateFrame("EditBox", "TurtleGuidesDebugCopyText", scroll)
+    local edit = CreateFrame("EditBox", "TurtleGuidesDebugCopyText", scroll)
     edit:SetMultiLine(true)
     edit:SetAutoFocus(false)
     edit:SetFontObject(GameFontHighlightSmall)
@@ -88,7 +88,7 @@ function TG:DebugCurrentStep()
     self:Print(s)
   end
 
-  add("Debug guide: " .. (guide.name or guide.key or "?") .. " step " .. idx .. "/" .. #(guide.steps or {}))
+  add("Debug guide: " .. (guide.name or guide.key or "?") .. " step " .. idx .. "/" .. table.getn(guide.steps or {}))
   add("  guide key: " .. tostring(guide.key or "?"))
   local cursor = self.cdb and self.cdb.guideCursors and self.cdb.guideCursors[guide.key]
     or self.cdb and self.cdb.stepIndex
@@ -112,7 +112,7 @@ function TG:DebugCurrentStep()
     for i, el in ipairs(step.elements) do
       local args = ""
       if el.args then
-        for j = 1, #el.args do
+        for j = 1, table.getn(el.args) do
           if j > 1 then
             args = args .. ","
           end
@@ -124,7 +124,7 @@ function TG:DebugCurrentStep()
         text = string.sub(text, 1, 120) .. "..."
       end
       local ids = ""
-      if el.questIds and #el.questIds > 0 then
+      if el.questIds and table.getn(el.questIds) > 0 then
         ids = table.concat(el.questIds, ",")
       end
       add(

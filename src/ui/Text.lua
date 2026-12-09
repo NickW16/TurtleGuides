@@ -244,7 +244,7 @@ function Text.entries(step)
       if element and element.t == "cmd" and element.tag == "complete" then
         icon = nil
       end
-      local previous = out[#out]
+      local previous = out[table.getn(out)]
       local iconColor
       if icon == Icons.COMPLETE_ICON then
         iconColor = Icons.COMPLETE_COLOR
@@ -279,14 +279,14 @@ function Text.entries(step)
       table.insert(collects, i)
     end
   end
-  for k = 1, math.min(#itemTexts, #collects) do
+  for k = 1, math.min(table.getn(itemTexts), table.getn(collects)) do
     local textIndex, collectIndex = itemTexts[k], collects[k]
     if textIndex < collectIndex then
       pairs[textIndex] = elements[collectIndex]
       consumed[collectIndex] = true
     end
   end
-  for i = 1, #elements - 1 do
+  for i = 1, table.getn(elements) - 1 do
     local el = elements[i]
     if not pairs[i] and el.t == "text" and not el.kind then
       local nextEl = elements[i + 1]
@@ -341,7 +341,7 @@ function Text.entries(step)
       end
     end
   end
-  if #out == 0 then
+  if table.getn(out) == 0 then
     for _, el in ipairs(elements) do
       if el.t == "cmd" then
         local text = Text.element(el)
@@ -352,7 +352,7 @@ function Text.entries(step)
       end
     end
   end
-  if #out == 0 then
+  if table.getn(out) == 0 then
     for _, el in ipairs(elements) do
       if el.t == "cmd" and el.tag == "goto" and el.args and el.args[1] then
         add("Go to " .. tostring(el.args[1]), "note", nil, el)
@@ -394,7 +394,7 @@ local measureFont
 
 local function getMeasureFont()
   if not measureFont then
-    local holder = TG:CreateFrame("Frame", nil, UIParent)
+    local holder = CreateFrame("Frame", nil, UIParent)
     holder:Hide()
     measureFont = holder:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     Text.applyFont(measureFont, 10)
@@ -474,7 +474,7 @@ end
 
 local function wrapSegment(font, segment, maxWidth, result)
   local words = wordsOf(segment)
-  if #words == 0 then
+  if table.getn(words) == 0 then
     table.insert(result, "")
     return
   end
@@ -526,10 +526,10 @@ function Text.wrap(text, maxWidth, fontSize)
   for _, segment in ipairs(splitLines(displayText)) do
     wrapSegment(font, segment, maxWidth, result)
   end
-  if #result == 0 then
+  if table.getn(result) == 0 then
     table.insert(result, "")
   end
-  return table.concat(result, "\n"), #result
+  return table.concat(result, "\n"), table.getn(result)
 end
 
 function Text.width(text, fontSize)

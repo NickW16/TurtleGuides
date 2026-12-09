@@ -280,7 +280,7 @@ function TG:QuestStarterAcceptedForItem(itemId)
   end
   local steps = self.currentGuide.steps or {}
   local from = self.currentStepIndex or 1
-  local last = math.min(from + 1, #steps)
+  local last = math.min(from + 1, table.getn(steps))
   local usedItem = false
   local starterQuests = {}
   local acceptedQuests = {}
@@ -325,7 +325,7 @@ function TG:QuestStarterAcceptedForItem(itemId)
 end
 
 function TG:GetElementQuestIds(el)
-  if el and el.questIds and #el.questIds > 0 then
+  if el and el.questIds and table.getn(el.questIds) > 0 then
     return el.questIds
   end
   local ids = {}
@@ -424,9 +424,9 @@ function TG:GetQuestLogIdByTitle(title)
     return nil
   end
   local want = string.lower(TG.stripCodes and TG.stripCodes(title) or title)
-  local n = TG:GetNumQuestLogEntries()
+  local n = GetNumQuestLogEntries and GetNumQuestLogEntries() or 0
   for i = 1, n do
-    local t, _, _, isHeader = TG:GetQuestLogTitle(i)
+    local t, _, _, isHeader = GetQuestLogTitle(i)
     if not isHeader and t and string.lower(TG.stripCodes and TG.stripCodes(t) or t) == want then
       local id = self:GetQuestIdForLogIndex(i)
       if id then
@@ -471,8 +471,8 @@ end
 function TG:OnQuestAccepted(questLogIndex)
   local idx = tonumber(questLogIndex)
   local title
-  if idx then
-    title = TG:GetQuestLogTitle(idx)
+  if idx and GetQuestLogTitle then
+    title = GetQuestLogTitle(idx)
     if self.GetQuestIdsForLogIndex then
       local ids = self:GetQuestIdsForLogIndex(idx)
       if ids then

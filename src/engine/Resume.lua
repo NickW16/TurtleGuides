@@ -47,8 +47,8 @@ function Resume.findQuestEvidence(self, el)
       local done
       if id and TG.GetQuestLogIndexById then
         local idx = TG:GetQuestLogIndexById(id)
-        if idx then
-          local _, _, _, _, _, d = TG:GetQuestLogTitle(idx)
+        if idx and GetQuestLogTitle then
+          local _, _, _, _, _, d = GetQuestLogTitle(idx)
           done = d
         end
       elseif title and TG.IsQuestComplete then
@@ -65,7 +65,7 @@ end
 
 function Resume.findIndex(context)
   local steps = context.steps or {}
-  local n = context.n or #steps
+  local n = context.n or table.getn(steps)
   if n < 1 then
     return nil
   end
@@ -133,7 +133,7 @@ function TG:FindResumeIndex(guide, context)
   context = context or {}
   local merged = {
     steps = steps,
-    n = #steps,
+    n = table.getn(steps),
     currentIndex = context.currentIndex or self.currentStepIndex,
     evidence = context.evidence or function(el)
       return Resume.findQuestEvidence(self, el)
@@ -214,7 +214,7 @@ end
 
 function Resume.expected(steps, upTo, evidence)
   local expected, turnedIn, futureTurnIns = {}, {}, {}
-  local n = #(steps or {})
+  local n = table.getn(steps or {})
   local limit = math.min(upTo or n, n)
   for i = 1, limit do
     for _, el in ipairs(steps[i].elements or {}) do
@@ -270,7 +270,7 @@ function TG:GetExpectedQuestLog()
     if self.EnsureGuideParsed then
       self:EnsureGuideParsed(cursor)
     end
-    local upTo = cursor == guide and (self.currentStepIndex or 1) or #(cursor.steps or {})
+    local upTo = cursor == guide and (self.currentStepIndex or 1) or table.getn(cursor.steps or {})
     table.insert(chain, 1, { steps = cursor.steps or {}, upTo = upTo })
     cursor = previousGuideFor(self, cursor)
     depth = depth + 1

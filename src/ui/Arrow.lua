@@ -125,7 +125,7 @@ local function updateDistance()
     distText:SetText(location ~= "" and ("Go to " .. location) or "~")
   end
   if stepText then
-    local index, total = TG.currentStepIndex, TG.currentGuide and #(TG.currentGuide.steps or {})
+    local index, total = TG.currentStepIndex, TG.currentGuide and table.getn(TG.currentGuide.steps or {})
     stepText:SetText(index and total and ("Step " .. tostring(index) .. "/" .. tostring(total)) or "")
   end
 end
@@ -140,7 +140,7 @@ local function build()
   if frame then
     return
   end
-  frame = TG:CreateFrame("Frame", "TurtleGuidesArrow", UIParent)
+  frame = CreateFrame("Frame", "TurtleGuidesArrow", UIParent)
   frame:SetWidth(220)
   frame:SetHeight(100)
   if not TG.db.arrowFrame then
@@ -151,16 +151,14 @@ local function build()
   frame:SetMovable(true)
   frame:EnableMouse(true)
   frame:RegisterForDrag("LeftButton")
-  frame:SetScript("OnDragStart", function(self)
-    local f = self or this
+  frame:SetScript("OnDragStart", function()
     if not TG.db.locked then
-      f:StartMoving()
+      this:StartMoving()
     end
   end)
-  frame:SetScript("OnDragStop", function(self)
-    local f = self or this
-    f:StopMovingOrSizing()
-    local pointName, _, rel, x, y = f:GetPoint(1)
+  frame:SetScript("OnDragStop", function()
+    this:StopMovingOrSizing()
+    local pointName, _, rel, x, y = this:GetPoint(1)
     ap.point, ap.relPoint, ap.x, ap.y = pointName, rel, x, y
   end)
   frame:SetFrameStrata("MEDIUM")
@@ -206,18 +204,16 @@ local function build()
 
   frame:Hide()
 
-  driver = TG:CreateFrame("Frame", "TurtleGuidesArrowDriver")
+  driver = CreateFrame("Frame", "TurtleGuidesArrowDriver")
   driver.wait = 0
-  driver:SetScript("OnUpdate", function(self, elapsed)
-    local f = self or this
-    elapsed = elapsed or arg1 or 0
+  driver:SetScript("OnUpdate", function()
     updateDial()
     updatePointer()
-    f.wait = f.wait + elapsed
-    if f.wait < 0.1 then
+    this.wait = this.wait + arg1
+    if this.wait < 0.1 then
       return
     end
-    f.wait = 0
+    this.wait = 0
     updateDistance()
   end)
 end

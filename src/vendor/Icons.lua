@@ -46,9 +46,7 @@ local function updateAllBags()
         bag = frameIdx - 1
       end
       if bag ~= nil then
-        local slots = (TG.GetContainerNumSlots and TG:GetContainerNumSlots(bag))
-          or (GetContainerNumSlots and GetContainerNumSlots(bag))
-          or 0
+        local slots = GetContainerNumSlots(bag) or 0
         for slot = 1, slots do
           local button = _G["ContainerFrame" .. frameIdx .. "Item" .. slot]
           if button then

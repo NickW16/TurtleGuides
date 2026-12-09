@@ -120,7 +120,7 @@ function TG:StartGuideLoader()
       table.insert(queue, guide)
     end
   end
-  if #queue == 0 then
+  if table.getn(queue) == 0 then
     return
   end
   self._guideLoader = { queue = queue, pos = 1 }
@@ -132,7 +132,7 @@ function TG:StartGuideLoader()
     local guide = loader.queue[loader.pos]
     loader.pos = loader.pos + 1
     self:EnsureGuideParsed(guide)
-    if loader.pos > #loader.queue then
+    if loader.pos > table.getn(loader.queue) then
       self._guideLoader = nil
       self:RemoveUpdater("guideLoader")
     end
@@ -140,7 +140,7 @@ function TG:StartGuideLoader()
 end
 
 function TG:LoadAllGuides()
-  if self.guides and #self.guides > 0 then
+  if self.guides and table.getn(self.guides) > 0 then
     return
   end
   self:BuildGuideMetaIndex()

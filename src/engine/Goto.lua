@@ -31,7 +31,7 @@ function TG:GetStepGotos(step)
         text = strtrim(text)
       end
       local a = el.args
-      if #a >= 3 then
+      if table.getn(a) >= 3 then
         local zone = a[1]
         local x, y = tonumber(a[2]), tonumber(a[3])
         local radius = tonumber(a[4]) or 0
@@ -48,7 +48,7 @@ function TG:GetStepGotos(step)
             text = text,
           })
         end
-      elseif #a == 2 then
+      elseif table.getn(a) == 2 then
         local x, y = tonumber(a[1]), tonumber(a[2])
         if x and y then
           local zone = el.gotoZone or (GetZoneText and GetZoneText() or "")
@@ -71,7 +71,7 @@ end
 
 local function stepGotoObjectives(step, gotos)
   local groups = {}
-  local total = #gotos
+  local total = table.getn(gotos)
   if total == 0 then
     return groups
   end
@@ -102,7 +102,7 @@ function TG:GetStepGoto(step)
     return nil
   end
   local gotos = self:GetStepGotos(step)
-  if #gotos == 0 then
+  if table.getn(gotos) == 0 then
     return nil
   end
   local groups = stepGotoObjectives(step, gotos)
@@ -116,8 +116,8 @@ function TG:GetStepGoto(step)
   end
   local stepKey = tostring(step)
   local idx = self._gotoIndex[stepKey] or 1
-  if idx > #gotos then
-    idx = #gotos
+  if idx > table.getn(gotos) then
+    idx = table.getn(gotos)
   end
   local target = gotos[idx]
   return target.zone, target.x, target.y, target.text, target.radius, target.optional
@@ -258,7 +258,7 @@ function TG:CheckGotoAdvance()
     return
   end
   local gotos = self:GetStepGotos(step)
-  local total = #gotos
+  local total = table.getn(gotos)
   if total == 0 then
     return
   end
@@ -435,7 +435,7 @@ function TG:UpdateStepWaypoint()
   if not zone and self.currentGuide and self.currentGuide.steps then
     local steps = self.currentGuide.steps
     local from = (self.currentStepIndex or 1) + 1
-    local to = math.min(#steps, from + 7)
+    local to = math.min(table.getn(steps), from + 7)
     for i = from, to do
       local g = self:GetStepGotos(steps[i])[1]
       if g then

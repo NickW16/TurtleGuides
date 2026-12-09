@@ -11,7 +11,7 @@ local ON = Theme.accent
 local OFF = Theme.check.offBorder
 
 local function makeCheckbox(parent)
-  local box = TG:CreateFrame("Frame", nil, parent)
+  local box = CreateFrame("Frame", nil, parent)
   box:SetWidth(10)
   box:SetHeight(10)
   box:SetBackdrop({
@@ -36,16 +36,16 @@ end
 
 function TG:CreateSettings()
   local picker = State.picker
-  local frame = TG:CreateFrame("Frame", "TurtleGuidesSettingsFrame", picker)
+  local frame = CreateFrame("Frame", "TurtleGuidesSettingsFrame", picker)
   State.settings = frame
   frame:SetPoint("TOPLEFT", picker, "TOPLEFT", 8, -32)
   frame:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, 24)
   frame:Hide()
 
-  local scroll = TG:CreateFrame("ScrollFrame", "TurtleGuidesSettingsScroll", frame)
+  local scroll = CreateFrame("ScrollFrame", "TurtleGuidesSettingsScroll", frame)
   scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
   scroll:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 0)
-  local content = TG:CreateFrame("Frame", nil, scroll)
+  local content = CreateFrame("Frame", nil, scroll)
   content:SetWidth(232)
   content:SetHeight(1)
   scroll:SetScrollChild(content)
@@ -107,7 +107,7 @@ function TG:CreateSettings()
 
     for _, def in ipairs(cat.items) do
       if def.kind == "font" then
-        local row = TG:CreateFrame("Frame", nil, content)
+        local row = CreateFrame("Frame", nil, content)
         row:SetPoint("TOPLEFT", content, "TOPLEFT", 16, y)
         row:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, y)
         row:SetHeight(ROW_H)
@@ -119,7 +119,7 @@ function TG:CreateSettings()
         Text.register(label, 10)
 
         local function stepButton(anchor, x, text, delta)
-          local button = TG:CreateFrame("Button", nil, row)
+          local button = CreateFrame("Button", nil, row)
           button:SetWidth(16)
           button:SetHeight(16)
           button:SetPoint("RIGHT", anchor, "RIGHT", x, 0)
@@ -151,7 +151,7 @@ function TG:CreateSettings()
         end
 
         local plus = stepButton(row, 0, "+", 0.1)
-        local valueBg = TG:CreateFrame("Frame", nil, row)
+        local valueBg = CreateFrame("Frame", nil, row)
         valueBg:SetWidth(34)
         valueBg:SetHeight(16)
         valueBg:SetPoint("RIGHT", plus, "LEFT", -2, 0)
@@ -175,7 +175,7 @@ function TG:CreateSettings()
         stepButton(valueBg, -36, "-", -0.1)
         table.insert(frame.fontRows, row)
       elseif def.kind == "theme" then
-        local row = TG:CreateFrame("Frame", nil, content)
+        local row = CreateFrame("Frame", nil, content)
         row:SetPoint("TOPLEFT", content, "TOPLEFT", 16, y)
         row:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, y)
         row:SetHeight(ROW_H)
@@ -187,7 +187,7 @@ function TG:CreateSettings()
         Text.register(label, 10)
 
         local function themeStep(anchor, x, texture, delta)
-          local button = TG:CreateFrame("Button", nil, row)
+          local button = CreateFrame("Button", nil, row)
           button:SetWidth(16)
           button:SetHeight(16)
           button:SetPoint("RIGHT", anchor, "RIGHT", x, 0)
@@ -239,8 +239,8 @@ function TG:CreateSettings()
             end
             idx = idx + delta
             if idx < 1 then
-              idx = #order
-            elseif idx > #order then
+              idx = table.getn(order)
+            elseif idx > table.getn(order) then
               idx = 1
             end
             TG.db.theme = order[idx]
@@ -253,7 +253,7 @@ function TG:CreateSettings()
         end
 
         local plus = themeStep(row, 0, "Interface\\AddOns\\TurtleGuides\\Media\\NavChevronRight", 1)
-        local valueBg = TG:CreateFrame("Frame", nil, row)
+        local valueBg = CreateFrame("Frame", nil, row)
         valueBg:SetWidth(62)
         valueBg:SetHeight(16)
         valueBg:SetPoint("RIGHT", plus, "LEFT", -2, 0)
@@ -277,7 +277,7 @@ function TG:CreateSettings()
         themeStep(valueBg, -64, "Interface\\AddOns\\TurtleGuides\\Media\\NavChevronLeft", -1)
         table.insert(frame.fontRows, row)
       else
-        local row = TG:CreateFrame("Button", nil, content)
+        local row = CreateFrame("Button", nil, content)
         row:SetPoint("TOPLEFT", content, "TOPLEFT", 16, y)
         row:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, y)
         row:SetHeight(ROW_H)
@@ -316,9 +316,9 @@ function TG:CreateSettings()
           row.swatches = {}
           local colors = TG:ArrowColors()
           local x = 0
-          for i = #colors, 1, -1 do
+          for i = table.getn(colors), 1, -1 do
             local c = colors[i]
-            local swatch = TG:CreateFrame("Button", nil, row)
+            local swatch = CreateFrame("Button", nil, row)
             swatch:SetWidth(10)
             swatch:SetHeight(10)
             swatch:SetPoint("RIGHT", row, "RIGHT", x, 0)
