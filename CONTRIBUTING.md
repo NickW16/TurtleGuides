@@ -110,4 +110,4 @@ It checks formatting, lints, and runs the tests without modifying anything. Use 
    git push origin vX.Y.Z
    ```
 
-Pushing a `v*` tag runs the release workflow on `ubuntu-22.04`. It verifies the tag matches the addon version, runs `mise run check`, packages `TurtleGuides-vX.Y.Z.zip`, and publishes a draft GitHub release from `RELEASE.md`.
+Pushing a `v*` tag runs the release workflow on `ubuntu-24.04`. It verifies the tag matches the addon version, runs `mise run check`, packages `TurtleGuides-vX.Y.Z.zip`, and publishes a draft GitHub release from `RELEASE.md`.
