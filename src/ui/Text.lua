@@ -121,6 +121,12 @@ local function questObjectiveProgress(el)
   local objective = objectives and objectives[objNum]
   local logHave, logNeed = string.match(objective and objective.text or "", "(%d+)%s*/%s*(%d+)")
   logHave, logNeed = tonumber(logHave), tonumber(logNeed)
+  if (not logHave or not logNeed) and objective then
+    local fh, fn = tonumber(objective.numFulfilled), tonumber(objective.numRequired)
+    if fn and fn > 0 then
+      logHave, logNeed = fh or 0, fn
+    end
+  end
   local bagHave, bagNeed
   if TG.GetObjectiveItemProgress then
     bagHave, bagNeed = TG:GetObjectiveItemProgress(el)
@@ -157,6 +163,28 @@ local function withObjectiveProgress(text, el)
   end
   if pattern then
     return string.gsub(text, pattern, progress, 1)
+  end
+  return text .. "  " .. progress
+end
+
+local function withLiveObjectiveProgress(text, el)
+  local have, need = string.match(text, "(%d+)%s*/%s*(%d+)")
+  have, need = tonumber(have), tonumber(need)
+  if not need then
+    return withObjectiveProgress(text, el)
+  end
+  if el and el._tgManualDone then
+    have = need
+  end
+  have = math.min(have or 0, need)
+  local progress = "(" .. have .. "/" .. need .. ")"
+  local replaced = string.gsub(text, ":%s*%d+%s*/%s*%d+%s*$", " " .. progress, 1)
+  if replaced ~= text then
+    return replaced
+  end
+  replaced = string.gsub(text, "%s*%d+%s*/%s*%d+%s*$", " " .. progress, 1)
+  if replaced ~= text then
+    return replaced
   end
   return text .. "  " .. progress
 end
@@ -198,7 +226,28 @@ function Text.element(el)
     if el.objectiveText and strip(el.objectiveText) ~= "" then
       return withObjectiveProgress(display(el.objectiveText), el)
     end
-    return "Complete: " .. questName(args[1])
+    local objNum = tonumber(args[2])
+    local title, id
+    if TG.ResolveQuestTitle then
+      title, id = TG:ResolveQuestTitle(el)
+    end
+    if objNum then
+      local objectives
+      if title and TG.GetQuestObjectives then
+        objectives = TG:GetQuestObjectives(title)
+      end
+      if (not objectives or not objectives[objNum]) and id and TG.GetQuestObjectivesById then
+        objectives = TG:GetQuestObjectivesById(id)
+      end
+      local objective = objectives and objectives[objNum]
+      local liveText = strip(objective and objective.text or "")
+      if liveText ~= "" then
+        return withLiveObjectiveProgress(liveText, el)
+      end
+    end
+    local name = (title and title ~= "") and title or questName(args[1])
+    local label = "Complete: " .. name
+    return withObjectiveProgress(label, el)
   elseif tag == "itemcount" then
     return "Have: " .. colorName(itemName(args[1]), ITEM_COLOR)
   elseif tag == "xp" then

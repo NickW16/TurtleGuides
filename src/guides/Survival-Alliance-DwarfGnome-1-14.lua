@@ -1602,9 +1602,7 @@ step << Priest
     .target High Priestess Laurena
 step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Ilsa|r
-    .goto StormwindClassic,76.08,50.14,15,0
-    .goto StormwindClassic,80.22,45.37,15,0
-	.goto StormwindClassic,78.503,45.712
+    .goto Stormwind City,78.5,45.7
     .trainer >> Train your class spells
     .accept 1638 >> Accept A Warrior's Training
     .target Ilsa Corbin
