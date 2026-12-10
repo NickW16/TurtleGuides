@@ -858,9 +858,14 @@ function TG:ToggleUI()
   if State.main:IsShown() then
     State.main:Hide()
     self:HideStepWindows()
+    self.uiHidden = true
   else
     State.main:Show()
+    self.uiHidden = false
     self:UpdateUI()
+  end
+  if self.UpdateArrowVisibility then
+    self:UpdateArrowVisibility()
   end
 end
 
