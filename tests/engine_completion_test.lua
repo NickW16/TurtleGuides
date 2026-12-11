@@ -346,4 +346,30 @@ return {
     }
     env.eq(TG:IsElementDone(el), false)
   end,
+
+  test_stale_turned_in_does_not_complete_in_log_incomplete_quest = function()
+    local TG = loadEngine()
+    TG.cdb = { turnedIn = { [57] = true }, turnedInTitles = { ["the night watch"] = true } }
+    TG._turnedInTitles = { ["The Night Watch"] = true }
+    TG.ResolveQuestTitle = function()
+      return "The Night Watch", 57
+    end
+    TG.GetQuestEvidence = function()
+      return { id = 57, title = "The Night Watch", inLog = true, complete = false, turnedIn = false, logIndex = 1 }
+    end
+    TG.GetQuestObjectives = function()
+      return { { done = false }, { done = false } }
+    end
+    TG.GetQuestObjectivesById = function()
+      return { { done = false }, { done = false } }
+    end
+    TG.GetObjectiveDone = function()
+      return false
+    end
+    _G.GetQuestLogLeaderBoard = function()
+      return "Skeletal Fiend slain: 0/15", "monster", nil
+    end
+    local el = { t = "cmd", tag = "complete", args = { "57", "1" }, questIds = { 57 } }
+    env.eq(TG:DetectElementDone(el), false)
+  end,
 }
