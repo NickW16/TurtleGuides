@@ -214,13 +214,22 @@ local function setGotoIndex(self, stepKey, idx, current)
   updateWaypoint(self)
 end
 
-local function advanceGotoIndex(self, stepKey, idx, total)
+local function advanceGotoIndex(self, stepKey, idx, total, step)
   markGotoReached(self, stepKey, idx)
   local nextIdx = idx + 1
   if nextIdx <= total then
     self._gotoIndex[stepKey] = nextIdx
     updateWaypoint(self)
   else
+    local needsFullStep = Shared.stepHasObjective(step)
+    if self.StepHasManualAction then
+      needsFullStep = needsFullStep or self:StepHasManualAction(step)
+    end
+    if needsFullStep and self.IsStepComplete and not self:IsStepComplete(step) then
+      -- Leave the final .goto marked reached; CheckAdvance checks remaining objectives.
+      self._gotoIndex[stepKey] = idx
+      return
+    end
     self._gotoIndex[stepKey] = nil
     clearGotoReached(self, stepKey)
     self:NextStep(false)
@@ -367,10 +376,10 @@ function TG:CheckGotoAdvance()
   local manualHold = self:StepHasManualAction(step) and not self:StepManualActionsSatisfied(step)
   if Shared.stepHasObjective(step) and not manualHold then
     if gotoObjectivesDone(self, groups[idx]) then
-      advanceGotoIndex(self, stepKey, idx, total)
+      advanceGotoIndex(self, stepKey, idx, total, step)
     end
   elseif not manualHold then
-    advanceGotoIndex(self, stepKey, idx, total)
+    advanceGotoIndex(self, stepKey, idx, total, step)
   end
 end
 
