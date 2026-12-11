@@ -275,9 +275,7 @@ function TG:CheckGotoAdvance()
     idx = idx + 1
   end
   if idx > total then
-    self._gotoIndex[stepKey] = nil
-    clearGotoReached(self, stepKey)
-    self:NextStep(false)
+    -- All .goto points were reached; CheckAdvance checks objectives/manual requirements.
     return
   end
   self._gotoIndex[stepKey] = idx
@@ -378,7 +376,20 @@ end
 
 function TG:UpdateStepWaypoint()
   local step = self:CurrentStep()
-  local zone, x, y, gotoText, radius = self:GetStepGoto(step)
+  local zone, x, y, gotoText, radius
+
+  -- Prefer pfQuest NPC / objective coordinates; guide waypoints are fallback.
+  if self.StepNpcLocation then
+    local location = self:StepNpcLocation(step)
+    if location then
+      zone, x, y = location.zone, location.x, location.y
+      gotoText = nil
+    end
+  end
+
+  if not zone then
+    zone, x, y, gotoText, radius = self:GetStepGoto(step)
+  end
 
   if (not zone) and step and self.currentGuide and self.currentGuide.steps and (step.completewith or step.sticky) then
     local target
@@ -421,14 +432,6 @@ function TG:UpdateStepWaypoint()
         gotoText = nil
         break
       end
-    end
-  end
-
-  if not zone and self.StepNpcLocation then
-    local location = self:StepNpcLocation(step)
-    if location then
-      zone, x, y = location.zone, location.x, location.y
-      gotoText = nil
     end
   end
 
