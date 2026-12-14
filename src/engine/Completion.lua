@@ -79,7 +79,7 @@ function TG:DetectElementDone(el)
       end
     end
     local evidence = self:GetQuestEvidence(id, title)
-    local characterDone = characterQuestTurnedIn(self, id, title)
+    local characterDone = characterQuestTurnedIn(self, id, title) and not (evidence and evidence.inLog)
     if el.skipIfMissing and (not evidence or (not evidence.inLog and not characterDone)) then
       return true
     end

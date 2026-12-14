@@ -40,6 +40,7 @@ local function cleanName(name)
   name = string.gsub(name, "|c%x%x%x%x%x%x%x%x", "")
   name = string.gsub(name, "|r", "")
   name = string.gsub(name, "^%s*(.-)%s*$", "%1")
+  name = string.gsub(name, "^%+", "")
   if name == "" then
     return nil
   end
@@ -119,11 +120,102 @@ function TG:StepNpcLocation(step)
       return nil
     end
     name = string.gsub(name, "^%s*(.-)%s*$", "%1")
+    name = string.gsub(name, "^%+%s*", "")
     if name == "" then
       return nil
     end
     local id = self:NpcIdByName(name)
     return id and self:NpcLocation(id) or nil
+  end
+  local function resolveUnitIds(unitIds)
+    if type(unitIds) ~= "table" then
+      return nil
+    end
+    for _, id in ipairs(unitIds) do
+      local location = self:NpcLocation(tonumber(id))
+      if location then
+        return location
+      end
+    end
+    return nil
+  end
+  local function listCount(value)
+    return type(value) == "table" and table.getn(value) or 0
+  end
+  local function completeObjectiveLocation(el)
+    local quests = _G.pfDB and _G.pfDB.quests
+    local data = quests and quests.data
+    if type(data) ~= "table" then
+      return nil
+    end
+    local ids = el.questIds
+    if type(ids) ~= "table" or table.getn(ids) == 0 then
+      local id = tonumber(el.args and el.args[1])
+      ids = id and { id } or {}
+    end
+    local objNum = tonumber(el.args and el.args[2])
+    for _, questId in ipairs(ids) do
+      local quest = data[tonumber(questId)]
+      local obj = quest and quest.obj
+      if type(obj) == "table" and type(obj.U) == "table" then
+        -- pfQuest stores kill, item, object, area, and other objectives separately;
+        -- only map objNum into obj.U when kill objectives are the only objectives.
+        local killOnly = listCount(obj.I) == 0
+          and listCount(obj.O) == 0
+          and listCount(obj.A) == 0
+          and listCount(obj.R) == 0
+          and listCount(obj.Z) == 0
+        if killOnly then
+          if objNum then
+            local id = obj.U[objNum]
+            local location = id and resolveUnitIds({ id })
+            if location then
+              return location
+            end
+          else
+            local location = resolveUnitIds(obj.U)
+            if location then
+              return location
+            end
+          end
+        end
+      end
+    end
+    return nil
+  end
+  local function questGiverLocation(el)
+    if type(el) ~= "table" or el.t ~= "cmd" then
+      return nil
+    end
+    local key
+    if el.tag == "accept" then
+      key = "start"
+    elseif el.tag == "turnin" then
+      key = "end"
+    elseif el.tag == "complete" then
+      return completeObjectiveLocation(el)
+    else
+      return nil
+    end
+    local quests = _G.pfDB and _G.pfDB.quests
+    local data = quests and quests.data
+    if type(data) ~= "table" then
+      return nil
+    end
+    local ids = el.questIds
+    if type(ids) ~= "table" or table.getn(ids) == 0 then
+      local id = tonumber(el.args and el.args[1])
+      ids = id and { id } or {}
+    end
+    for _, questId in ipairs(ids) do
+      local quest = data[tonumber(questId)]
+      local giver = quest and quest[key]
+      local location = giver and resolveUnitIds(giver.U)
+      if location then
+        return location
+      end
+    end
+    return nil
   end
   local plainPatterns = {
     "[Tt]alk to ([^%.,%!%?%|%[%]\n]+)",
@@ -134,10 +226,16 @@ function TG:StepNpcLocation(step)
     "[Ff]ind ([^%.,%!%?%|%[%]\n]+)",
   }
   for _, el in ipairs(step.elements or {}) do
-    if el.t == "cmd" and (el.tag == "mob" or el.sourceTag == "target") then
-      local location = resolve(el.args and el.args[1] or el.text)
-      if location then
-        return location
+    if el.t == "cmd" then
+      local questLocation = questGiverLocation(el)
+      if questLocation then
+        return questLocation
+      end
+      if el.tag == "mob" or el.sourceTag == "target" then
+        local location = resolve(el.args and el.args[1] or el.text)
+        if location then
+          return location
+        end
       end
     end
     local text = el.text
