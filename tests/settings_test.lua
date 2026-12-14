@@ -28,7 +28,7 @@ return {
     local frame = TG.UI.State.settings
     env.eq(TG.UI.State.picker:IsShown(), true)
     env.eq(frame:IsShown(), true)
-    env.eq(table.getn(frame.rows), 11)
+    env.eq(table.getn(frame.rows), 13)
     local arrow = frame.rows[1]
     env.eq(arrow.checked, false)
     arrow.scripts.OnClick()

@@ -22,6 +22,56 @@ function TG:ShouldSkipStepForHardcoreMode(step)
   return self:IsSoftcoreStep(step)
 end
 
+function TG:IsDungeonStep(step)
+  if not step then
+    return false
+  end
+  if step.dungeon and step.dungeon ~= "" and step._dungeonSkip ~= true then
+    return true
+  end
+  if step._dungeonSkip == true then
+    return true
+  end
+  for _, el in ipairs(step.elements or {}) do
+    if el.t == "cmd" and el.tag == "dungeon" then
+      return true
+    end
+  end
+  return false
+end
+
+function TG:IsOptionalGroupStep(step)
+  if not step then
+    return false
+  end
+  if step.optional == true then
+    return true
+  end
+  local tags = step.tags or {}
+  if tags.optional or tags.group or tags.elite or tags.groupquest then
+    return true
+  end
+  for _, el in ipairs(step.elements or {}) do
+    if el.t == "cmd" then
+      local tag = el.tag
+      if tag == "group" or tag == "elite" or tag == "optional" then
+        return true
+      end
+    end
+  end
+  return false
+end
+
+function TG:StepDisabledBySettings(step)
+  if self:IsOptionalGroupStep(step) and self.db and self.db.showEliteGroupQuests == false then
+    return true, "elite/group quest disabled"
+  end
+  if self:IsDungeonStep(step) and self.db and self.db.enableDungeons == false then
+    return true, "dungeon step disabled"
+  end
+  return false
+end
+
 local function canReadBags()
   if not GetContainerNumSlots then
     return false
@@ -548,6 +598,15 @@ function TG:StepSkipState(step)
     end
     return true
   end
+  local disabled, reason = self:StepDisabledBySettings(step)
+  if disabled then
+    self._skipDebug = reason
+    if step then
+      step.stepSkip = true
+      step.stepSkipReason = self._skipDebug
+    end
+    return true
+  end
   local zone, cond
   if self.ShouldSkipStepByZone then
     zone = self:ShouldSkipStepByZone(step)
@@ -582,7 +641,14 @@ function TG:AutoSkipEnabled()
 end
 
 function TG:ShouldAutoSkipStep(step)
-  return self:StepSkipState(step) == true and self:AutoSkipEnabled()
+  local state = self:StepSkipState(step)
+  if state ~= true then
+    return false
+  end
+  if self:StepDisabledBySettings(step) then
+    return true
+  end
+  return self:AutoSkipEnabled()
 end
 
 Conditions.canReadBags = canReadBags

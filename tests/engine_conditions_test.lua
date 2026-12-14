@@ -381,4 +381,52 @@ return {
     env.eq(TG:StepSkipState(step), false)
     env.eq(step.stepSkip, false)
   end,
+
+  test_optional_group_step_skips_when_setting_disabled = function()
+    local TG = fresh()
+    TG.db = { showEliteGroupQuests = false, enableDungeons = true }
+    local step = { optional = true, elements = {} }
+    env.eq(TG:IsOptionalGroupStep(step), true)
+    env.eq(TG:StepSkipState(step), true)
+    env.eq(step.stepSkipReason, "elite/group quest disabled")
+  end,
+
+  test_group_command_step_skips_when_setting_disabled = function()
+    local TG = fresh()
+    TG.db = { showEliteGroupQuests = false, enableDungeons = true }
+    local step = { elements = { { t = "cmd", tag = "group", args = { "2" } } } }
+    env.eq(TG:IsOptionalGroupStep(step), true)
+    env.eq(TG:StepSkipState(step), true)
+  end,
+
+  test_optional_group_step_does_not_skip_when_setting_enabled = function()
+    local TG = fresh()
+    TG.db = { showEliteGroupQuests = true, enableDungeons = true }
+    local step = { optional = true, elements = {} }
+    env.eq(TG:StepSkipState(step), false)
+  end,
+
+  test_dungeon_step_skips_when_setting_disabled = function()
+    local TG = fresh()
+    TG.db = { showEliteGroupQuests = true, enableDungeons = false }
+    local step = { dungeon = "Stockades", elements = { { t = "cmd", tag = "dungeon", args = { "Stockades" } } } }
+    env.eq(TG:IsDungeonStep(step), true)
+    env.eq(TG:StepSkipState(step), true)
+    env.eq(step.stepSkipReason, "dungeon step disabled")
+  end,
+
+  test_dungeon_step_does_not_skip_when_setting_enabled = function()
+    local TG = fresh()
+    TG.db = { showEliteGroupQuests = true, enableDungeons = true }
+    local step = { dungeon = "Stockades", elements = { { t = "cmd", tag = "dungeon", args = { "Stockades" } } } }
+    env.eq(TG:StepSkipState(step), false)
+  end,
+
+  test_setting_disabled_step_auto_skips_even_when_auto_skip_disabled = function()
+    local TG = fresh()
+    TG.db = { showEliteGroupQuests = false, enableDungeons = true, disableAutoSkip = true }
+    local step = { optional = true, elements = {} }
+    env.eq(TG:StepSkipState(step), true)
+    env.eq(TG:ShouldAutoSkipStep(step), true)
+  end,
 }
