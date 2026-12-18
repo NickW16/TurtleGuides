@@ -1,16 +1,10 @@
 ## Features
 
-- initial release of TurtleGuides, a leveling guide addon for Turtle WoW (Classic 1.12.1).
-- RXP-style guide flow with step tracking, quest accept/complete/turn-in progression, and waypoint navigation.
-- bundled survival and speedrun routes adapted from RestedXP's free classic guides (CC BY-NC-SA 4.0; see `THIRD_PARTY_LICENSES.txt`).
-- guide picker, settings, minimap button, and waypoint arrow.
+- add "Elite (group) quests" and "Enable Dungeons" guide toggles (enabled by default).
 
 ## Fixes
 
-- show live quest-log objective progress for `.complete` steps that do not include guide objective text.
-- fix cross-region waypoint arrow direction in world and travel-to-zone-center fallbacks.
-- correct Wu Shen / Ilsa Corbin guide coordinates and refresh several guide step details.
-
-## Notes
-
-- requires pfQuest and ClassicAPI.
+- improve waypoint selection by preferring pfQuest NPC, quest giver, and kill-objective locations when available.
+- prevent goto proximity from auto-advancing steps while quest objectives are still incomplete.
+- ignore stale turned-in quest state when the quest is still in the quest log with incomplete objectives.
+- hide the waypoint arrow when the guide UI is toggled off.
