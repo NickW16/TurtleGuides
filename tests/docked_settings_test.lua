@@ -82,7 +82,7 @@ return {
     local TG = fresh()
     TG:ShowMenu("guides")
     local picker = TG.UI.State.picker
-    env.eq(picker.version.value, "v0.1.0")
+    env.eq(picker.version.value, "v0.2.0")
     env.eq(picker.githubButton ~= nil, true)
     env.eq(picker.kofiButton ~= nil, true)
     picker.githubButton.scripts.OnClick()

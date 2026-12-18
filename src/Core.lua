@@ -3,7 +3,7 @@ local TG = {}
 _G.TurtleGuides = TG
 
 TG.name = "TurtleGuides"
-TG.version = "0.1.0"
+TG.version = "0.2.0"
 
 TG.C = {
   gold = "|cffffd100",
