@@ -170,6 +170,18 @@ local function parseGuide(text, source)
                 currentStep.noCheckbox = true
               elseif el.t == "cmd" and el.tag == "deathskip" then
                 currentStep._deathskip = true
+              elseif el.t == "cmd" and el.tag == "dungeon" then
+                local name = tostring((el.args and el.args[1]) or "")
+                if string.sub(name, 1, 1) == "!" then
+                  name = string.sub(name, 2)
+                  currentStep.dungeonSkip = name
+                  currentStep._dungeonSkip = true
+                else
+                  currentStep.dungeon = name
+                end
+              elseif el.t == "cmd" and el.tag == "group" then
+                currentStep.optional = true
+                currentStep.groupQuest = true
               end
             end
           end

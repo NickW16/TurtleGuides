@@ -2,62 +2,70 @@ name: release
 
 on:
   push:
-    tags: ["v*"]
+    tags:
+      - "v*"
 
-permissions:
-  contents: write
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
-  release-classic:
-    runs-on: ubuntu-latest
+  # version bumps and RELEASE.md are prepared before tagging; CI validates,
+  # packages, and publishes the release.
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lua 5.1
-        run: sudo apt-get update && sudo apt-get install -y lua5.1
-      - uses: jdx/mise-action@v2
-      - run: mise run check
-      - name: Package Classic
-        run: |
-          name="TurtleGuides-Classic-${GITHUB_REF_NAME}"
-          mkdir -p "dist/classic"
-          # Copy the classic .toc (authority for what WoW loads)
-          cp TurtleGuides.toc "dist/classic/"
-          # Copy all source and media (WoW uses the .toc to determine which files to load)
-          cp -r src Media "dist/classic/"
-          cp README.md LICENSE NOTICE THIRD_PARTY_LICENSES.txt "dist/classic/"
-          cd dist
-          zip -r "${name}.zip" classic
-          tar -czf "${name}.tar.gz" classic
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/TurtleGuides-Classic-${GITHUB_REF_NAME}.zip
-            dist/TurtleGuides-Classic-${GITHUB_REF_NAME}.tar.gz
-          generate_release_notes: true
 
-  release-forever:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
       - name: Install Lua 5.1
         run: sudo apt-get update && sudo apt-get install -y lua5.1
+
       - uses: jdx/mise-action@v2
-      - run: mise run check
-      - name: Package Forever
+
+      - name: Verify version matches tag
+        run: bash scripts/check-version.sh "${{ github.ref_name }}"
+
+      - name: Run checks
+        run: mise run check
+
+      - name: Read release notes
         run: |
-          name="TurtleGuides-Forever-${GITHUB_REF_NAME}"
-          mkdir -p "dist/forever"
-          # Copy the forever .toc (authority for what WoW loads)
-          cp TurtleGuides-Forever.toc "dist/forever/"
-          # Copy all source and media (WoW uses the .toc to determine which files to load)
-          cp -r src Media "dist/forever/"
-          cp README.md LICENSE NOTICE THIRD_PARTY_LICENSES.txt "dist/forever/"
-          cd dist
-          zip -r "${name}.zip" forever
-          tar -czf "${name}.tar.gz" forever
-      - uses: softprops/action-gh-release@v2
+          {
+            echo 'RELEASE_BODY<<EOF'
+            cat RELEASE.md
+            if [ -n "$(tail -c 1 RELEASE.md)" ]; then echo; fi
+            echo 'EOF'
+          } >> "$GITHUB_ENV"
+
+      - name: Package addon
+        run: |
+          set -euo pipefail
+          name="TurtleGuides-${{ github.ref_name }}"
+          mkdir -p dist/TurtleGuides
+          rsync -a ./ dist/TurtleGuides/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'tests' \
+            --exclude 'tools' \
+            --exclude 'scripts' \
+            --exclude 'docs' \
+            --exclude 'archive' \
+            --exclude 'dist' \
+            --exclude 'mise.toml' \
+            --exclude 'stylua.toml' \
+            --exclude '.luacheckrc' \
+            --exclude 'CONTRIBUTING.md' \
+            --exclude 'RELEASE.md' \
+            --exclude '.gitignore'
+          (cd dist && zip -r "../${name}.zip" TurtleGuides)
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/TurtleGuides-Forever-${GITHUB_REF_NAME}.zip
-            dist/TurtleGuides-Forever-${GITHUB_REF_NAME}.tar.gz
-          generate_release_notes: true
+          tag_name: ${{ github.ref_name }}
+          name: "TurtleGuides ${{ github.ref_name }}"
+          body: ${{ env.RELEASE_BODY }}
+          files: TurtleGuides-${{ github.ref_name }}.zip
+          draft: true

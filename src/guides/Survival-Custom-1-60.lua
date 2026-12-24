@@ -1858,9 +1858,7 @@ step
 .target Milton Sheaf
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -2519,9 +2517,7 @@ step << Priest
 step << Warrior
 .xp <28,1
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -5855,9 +5851,7 @@ step
 .target Elling Trias
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -7372,9 +7366,7 @@ step << Priest
 .target Brother Joshua
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -9113,9 +9105,7 @@ step
 .target Brohann Caskbelly
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -9459,9 +9449,7 @@ step << Priest
 .target Brother Joshua
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -15997,9 +15985,7 @@ step << Hunter
 .target Einris Brightspear
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -18207,18 +18193,14 @@ step << Hunter
 step << Warrior
 #phase 1-3
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
 step << Warrior
 #phase 4-6
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .accept 8417 >> Accept A Troubled Spirit
 .target Wu Shen
@@ -22436,9 +22418,7 @@ step << Priest
 .target Brother Joshua
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin
@@ -23756,9 +23736,7 @@ step << Priest
 .target Brother Joshua
 step << Warrior
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Wu|r or |cRXP_FRIENDLY_Ilsa|r
-.goto StormwindClassic,76.08,50.14,15,0
-.goto StormwindClassic,80.22,45.37,15,0
-.goto StormwindClassic,78.68,45.79
+.goto Stormwind City,78.68,45.8
 .trainer >> Train your class spells
 .target Wu Shen
 .target Ilsa Corbin

@@ -68,6 +68,42 @@ function TG:CreateSettings()
       name = "Guide",
       items = {
         { "disableAutoSkip", "Disable auto-skip" },
+        {
+          "showEliteGroupQuests",
+          "Elite (group) quests",
+          function()
+            if TG.ClearStepSkipStates and TG.currentGuide then
+              TG:ClearStepSkipStates(TG.currentGuide)
+            end
+            if TG.UpdateUI then
+              TG:UpdateUI()
+            end
+            if TG.CheckAdvance then
+              TG:CheckAdvance()
+            end
+            if TG.UpdateStepWaypoint then
+              TG:UpdateStepWaypoint()
+            end
+          end,
+        },
+        {
+          "enableDungeons",
+          "Enable Dungeons",
+          function()
+            if TG.ClearStepSkipStates and TG.currentGuide then
+              TG:ClearStepSkipStates(TG.currentGuide)
+            end
+            if TG.UpdateUI then
+              TG:UpdateUI()
+            end
+            if TG.CheckAdvance then
+              TG:CheckAdvance()
+            end
+            if TG.UpdateStepWaypoint then
+              TG:UpdateStepWaypoint()
+            end
+          end,
+        },
         { "autoResume", "Auto resume" },
         {
           "hardcoreMode",

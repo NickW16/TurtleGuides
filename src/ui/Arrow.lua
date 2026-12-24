@@ -80,7 +80,7 @@ local function point(dx, dy)
 end
 
 local function arrowVisible()
-  return frame and State.get() and TG.db and TG.db.showArrow
+  return frame and State.get() and TG.db and TG.db.showArrow and not TG.uiHidden
 end
 
 local function updateDial()
@@ -227,7 +227,7 @@ function TG:UpdateArrowVisibility()
   if not frame then
     return
   end
-  if TG.db and TG.db.showArrow and State.get() then
+  if TG.db and TG.db.showArrow and State.get() and not TG.uiHidden then
     frame:Show()
   else
     frame:Hide()

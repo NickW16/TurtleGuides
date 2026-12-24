@@ -643,7 +643,7 @@ function TG:CreateGuidePicker()
 
   local version = picker:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   version:SetPoint("BOTTOMRIGHT", picker, "BOTTOMRIGHT", -8, 3)
-  version:SetText("v0.1.0")
+  version:SetText("v0.2.0")
   version:SetTextColor(MUTED[1], MUTED[2], MUTED[3])
   Text.register(version, 10)
   picker.version = version

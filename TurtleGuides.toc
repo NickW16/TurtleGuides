@@ -2,7 +2,7 @@
 ## Title: TurtleGuides
 ## Notes: RXP-style leveling guides for Turtle WoW (Classic). Speedrun and Survival.
 ## Author: TurtleGuides
-## Version: 0.1.0
+## Version: 0.2.0
 ## SavedVariables: TurtleGuidesDB
 ## SavedVariablesPerCharacter: TurtleGuidesCharDB
 ## OptionalDeps: pfQuest, pfQuest-turtle

@@ -67,6 +67,37 @@ return {
     env.eq(status, "world")
   end,
 
+  test_direction_travel_to_zone_center_uses_correct_components = function()
+    local TG = fresh()
+    _G.UnitPosition = function()
+      return 100, 200, 0, 0
+    end
+    TG.IsInNamedZone = function()
+      return false
+    end
+    _G.GetZoneText = function()
+      return ""
+    end
+    TG.ZoneWorldPos = function(_, _zone, x, y)
+      -- Target itself can't be converted, but zone center can
+      if x == 50 and y == 60 then
+        return nil
+      end
+      if x == 30 and y == 80 then
+        return 250, 400
+      end
+      return nil
+    end
+    TG.ZoneCenter = function()
+      return 30, 80
+    end
+    TG.Arrow.State.set("Duskwood", 50, 60)
+    local dx, dy, _, _, status = TG.Arrow.State.direction()
+    env.eq(status, "travel")
+    env.eq(dx, 150)
+    env.eq(dy, 200)
+  end,
+
   test_direction_prefers_pfquest_player_position = function()
     local TG = fresh()
     _G.pfDB = { zones = { loc = { [1519] = "Stormwind City" } } }
@@ -143,7 +174,7 @@ return {
     local dx, dy, yards, _, status = TG.Arrow.State.direction()
     env.eq(status, "world")
     env.eq(dx, 100)
-    env.eq(dy, 110)
+    env.eq(dy, -110)
     env.eq(math.abs(yards - 148.6607) < 0.001, true)
   end,
 
