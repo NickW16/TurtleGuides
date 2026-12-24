@@ -1,0 +1,63 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release-classic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - uses: jdx/mise-action@v2
+      - run: mise run check
+      - name: Package Classic
+        run: |
+          name="TurtleGuides-Classic-${GITHUB_REF_NAME}"
+          mkdir -p "dist/classic"
+          # Copy the classic .toc (authority for what WoW loads)
+          cp TurtleGuides.toc "dist/classic/"
+          # Copy all source and media (WoW uses the .toc to determine which files to load)
+          cp -r src Media "dist/classic/"
+          cp README.md LICENSE NOTICE THIRD_PARTY_LICENSES.txt "dist/classic/"
+          cd dist
+          zip -r "${name}.zip" classic
+          tar -czf "${name}.tar.gz" classic
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/TurtleGuides-Classic-${GITHUB_REF_NAME}.zip
+            dist/TurtleGuides-Classic-${GITHUB_REF_NAME}.tar.gz
+          generate_release_notes: true
+
+  release-forever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - uses: jdx/mise-action@v2
+      - run: mise run check
+      - name: Package Forever
+        run: |
+          name="TurtleGuides-Forever-${GITHUB_REF_NAME}"
+          mkdir -p "dist/forever"
+          # Copy the forever .toc (authority for what WoW loads)
+          cp TurtleGuides-Forever.toc "dist/forever/"
+          # Copy all source and media (WoW uses the .toc to determine which files to load)
+          cp -r src Media "dist/forever/"
+          cp README.md LICENSE NOTICE THIRD_PARTY_LICENSES.txt "dist/forever/"
+          cd dist
+          zip -r "${name}.zip" forever
+          tar -czf "${name}.tar.gz" forever
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/TurtleGuides-Forever-${GITHUB_REF_NAME}.zip
+            dist/TurtleGuides-Forever-${GITHUB_REF_NAME}.tar.gz
+          generate_release_notes: true

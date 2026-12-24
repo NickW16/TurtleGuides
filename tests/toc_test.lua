@@ -21,11 +21,22 @@ local function sourceFiles()
   return files
 end
 
+-- src/compat/Forever.lua is forever-only; intentionally absent from the classic toc
+local FORVER_ONLY_FILES = { "src/compat/Forever.lua" }
+
 return {
   test_toc_lists_every_shipped_source = function()
     local listed = listedFiles()
     for _, path in ipairs(sourceFiles()) do
-      if not listed[path] then
+      -- Skip files that are intentionally version-specific
+      local isForeverOnly = false
+      for _, f in ipairs(FORVER_ONLY_FILES) do
+        if path:match("^" .. f:gsub("/", "%%%/") .. "$") then
+          isForeverOnly = true
+          break
+        end
+      end
+      if not isForeverOnly and not listed[path] then
         error(path .. " is missing from TurtleGuides.toc", 2)
       end
     end
