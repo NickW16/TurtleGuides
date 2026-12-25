@@ -61,6 +61,7 @@ return {
     local stepKey = tostring(TG._testStep)
     env.eq(TG:ManualActionDetected({ t = "cmd", tag = "hs" }, stepKey), true)
     env.eq(TG:ManualActionDetected({ t = "cmd", tag = "hearth" }, stepKey), true)
+    env.eq(TG:ManualActionDetected({ t = "cmd", tag = "use", args = { "6948" } }, stepKey), true)
     env.eq(TG:SignalHearthstoneUse(), false)
   end,
 
