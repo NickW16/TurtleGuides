@@ -1027,9 +1027,11 @@ function TG:UpdateUI()
   local current = steps[index]
   local smallData = { { title = "Step " .. index, entries = Text.entries(current) } }
   local auxSteps = (self.GetActiveAuxSteps and self:GetActiveAuxSteps()) or {}
+  local auxShown = {}
   for _, aux in ipairs(auxSteps) do
     if aux ~= current and table.getn(smallData) < MAX_SMALL then
       table.insert(smallData, { title = "Step " .. tostring(aux.index), entries = auxEntries(aux), dim = true })
+      auxShown[aux.index or 0] = true
     end
   end
   local anchor, smallWidth = main, main:GetWidth()
@@ -1053,54 +1055,56 @@ function TG:UpdateUI()
   local used, y = 0, -2
   local last = math.min(total, index + MAX_STEPS)
   for stepIndex = index + 1, last do
-    local entries = Text.entries(steps[stepIndex])
-    local count = math.min(table.getn(entries), MAX_TASKS)
-    if count == 0 then
-      count = 1
-      entries = { { text = "", state = "note" } }
-    end
-    if used + count + 1 > MAX_ROWS then
-      break
-    end
-    local headerRow = rows[used + 1]
-    used = used + 1
-    headerRow:SetWidth(width)
-    local headerHeight =
-      renderRow(headerRow, "Step " .. stepIndex, nil, nil, true, width, nil, nil, nil, nil, nil, false, nil, false)
-    headerRow:ClearAllPoints()
-    headerRow:SetPoint("TOPLEFT", main.content, "TOPLEFT", 0, y)
-    headerRow:SetHeight(headerHeight)
-    headerRow:Show()
-    y = y - headerHeight - ROW_GAP
-    for i = 1, count do
-      local row = rows[used + 1]
+    if not auxShown[stepIndex] then
+      local entries = Text.entries(steps[stepIndex])
+      local count = math.min(table.getn(entries), MAX_TASKS)
+      if count == 0 then
+        count = 1
+        entries = { { text = "", state = "note" } }
+      end
+      if used + count + 1 > MAX_ROWS then
+        break
+      end
+      local headerRow = rows[used + 1]
       used = used + 1
-      local entry = entries[i]
-      row:SetWidth(width)
-      local rowHeight = renderRow(
-        row,
-        entry.text,
-        entry.state,
-        entry.el,
-        false,
-        width,
-        entry.icon,
-        entry.iconColor,
-        entry.bulletIcon,
-        entry.child,
-        entry.contentIcon,
-        false,
-        nil,
-        false,
-        entry.contentIcons
-      )
-      row:ClearAllPoints()
-      row:SetPoint("TOPLEFT", main.content, "TOPLEFT", 0, y)
-      row:SetHeight(rowHeight)
-      row:Show()
-      y = y - rowHeight - ROW_GAP
+      headerRow:SetWidth(width)
+      local headerHeight =
+        renderRow(headerRow, "Step " .. stepIndex, nil, nil, true, width, nil, nil, nil, nil, nil, false, nil, false)
+      headerRow:ClearAllPoints()
+      headerRow:SetPoint("TOPLEFT", main.content, "TOPLEFT", 0, y)
+      headerRow:SetHeight(headerHeight)
+      headerRow:Show()
+      y = y - headerHeight - ROW_GAP
+      for i = 1, count do
+        local row = rows[used + 1]
+        used = used + 1
+        local entry = entries[i]
+        row:SetWidth(width)
+        local rowHeight = renderRow(
+          row,
+          entry.text,
+          entry.state,
+          entry.el,
+          false,
+          width,
+          entry.icon,
+          entry.iconColor,
+          entry.bulletIcon,
+          entry.child,
+          entry.contentIcon,
+          false,
+          nil,
+          false,
+          entry.contentIcons
+        )
+        row:ClearAllPoints()
+        row:SetPoint("TOPLEFT", main.content, "TOPLEFT", 0, y)
+        row:SetHeight(rowHeight)
+        row:Show()
+        y = y - rowHeight - ROW_GAP
+      end
+      y = y - (GROUP_GAP - ROW_GAP)
     end
-    y = y - (GROUP_GAP - ROW_GAP)
   end
   for i = used + 1, table.getn(rows) do
     rows[i]:Hide()
