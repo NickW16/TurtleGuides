@@ -383,6 +383,44 @@ function TG:CheckGotoAdvance()
   end
 end
 
+function TG:GetNativeQuestWaypoint(questId)
+  questId = tonumber(questId)
+  if not questId or not C_QuestLog then
+    return nil
+  end
+  local mapID, wx, wy
+  if type(C_QuestLog.GetNextWaypoint) == "function" then
+    local ok, a, b, c = pcall(C_QuestLog.GetNextWaypoint, questId)
+    if ok then
+      mapID, wx, wy = a, b, c
+    end
+  end
+  if (not wx or not wy) and mapID and type(C_QuestLog.GetNextWaypointForMap) == "function" then
+    local ok, a, b = pcall(C_QuestLog.GetNextWaypointForMap, questId, mapID)
+    if ok then
+      wx, wy = a, b
+    end
+  end
+  if not wx or not wy then
+    return nil
+  end
+  local zoneName = mapID and self:ZoneNameFromId(mapID) or nil
+  if not zoneName and mapID and C_Map and type(C_Map.GetMapInfo) == "function" then
+    local ok, info = pcall(C_Map.GetMapInfo, mapID)
+    if ok and type(info) == "table" and info.name then
+      zoneName = info.name
+    end
+  end
+  if not zoneName then
+    return nil
+  end
+  -- native waypoint coords are 0-1 or 0-100 depending on API; normalize to 0-100
+  if wx <= 1 and wy <= 1 then
+    wx, wy = wx * 100, wy * 100
+  end
+  return { zone = zoneName, x = wx, y = wy }
+end
+
 function TG:UpdateStepWaypoint()
   local step = self:CurrentStep()
   local zone, x, y, gotoText, radius
@@ -452,6 +490,23 @@ function TG:UpdateStepWaypoint()
       local g = self:GetStepGotos(steps[i])[1]
       if g then
         zone, x, y = g.zone, g.x, g.y
+        gotoText = nil
+        break
+      end
+    end
+  end
+
+  if not zone and step and C_QuestLog then
+    local ids = {}
+    for _, el in ipairs(step.elements or {}) do
+      for _, id in ipairs(TG.GetElementQuestIds and TG:GetElementQuestIds(el) or {}) do
+        table.insert(ids, id)
+      end
+    end
+    for _, id in ipairs(ids) do
+      local loc = self:GetNativeQuestWaypoint(id)
+      if loc then
+        zone, x, y = loc.zone, loc.x, loc.y
         gotoText = nil
         break
       end
