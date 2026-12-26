@@ -466,4 +466,55 @@ return {
     env.eq(table.getn(aux), 1)
     env.eq(aux[1].index, 1)
   end,
+
+  test_aux_steps_include_consecutive_completewith_block_after_current = function()
+    local TG = loadEngine()
+    local g = {
+      key = "Aux",
+      name = "Aux",
+      labels = { Imps = 5, Tails = 6, Sting = 7 },
+      steps = {
+        { index = 1, elements = { { t = "cmd", tag = "accept", args = { "1" } } } },
+        {
+          index = 2,
+          completewith = "Sting",
+          completewithIndex = 7,
+          elements = { { t = "cmd", tag = "complete", args = { "4402", "1" } } },
+        },
+        {
+          index = 3,
+          completewith = "Tails",
+          completewithIndex = 6,
+          elements = { { t = "cmd", tag = "complete", args = { "5441", "1" } } },
+        },
+        {
+          index = 4,
+          completewith = "Imps",
+          completewithIndex = 5,
+          elements = { { t = "cmd", tag = "complete", args = { "789", "1" } } },
+        },
+        { index = 5, label = "Imps", elements = { { t = "cmd", tag = "complete", args = { "792", "1" } } } },
+        { index = 6, label = "Tails", elements = { { t = "cmd", tag = "turnin", args = { "5441" } } } },
+        { index = 7, label = "Sting", elements = { { t = "cmd", tag = "turnin", args = { "4402" } } } },
+      },
+    }
+    TG.db = {}
+    TG.currentGuide = g
+    TG.currentStepIndex = 2
+    TG.IsStepComplete = function()
+      return false
+    end
+
+    local aux = TG:GetActiveAuxSteps()
+    env.eq(table.getn(aux), 2)
+    env.eq(aux[1].index, 3)
+    env.eq(aux[2].index, 4)
+
+    TG.currentStepIndex = 5
+    aux = TG:GetActiveAuxSteps()
+    env.eq(table.getn(aux), 3)
+    env.eq(aux[1].index, 2)
+    env.eq(aux[2].index, 3)
+    env.eq(aux[3].index, 4)
+  end,
 }

@@ -148,43 +148,67 @@ function TG:GetActiveAuxSteps()
   end
   local idx = self.currentStepIndex or 1
   local candidates = {}
-  for i, step in ipairs(guide.steps) do
-    if i < idx and (step.sticky or step.completewith) then
-      local targetIdx
-      if step.completewith then
-        if step.completewithIndex then
-          targetIdx = step.completewithIndex
-        elseif step.completewith == "next" then
-          targetIdx = i + 1
-        elseif guide.labels and guide.labels[step.completewith] then
-          targetIdx = guide.labels[step.completewith]
-        else
-          for j, other in ipairs(guide.steps) do
-            if other.label == step.completewith then
-              targetIdx = j
-              break
-            end
+
+  local function consider(i, step)
+    if not step or i == idx then
+      return
+    end
+    if not (step.sticky or step.completewith) then
+      return
+    end
+    local targetIdx
+    if step.completewith then
+      if step.completewithIndex then
+        targetIdx = step.completewithIndex
+      elseif step.completewith == "next" then
+        targetIdx = i + 1
+      elseif guide.labels and guide.labels[step.completewith] then
+        targetIdx = guide.labels[step.completewith]
+      else
+        for j, other in ipairs(guide.steps) do
+          if other.label == step.completewith then
+            targetIdx = j
+            break
           end
         end
       end
-      local hidden = false
-      if not self:StepConditionsMet(step) then
-        hidden = true
-      elseif self.ShouldSkipStepForHardcoreMode and self:ShouldSkipStepForHardcoreMode(step) then
-        hidden = true
-      elseif self.ShouldSkipStepByZone and self:ShouldSkipStepByZone(step) then
-        hidden = true
-      elseif targetIdx and idx > targetIdx then
-        hidden = true
-      elseif self:IsStepComplete(step) then
-        hidden = true
-      elseif not Shared.stepHasObjective(step) and not Shared.stepHasItemCountCondition(step) then
-        hidden = true
-      end
-      if not hidden then
-        candidates[i] = step
-      end
     end
+    local hidden = false
+    if not self:StepConditionsMet(step) then
+      hidden = true
+    elseif self.ShouldSkipStepForHardcoreMode and self:ShouldSkipStepForHardcoreMode(step) then
+      hidden = true
+    elseif self.ShouldSkipStepByZone and self:ShouldSkipStepByZone(step) then
+      hidden = true
+    elseif targetIdx and idx > targetIdx then
+      hidden = true
+    elseif self:IsStepComplete(step) then
+      hidden = true
+    elseif not Shared.stepHasObjective(step) and not Shared.stepHasItemCountCondition(step) then
+      hidden = true
+    end
+    if not hidden then
+      candidates[i] = step
+    end
+  end
+
+  for i, step in ipairs(guide.steps) do
+    if i < idx then
+      consider(i, step)
+    end
+  end
+
+  -- include consecutive completewith/sticky steps after the current step so
+  -- a block of completewith steps is shown together (not just the current one)
+  local n = table.getn(guide.steps or {})
+  local j = idx + 1
+  while j <= n do
+    local step = guide.steps[j]
+    if not step or not (step.sticky or step.completewith) then
+      break
+    end
+    consider(j, step)
+    j = j + 1
   end
 
   local blocking = { [idx] = true }

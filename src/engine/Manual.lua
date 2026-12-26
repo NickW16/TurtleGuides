@@ -228,7 +228,12 @@ function TG:ManualActionDetected(el, stepKey)
     return self:QuestAbsentFromLog(el) or false
   end
   if tag == "use" then
-    return self:QuestStarterAcceptedForItem(el.args and el.args[1]) or false
+    local itemId = tonumber(el.args and el.args[1])
+    if itemId and itemId == 6948 then
+      local signals = self._manualSignals
+      return (signals and (signals[stepKey .. ":hs"] == true or signals[stepKey .. ":hearth"] == true)) or false
+    end
+    return self:QuestStarterAcceptedForItem(itemId) or false
   end
   if tag == "home" then
     local bind = self:CurrentBindLocation()
