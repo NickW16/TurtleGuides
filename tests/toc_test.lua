@@ -1,6 +1,6 @@
--- verifies every shipped lua file is registered in the toc
-local function listedFiles()
-  local file = assert(io.open("TurtleGuides.toc", "r"))
+-- verifies every shipped lua file is registered in the expected toc
+local function listedFiles(path)
+  local file = assert(io.open(path, "r"))
   local listed = {}
   for line in file:lines() do
     if line ~= "" and line:sub(1, 2) ~= "##" then
@@ -13,7 +13,7 @@ end
 
 local function sourceFiles()
   local files = {}
-  local handle = assert(io.popen('find src -name "*.lua" -print'))
+  local handle = assert(io.popen('find src -name "*.lua" -print | sort'))
   for line in handle:lines() do
     table.insert(files, line)
   end
@@ -22,22 +22,32 @@ local function sourceFiles()
 end
 
 -- src/compat/Forever.lua is forever-only; intentionally absent from the classic toc
-local FORVER_ONLY_FILES = { "src/compat/Forever.lua" }
+local FOREVER_ONLY_FILES = { ["src/compat/Forever.lua"] = true }
 
 return {
-  test_toc_lists_every_shipped_source = function()
-    local listed = listedFiles()
+  test_classic_toc_lists_every_shipped_source = function()
+    local listed = listedFiles("TurtleGuides.toc")
     for _, path in ipairs(sourceFiles()) do
-      -- Skip files that are intentionally version-specific
-      local isForeverOnly = false
-      for _, f in ipairs(FORVER_ONLY_FILES) do
-        if path:match("^" .. f:gsub("/", "%%%/") .. "$") then
-          isForeverOnly = true
-          break
-        end
-      end
-      if not isForeverOnly and not listed[path] then
+      if not FOREVER_ONLY_FILES[path] and not listed[path] then
         error(path .. " is missing from TurtleGuides.toc", 2)
+      end
+    end
+  end,
+
+  test_classic_toc_excludes_forever_only_files = function()
+    local listed = listedFiles("TurtleGuides.toc")
+    for path in pairs(FOREVER_ONLY_FILES) do
+      if listed[path] then
+        error(path .. " must not be listed in TurtleGuides.toc", 2)
+      end
+    end
+  end,
+
+  test_forever_toc_lists_every_shipped_source = function()
+    local listed = listedFiles("TurtleGuides-Forever.toc")
+    for _, path in ipairs(sourceFiles()) do
+      if not listed[path] then
+        error(path .. " is missing from TurtleGuides-Forever.toc", 2)
       end
     end
   end,
