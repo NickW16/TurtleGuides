@@ -38,6 +38,50 @@ function TG:CreateFrame(kind, name, parent, template)
   return G.CreateFrame(kind, name, parent, template)
 end
 
+-- global shim so existing UI code gets BackdropTemplate and 1.12-style script globals on modern clients
+if TG.isForever then
+  local origCreateFrame = G.CreateFrame
+  local function wrapScript(frame)
+    if not frame or frame.__tgScriptWrapped then
+      return frame
+    end
+    frame.__tgScriptWrapped = true
+    local origSetScript = frame.SetScript
+    if not origSetScript then
+      return frame
+    end
+    frame.SetScript = function(self, script, handler)
+      if type(handler) ~= "function" then
+        return origSetScript(self, script, handler)
+      end
+      return origSetScript(self, script, function(f, ...)
+        local ot, oe, o1 = G.this, G.event, G.arg1
+        G.this = f
+        if script == "OnEvent" then
+          G.event = select(1, ...)
+          G.arg1 = select(2, ...)
+        else
+          G.arg1 = select(1, ...)
+        end
+        local ok, err = pcall(handler, f, ...)
+        G.this, G.event, G.arg1 = ot, oe, o1
+        if not ok then
+          error(err)
+        end
+      end)
+    end
+    return frame
+  end
+
+  G.CreateFrame = function(kind, name, parent, template)
+    if TG.backdropTemplate and (template == nil or template == "") and BACKDROP_KINDS[kind] then
+      template = TG.backdropTemplate
+    end
+    local frame = origCreateFrame(kind, name, parent, template)
+    return wrapScript(frame)
+  end
+end
+
 -- normalize script handlers so code can use (self, ...) on both clients
 function TG:WrapScript(frame, script, fn)
   frame:SetScript(script, fn)
