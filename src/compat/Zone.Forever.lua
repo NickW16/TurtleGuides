@@ -51,6 +51,12 @@ function TG:ZoneNameFromId(id)
       return name
     end
   end
+  if pfDB and pfDB["zones"] then
+    local loc = pfDB["zones"]["loc"] or pfDB["zones"]["enUS"] or pfDB["zones"][GetLocale() or "enUS"]
+    if loc and loc[id] then
+      return loc[id]
+    end
+  end
   return nil
 end
 
@@ -69,8 +75,20 @@ function TG:ZoneName(zone)
   return tostring(zone)
 end
 
-local function pfZoneIdByName()
-  return nil
+local function pfZoneIdByName(name)
+  if not pfDB or type(pfDB["zones"]) ~= "table" then
+    return nil
+  end
+  local want = normalizeZoneName(name)
+  for _, tbl in pairs(pfDB["zones"]) do
+    if type(tbl) == "table" then
+      for id, zoneName in pairs(tbl) do
+        if type(zoneName) == "string" and normalizeZoneName(zoneName) == want then
+          return tonumber(id)
+        end
+      end
+    end
+  end
 end
 
 local zoneIdCache = {}
@@ -185,6 +203,11 @@ function TG:ZoneCenter(zone)
   local id = self.ZoneIdByName and self:ZoneIdByName(zone)
   if not id then
     return nil
+  end
+  local data = pfDB and pfDB["zones"] and pfDB["zones"]["data"]
+  local entry = data and data[id]
+  if entry and tonumber(entry[4]) and tonumber(entry[5]) then
+    return tonumber(entry[4]), tonumber(entry[5])
   end
   return 50, 50
 end
