@@ -250,6 +250,9 @@ function TG:GetQuestEvidence(id, title)
     if not result.inLog and (ledger.turnedIn[numeric] or ledger.accountTurnedIn[numeric]) then
       result.turnedIn = true
     end
+    if not result.turnedIn and not result.inLog and type(self.ModernQuestCompleted) == "function" then
+      result.turnedIn = self:ModernQuestCompleted(numeric) == true
+    end
   end
   if key and not result.inLog and not trustId and ledger.turnedInTitles[key] then
     result.turnedIn = true
