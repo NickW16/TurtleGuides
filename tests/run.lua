@@ -33,6 +33,7 @@ local testFiles = {
   "tests/icons_test.lua",
   "tests/init_test.lua",
   "tests/item_test.lua",
+  "tests/item_forever_test.lua",
   "tests/nightelf_xp_test.lua",
   "tests/orctroll_xp_test.lua",
   "tests/output_test.lua",
