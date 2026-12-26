@@ -59,6 +59,9 @@ local function canSellNow()
 end
 
 local function sellJunkTick()
+  if TG.isForever then
+    return
+  end
   if not sale then
     return
   end
@@ -135,6 +138,9 @@ function TG:ToggleJunkItem(bag, slot)
 end
 
 function TG:SellJunk()
+  if self.isForever then
+    return
+  end
   if not (self.db and self.db.autoSellJunk) then
     return
   end

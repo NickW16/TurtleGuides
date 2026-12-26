@@ -16,6 +16,9 @@ TG:AddUpdater("junkIconsFlush", 0, function()
 end)
 
 function TG:InitVendor()
+  if self.isForever then
+    return
+  end
   self:RegisterEvent("MERCHANT_SHOW", function()
     TG:SellJunk()
   end)

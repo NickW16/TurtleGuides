@@ -188,6 +188,14 @@ for _, path in ipairs(files) do
               fail(errs, path, i, "direct C_Map.GetPlayerMapPosition call; use TG:PlayerMapXY()")
             end
 
+            -- taint-prone global overrides of Blizzard handlers
+            if
+              (code:match("^%s*ContainerFrameItemButton_OnClick%s*=") or code:match("^%s*UseContainerItem%s*="))
+              and path ~= "src/vendor/Hooks.lua"
+            then
+              fail(errs, path, i, "global override of protected Blizzard handler (taint risk)")
+            end
+
             -- OnUpdate dispatcher without fatal/pcall safety
             if code:match('SetScript%("OnUpdate"') and code:match("function") then
               local window = table.concat(ls, "\n", i, math.min(#ls, i + 20))

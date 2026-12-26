@@ -67,7 +67,7 @@ local function clearToken(token)
   if not mark then
     return
   end
-  if _G.SetRaidTarget and _G.UnitExists and _G.UnitExists(token) then
+  if not TG.isForever and _G.SetRaidTarget and _G.UnitExists and _G.UnitExists(token) then
     if raidIndex(token) == mark.marker then
       _G.SetRaidTarget(token, 0)
     end
@@ -110,6 +110,9 @@ local function canMark(token)
 end
 
 function Marker.scan()
+  if TG.isForever then
+    return
+  end
   local wanted = wantedTargets(TG.CurrentStep and TG:CurrentStep())
   if next(wanted) == nil then
     clearMarks()
