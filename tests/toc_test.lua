@@ -21,32 +21,49 @@ local function sourceFiles()
   return files
 end
 
--- src/compat/Forever.lua is forever-only; intentionally absent from the classic toc
-local FOREVER_ONLY_FILES = { ["src/compat/Forever.lua"] = true }
+local function isForeverVariant(path)
+  return path:match("%.Forever%.lua$") ~= nil
+end
+
+local function hasForeverVariant(path)
+  local alt = path:gsub("%.lua$", ".Forever.lua")
+  if alt == path then
+    return false
+  end
+  local f = io.open(alt, "r")
+  if f then
+    f:close()
+    return true
+  end
+  return false
+end
 
 return {
-  test_classic_toc_lists_every_shipped_source = function()
+  test_classic_toc_lists_expected_sources = function()
     local listed = listedFiles("TurtleGuides.toc")
     for _, path in ipairs(sourceFiles()) do
-      if not FOREVER_ONLY_FILES[path] and not listed[path] then
+      if isForeverVariant(path) then
+        if listed[path] then
+          error(path .. " must not be listed in TurtleGuides.toc", 2)
+        end
+      elseif not listed[path] then
         error(path .. " is missing from TurtleGuides.toc", 2)
       end
     end
   end,
 
-  test_classic_toc_excludes_forever_only_files = function()
-    local listed = listedFiles("TurtleGuides.toc")
-    for path in pairs(FOREVER_ONLY_FILES) do
-      if listed[path] then
-        error(path .. " must not be listed in TurtleGuides.toc", 2)
-      end
-    end
-  end,
-
-  test_forever_toc_lists_every_shipped_source = function()
+  test_forever_toc_lists_expected_sources = function()
     local listed = listedFiles("TurtleGuides-Forever.toc")
     for _, path in ipairs(sourceFiles()) do
-      if not listed[path] then
+      if isForeverVariant(path) then
+        if not listed[path] then
+          error(path .. " is missing from TurtleGuides-Forever.toc", 2)
+        end
+      elseif hasForeverVariant(path) then
+        if listed[path] then
+          error(path .. " has a Forever variant and must not be listed in TurtleGuides-Forever.toc", 2)
+        end
+      elseif not listed[path] then
         error(path .. " is missing from TurtleGuides-Forever.toc", 2)
       end
     end

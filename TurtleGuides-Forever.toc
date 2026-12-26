@@ -17,7 +17,7 @@ src\compat\Text.lua
 src\compat\ZoneData.lua
 src\compat\Zone.lua
 src\compat\Npc.lua
-src\compat\QuestLog.lua
+src\compat\QuestLog.Forever.lua
 src\compat\Item.lua
 src\core\Output.lua
 src\core\State.lua

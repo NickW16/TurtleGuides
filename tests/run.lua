@@ -37,6 +37,7 @@ local testFiles = {
   "tests/orctroll_xp_test.lua",
   "tests/output_test.lua",
   "tests/questlog_test.lua",
+  "tests/questlog_forever_test.lua",
   "tests/race_guides_test.lua",
   "tests/registry_test.lua",
   "tests/runtime_test.lua",
