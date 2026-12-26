@@ -15,8 +15,8 @@ src\compat\Runtime.lua
 src\core\Util.lua
 src\compat\Text.lua
 src\compat\ZoneData.lua
-src\compat\Zone.lua
-src\compat\Npc.lua
+src\compat\Zone.Forever.lua
+src\compat\Npc.Forever.lua
 src\compat\QuestLog.Forever.lua
 src\compat\Item.Forever.lua
 src\core\Output.lua
@@ -90,7 +90,7 @@ src\vendor\Icons.lua
 src\vendor\Hooks.lua
 src\vendor\Events.lua
 src\waypoint\Geometry.lua
-src\waypoint\State.lua
+src\waypoint\State.Forever.lua
 src\ui\Theme.lua
 src\ui\State.lua
 src\ui\Icons.lua
