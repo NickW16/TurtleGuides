@@ -12,13 +12,16 @@ function TG:HookBagClicks()
   hooked = true
   local original = ContainerFrameItemButton_OnClick
   ContainerFrameItemButton_OnClick = function(button, ignoreModifiers)
-    local btn = this
-    if type(button) ~= "string" and button ~= nil then
-      btn = button
-    end
+    local btn = rawget(_G, "this")
     local mouseButton = button
+    if type(button) == "table" then
+      btn = button
+      mouseButton = ignoreModifiers
+    elseif type(button) == "string" then
+      mouseButton = button
+    end
     if type(mouseButton) ~= "string" then
-      mouseButton = arg1
+      mouseButton = ignoreModifiers
     end
     local isRightClick = mouseButton == "RightButton"
     local ctrlOrAlt = IsControlKeyDown() or IsAltKeyDown()

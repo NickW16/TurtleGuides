@@ -109,21 +109,43 @@ function TG:DetectElementDone(el)
         if done ~= nil then
           return done
         end
-        if GetQuestLogLeaderBoard then
-          local _, _, finished = GetQuestLogLeaderBoard(objNum, logIdx)
-          if finished ~= nil then
+        if C_QuestLog and type(C_QuestLog.GetQuestLogLeaderBoard) == "function" then
+          local okLb, _, b, finished = pcall(C_QuestLog.GetQuestLogLeaderBoard, objNum, logIdx)
+          if okLb then
+            local fin = finished
+            if fin == nil then
+              fin = b
+            end
+            if fin ~= nil then
+              return fin and true or false
+            end
+          end
+        elseif type(GetQuestLogLeaderBoard) == "function" then
+          local okLb, _, _, finished = pcall(GetQuestLogLeaderBoard, objNum, logIdx)
+          if okLb and finished ~= nil then
             return finished and true or false
           end
         end
         return nil
       end
-      local _, _, _, _, _, isComplete = GetQuestLogTitle(logIdx)
-      if isComplete == 1 then
+      local isComplete
+      if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
+        local okInfo, info = pcall(C_QuestLog.GetInfo, logIdx)
+        if okInfo and type(info) == "table" then
+          isComplete = info.isComplete
+        end
+      elseif type(GetQuestLogTitle) == "function" then
+        local okT, _, _, _, _, _, c = pcall(GetQuestLogTitle, logIdx)
+        if okT then
+          isComplete = c
+        end
+      end
+      if isComplete == 1 or isComplete == true then
         return true
       end
       if title then
         local complete = self:IsQuestComplete(title)
-        if complete == 1 then
+        if complete == 1 or complete == true then
           return true
         end
       end
@@ -144,8 +166,19 @@ function TG:DetectElementDone(el)
       if self.GetQuestLogIndexById then
         local idx = self:GetQuestLogIndexById(questId)
         if idx then
-          local _, _, _, _, _, isComplete = GetQuestLogTitle(idx)
-          if isComplete == 1 then
+          local isComplete
+          if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
+            local okInfo, info = pcall(C_QuestLog.GetInfo, idx)
+            if okInfo and type(info) == "table" then
+              isComplete = info.isComplete
+            end
+          elseif type(GetQuestLogTitle) == "function" then
+            local okT, _, _, _, _, _, c = pcall(GetQuestLogTitle, idx)
+            if okT then
+              isComplete = c
+            end
+          end
+          if isComplete == 1 or isComplete == true then
             return true
           end
         end

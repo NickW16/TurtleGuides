@@ -169,6 +169,7 @@ function TG:PollHearthstoneUse()
   end
   self._hearthCooldownKey = key
   if not start then
+    self._hearthCooldownKey = nil
     return false
   end
   return self:SignalHearthstoneUse()
@@ -291,11 +292,9 @@ end
 function TG:GetManualNavPosition()
   local zone = (GetZoneText and GetZoneText() or "")
   local px, py
-  if GetPlayerMapPosition then
-    local x, y = GetPlayerMapPosition("player")
-    if x and y and not (x == 0 and y == 0) then
-      px, py = x * 100, y * 100
-    end
+  local x, y = self:PlayerMapXY()
+  if type(x) == "number" and type(y) == "number" and not (x == 0 and y == 0) then
+    px, py = x * 100, y * 100
   end
   return zone, px, py
 end

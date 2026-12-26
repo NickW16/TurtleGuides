@@ -11,7 +11,7 @@ run = "stylua --check ."
 
 [tasks.lint]
 description = "Lint all Lua files"
-run = "luacheck ."
+run = "luacheck . && lua5.1 scripts/safety-lint.lua"
 
 [tasks.test]
 description = "Run the Lua test suite"
@@ -19,7 +19,7 @@ run = "lua5.1 tests/run.lua"
 
 [tasks.check]
 description = "Check formatting, lint, and test without modifying files"
-run = "stylua --check . && luacheck . && lua5.1 tests/run.lua"
+run = "stylua --check . && luacheck . && lua5.1 scripts/safety-lint.lua && lua5.1 tests/run.lua"
 
 [tasks.fix]
 description = "Format all Lua files, then lint"

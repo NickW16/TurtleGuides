@@ -124,11 +124,9 @@ function TG:GetStepGoto(step)
 end
 
 local function localPlayerPos()
-  if not GetPlayerMapPosition then
-    return nil
-  end
-  local px, py = GetPlayerMapPosition("player")
-  if not px or not py or (px == 0 and py == 0) then
+  local mapID = C_Map and type(C_Map.GetBestMapForUnit) == "function" and C_Map.GetBestMapForUnit("player") or nil
+  local px, py = TG:PlayerMapXY(mapID)
+  if type(px) ~= "number" or type(py) ~= "number" or (px == 0 and py == 0) then
     return nil
   end
   return (GetZoneText and GetZoneText() or ""), px * 100, py * 100

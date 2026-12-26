@@ -27,11 +27,22 @@ local function ensureIdRecord(ledger, id, title)
 end
 
 function Quests.canReadQuestIds()
-  if not GetNumQuestLogEntries or not GetQuestLogTitle or not TG.GetQuestIdsForLogIndex then
+  if not TG.GetQuestIdsForLogIndex then
     return false
   end
-  local ok, n = pcall(GetNumQuestLogEntries)
-  if not ok or type(n) ~= "number" or n == 0 then
+  local n = 0
+  if C_QuestLog and type(C_QuestLog.GetNumQuestLogEntries) == "function" then
+    local ok, count = pcall(C_QuestLog.GetNumQuestLogEntries)
+    if ok and type(count) == "number" then
+      n = count
+    end
+  elseif type(GetNumQuestLogEntries) == "function" then
+    local ok, count = pcall(GetNumQuestLogEntries)
+    if ok and type(count) == "number" then
+      n = count
+    end
+  end
+  if n == 0 then
     return false
   end
   for i = 1, n do
@@ -141,55 +152,71 @@ function TG:RefreshQuestLedger()
   end
 
   local n = 0
-  if GetNumQuestLogEntries then
+  if C_QuestLog and type(C_QuestLog.GetNumQuestLogEntries) == "function" then
+    local okCount, count = pcall(C_QuestLog.GetNumQuestLogEntries)
+    if okCount and type(count) == "number" then
+      n = count
+    end
+  elseif type(GetNumQuestLogEntries) == "function" then
     local okCount, count = pcall(GetNumQuestLogEntries)
     if okCount and type(count) == "number" then
       n = count
     end
   end
   for i = 1, n do
-    if GetQuestLogTitle then
-      local okTitle, title, _, _, isHeader, _, isComplete = pcall(GetQuestLogTitle, i)
-      if okTitle and title and not isHeader then
-        local complete = isComplete == 1 or isComplete == -1
-        local key = titleKey(title)
-        local titleRec = ledger.byTitle[key]
-        if not titleRec then
-          titleRec = { title = title, ids = {}, inLog = false, complete = false, logIndex = nil }
-          ledger.byTitle[key] = titleRec
-        end
-        titleRec.inLog = true
-        titleRec.logIndex = titleRec.logIndex or i
-        titleRec.complete = titleRec.complete or complete
+    local title, isHeader, isComplete
+    if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
+      local okInfo, info = pcall(C_QuestLog.GetInfo, i)
+      if okInfo and type(info) == "table" then
+        title = info.title
+        isHeader = info.isHeader
+        isComplete = info.isComplete
+      end
+    elseif type(GetQuestLogTitle) == "function" then
+      local okTitle, t, _, _, hdr, _, comp = pcall(GetQuestLogTitle, i)
+      if okTitle then
+        title, isHeader, isComplete = t, hdr, comp
+      end
+    end
+    if title and not isHeader then
+      local complete = isComplete == 1 or isComplete == -1 or isComplete == true
+      local key = titleKey(title)
+      local titleRec = ledger.byTitle[key]
+      if not titleRec then
+        titleRec = { title = title, ids = {}, inLog = false, complete = false, logIndex = nil }
+        ledger.byTitle[key] = titleRec
+      end
+      titleRec.inLog = true
+      titleRec.logIndex = titleRec.logIndex or i
+      titleRec.complete = titleRec.complete or complete
 
-        local okIds, ids = pcall(function()
-          return self.GetQuestIdsForLogIndex and self:GetQuestIdsForLogIndex(i)
-        end)
-        if not okIds then
-          ids = nil
-        end
-        for _, rawId in ipairs(ids or {}) do
-          local id = tonumber(rawId)
-          if id then
-            local rec = ledger.byId[id]
-            if not rec then
-              rec = { id = id, title = title, inLog = false, complete = false, logIndex = nil }
-              ledger.byId[id] = rec
-              table.insert(ledger.logIds, id)
+      local okIds, ids = pcall(function()
+        return self.GetQuestIdsForLogIndex and self:GetQuestIdsForLogIndex(i)
+      end)
+      if not okIds then
+        ids = nil
+      end
+      for _, rawId in ipairs(ids or {}) do
+        local id = tonumber(rawId)
+        if id then
+          local rec = ledger.byId[id]
+          if not rec then
+            rec = { id = id, title = title, inLog = false, complete = false, logIndex = nil }
+            ledger.byId[id] = rec
+            table.insert(ledger.logIds, id)
+          end
+          rec.inLog = true
+          rec.logIndex = rec.logIndex or i
+          rec.complete = rec.complete or complete
+          local seen = false
+          for _, existing in ipairs(titleRec.ids) do
+            if existing == id then
+              seen = true
+              break
             end
-            rec.inLog = true
-            rec.logIndex = rec.logIndex or i
-            rec.complete = rec.complete or complete
-            local seen = false
-            for _, existing in ipairs(titleRec.ids) do
-              if existing == id then
-                seen = true
-                break
-              end
-            end
-            if not seen then
-              table.insert(titleRec.ids, id)
-            end
+          end
+          if not seen then
+            table.insert(titleRec.ids, id)
           end
         end
       end
@@ -414,9 +441,31 @@ function TG:GetQuestLogIdByTitle(title)
     return nil
   end
   local want = string.lower(TG.stripCodes and TG.stripCodes(title) or title)
-  local n = GetNumQuestLogEntries and GetNumQuestLogEntries() or 0
+  local n = 0
+  if C_QuestLog and type(C_QuestLog.GetNumQuestLogEntries) == "function" then
+    local ok, count = pcall(C_QuestLog.GetNumQuestLogEntries)
+    if ok and type(count) == "number" then
+      n = count
+    end
+  elseif type(GetNumQuestLogEntries) == "function" then
+    local ok, count = pcall(GetNumQuestLogEntries)
+    if ok and type(count) == "number" then
+      n = count
+    end
+  end
   for i = 1, n do
-    local t, _, _, isHeader = GetQuestLogTitle(i)
+    local t, isHeader
+    if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
+      local okInfo, info = pcall(C_QuestLog.GetInfo, i)
+      if okInfo and type(info) == "table" then
+        t, isHeader = info.title, info.isHeader
+      end
+    elseif type(GetQuestLogTitle) == "function" then
+      local okT, titleV, _, _, hdr = pcall(GetQuestLogTitle, i)
+      if okT then
+        t, isHeader = titleV, hdr
+      end
+    end
     if not isHeader and t and string.lower(TG.stripCodes and TG.stripCodes(t) or t) == want then
       local id = self:GetQuestIdForLogIndex(i)
       if id then
@@ -461,8 +510,18 @@ end
 function TG:OnQuestAccepted(questLogIndex)
   local idx = tonumber(questLogIndex)
   local title
-  if idx and GetQuestLogTitle then
-    title = GetQuestLogTitle(idx)
+  if idx then
+    if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
+      local okInfo, info = pcall(C_QuestLog.GetInfo, idx)
+      if okInfo and type(info) == "table" then
+        title = info.title
+      end
+    elseif type(GetQuestLogTitle) == "function" then
+      local okT, t = pcall(GetQuestLogTitle, idx)
+      if okT then
+        title = t
+      end
+    end
     if self.GetQuestIdsForLogIndex then
       local ids = self:GetQuestIdsForLogIndex(idx)
       if ids then

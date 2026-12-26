@@ -140,7 +140,7 @@ local function build()
   if frame then
     return
   end
-  frame = CreateFrame("Frame", "TurtleGuidesArrow", UIParent)
+  frame = TG:CreateFrame("Frame", "TurtleGuidesArrow", UIParent)
   frame:SetWidth(220)
   frame:SetHeight(100)
   if not TG.db.arrowFrame then
@@ -151,14 +151,16 @@ local function build()
   frame:SetMovable(true)
   frame:EnableMouse(true)
   frame:RegisterForDrag("LeftButton")
-  frame:SetScript("OnDragStart", function()
+  frame:SetScript("OnDragStart", function(self)
+    local f = self or this
     if not TG.db.locked then
-      this:StartMoving()
+      f:StartMoving()
     end
   end)
-  frame:SetScript("OnDragStop", function()
-    this:StopMovingOrSizing()
-    local pointName, _, rel, x, y = this:GetPoint(1)
+  frame:SetScript("OnDragStop", function(self)
+    local f = self or this
+    f:StopMovingOrSizing()
+    local pointName, _, rel, x, y = f:GetPoint(1)
     ap.point, ap.relPoint, ap.x, ap.y = pointName, rel, x, y
   end)
   frame:SetFrameStrata("MEDIUM")
@@ -204,17 +206,27 @@ local function build()
 
   frame:Hide()
 
-  driver = CreateFrame("Frame", "TurtleGuidesArrowDriver")
+  driver = TG:CreateFrame("Frame", "TurtleGuidesArrowDriver")
   driver.wait = 0
-  driver:SetScript("OnUpdate", function()
-    updateDial()
-    updatePointer()
-    this.wait = this.wait + arg1
-    if this.wait < 0.1 then
+  driver:SetScript("OnUpdate", function(self, elapsed)
+    if TG._fatal then
       return
     end
-    this.wait = 0
-    updateDistance()
+    local frameSelf = self or this
+    local dt = elapsed or arg1 or 0
+    local ok, err = pcall(function()
+      updateDial()
+      updatePointer()
+      frameSelf.wait = (frameSelf.wait or 0) + dt
+      if frameSelf.wait < 0.1 then
+        return
+      end
+      frameSelf.wait = 0
+      updateDistance()
+    end)
+    if not ok then
+      TG:Fatal(err)
+    end
   end)
 end
 

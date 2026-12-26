@@ -56,14 +56,7 @@ local function cMapPlayerPos(zone)
 end
 
 local function rawMapPos()
-  if not GetPlayerMapPosition then
-    return nil
-  end
-  local px, py = GetPlayerMapPosition("player")
-  if not px or not py or (px < 0 or px > 1 or py < 0 or py > 1) or (px == 0 and py == 0) then
-    return nil
-  end
-  return px * 100, py * 100
+  return nil
 end
 
 local function playerPos(zone)

@@ -47,8 +47,8 @@ function Resume.findQuestEvidence(self, el)
       local done
       if id and TG.GetQuestLogIndexById then
         local idx = TG:GetQuestLogIndexById(id)
-        if idx and GetQuestLogTitle then
-          local _, _, _, _, _, d = GetQuestLogTitle(idx)
+        if idx and C_QuestLog then
+          local _, _, _, _, _, d = C_QuestLog.GetInfo(idx)
           done = d
         end
       elseif title and TG.IsQuestComplete then
