@@ -222,7 +222,7 @@ function TG:DebugCurrentStep()
           else
             add("    ledger: no evidence")
           end
-          add("    pfQuest history: unavailable")
+          add("    quest history: unavailable")
         end
         if el.tag == "complete" then
           local objNum = el.args and tonumber(el.args[2])

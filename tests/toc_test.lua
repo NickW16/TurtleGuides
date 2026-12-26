@@ -21,8 +21,10 @@ local function sourceFiles()
   return files
 end
 
+local FOREVER_ONLY_FILES = { ["src/compat/Forever.lua"] = true }
+
 local function isForeverVariant(path)
-  return path:match("%.Forever%.lua$") ~= nil
+  return FOREVER_ONLY_FILES[path] or path:match("%.Forever%.lua$") ~= nil
 end
 
 local function hasForeverVariant(path)

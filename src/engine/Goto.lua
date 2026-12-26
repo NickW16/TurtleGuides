@@ -387,7 +387,7 @@ function TG:UpdateStepWaypoint()
   local step = self:CurrentStep()
   local zone, x, y, gotoText, radius
 
-  -- Prefer pfQuest NPC / objective coordinates; guide waypoints are fallback.
+  -- prefer NPC/objective coordinates; guide waypoints are fallback.
   if self.StepNpcLocation then
     local location = self:StepNpcLocation(step)
     if location then
