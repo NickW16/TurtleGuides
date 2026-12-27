@@ -96,6 +96,13 @@ local function updateDial()
   dial:SetTexCoord(col * DIAL_SHEET.w, (col + 1) * DIAL_SHEET.w, row * DIAL_SHEET.h, (row + 1) * DIAL_SHEET.h)
 end
 
+local function inArea()
+  local _, _, yards, sameZone = State.direction()
+  local target = State.get()
+  local r = target and tonumber(target.radius)
+  return sameZone and yards and r and r > 0 and yards <= r
+end
+
 local function updatePointer()
   if not arrowVisible() then
     if frame then
@@ -105,7 +112,7 @@ local function updatePointer()
   end
   frame:Show()
   local dx, dy = State.direction()
-  if dx == nil or dy == nil then
+  if dx == nil or dy == nil or inArea() then
     if pointer then
       pointer:Hide()
       rim:Hide()
@@ -126,7 +133,10 @@ local function updateDistance()
   local target = State.get()
   local zone = target and target.zone or ""
   local location = zone ~= "" and TG.ZoneName and TG:ZoneName(zone) or zone
-  if yards and sameZone then
+  local r = target and tonumber(target.radius)
+  if sameZone and yards and r and r > 0 and yards <= r then
+    distText:SetText("In area")
+  elseif yards and sameZone then
     distText:SetText(string.format("%.0f yd", yards))
   else
     distText:SetText(location ~= "" and ("Go to " .. location) or "~")
