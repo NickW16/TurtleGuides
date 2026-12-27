@@ -54,6 +54,11 @@ function TG:OnQuestDetail()
   if not autoOn() then
     return
   end
+  local now = GetTime and GetTime() or 0
+  if (now - (self._lastAutoAccept or 0)) < 1 then
+    return
+  end
+  self._lastAutoAccept = now
   if type(AcceptQuest) == "function" then
     pcall(AcceptQuest)
   end
@@ -63,6 +68,11 @@ function TG:OnQuestProgress()
   if not autoOn() then
     return
   end
+  local now = GetTime and GetTime() or 0
+  if (now - (self._lastAutoProgress or 0)) < 1 then
+    return
+  end
+  self._lastAutoProgress = now
   local completable = safeCall(IsQuestCompletable)
   if completable and type(CompleteQuest) == "function" then
     pcall(CompleteQuest)
@@ -105,8 +115,17 @@ function TG:OnGossipShow()
   if not autoOn() then
     return
   end
-  -- modern C_GossipInfo path
-  if C_GossipInfo then
+  -- gossip auto-select is disabled on Forever until native flow is confirmed safe
+  if TG.isForever then
+    return
+  end
+  local now = GetTime and GetTime() or 0
+  if (now - (self._lastAutoGossip or 0)) < 1 then
+    return
+  end
+  self._lastAutoGossip = now
+  -- modern C_GossipInfo path (best effort; disabled by default on Forever until confirmed safe)
+  if (not TG.isForever) and C_GossipInfo then
     if type(C_GossipInfo.GetActiveQuests) == "function" and type(C_GossipInfo.SelectActiveQuest) == "function" then
       local ok, quests = pcall(C_GossipInfo.GetActiveQuests)
       if ok and type(quests) == "table" then
@@ -176,6 +195,9 @@ end
 
 function TG:OnQuestGreeting()
   if not autoOn() then
+    return
+  end
+  if TG.isForever then
     return
   end
   local numActive = GetNumActiveQuests and GetNumActiveQuests() or 0
