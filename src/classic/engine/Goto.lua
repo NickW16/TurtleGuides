@@ -322,16 +322,27 @@ function TG:CheckGotoAdvance()
     end
   end
 
-  selectNearestGoto(self, gotos, stepKey, idx, reached, groups)
-  idx = self._gotoIndex[stepKey] or idx
+  local hasObjectiveGroups = false
+  for i = 1, total do
+    if groups[i] then
+      hasObjectiveGroups = true
+      break
+    end
+  end
+  if hasObjectiveGroups then
+    selectNearestGoto(self, gotos, stepKey, idx, reached, groups)
+    idx = self._gotoIndex[stepKey] or idx
+  end
   local g = gotos[idx]
 
   local reachedIdx
+  local routeChain = not hasObjectiveGroups and total > 1
   for i, candidate in ipairs(gotos) do
     if groups[i] and not gotoObjectivesDone(self, groups[i]) then
       break
     end
-    if not reached[i] and not isDynamicGoto(candidate) then
+    local allow = (not routeChain) or i == idx
+    if allow and not reached[i] and not isDynamicGoto(candidate) then
       local d = gotoDistance(candidate)
       if d and d <= gotoRadius(candidate, gotoIsArea(groups, i)) then
         reachedIdx = i

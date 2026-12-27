@@ -293,7 +293,7 @@ return {
     env.eq(dist, nil)
   end,
 
-  test_check_goto_advance_selects_nearest_candidate = function()
+  test_check_goto_advance_keeps_route_chain_order = function()
     local TG = loadEngine()
     local step = {
       elements = {
@@ -315,8 +315,8 @@ return {
     TG.NextStep = function() end
     TG:CheckGotoAdvance()
     local _, x = TG:GetStepGoto(step)
-    env.eq(x, 80)
-    env.eq(TG._gotoIndex[tostring(step)], 2)
+    env.eq(x, 10)
+    env.eq(TG._gotoIndex[tostring(step)] or 1, 1)
   end,
 
   test_goto_advance_marks_previous_waypoint_reached = function()
