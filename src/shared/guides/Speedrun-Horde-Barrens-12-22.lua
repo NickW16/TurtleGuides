@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -3208,12 +3208,12 @@ step
     .turnin 1061 >> Turn in The Spirits of Stonetalon
     .accept 1062 >> Accept Goblin Invaders
     .target Seereth Stonebreak
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -6773,12 +6773,12 @@ step
 step
     #optional
     .abandon 6563 >>Abandon The Essence of Aku'Mai
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Horde
 #xprate >1.99
@@ -10383,12 +10383,12 @@ step
     .turnin 1061 >> Turn in The Spirits of Stonetalon
     .accept 1062 >> Accept Goblin Invaders
     .target Seereth Stonebreak
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate >1.99
 << Horde
@@ -13363,6 +13363,6 @@ step
 step
     #optional
     .abandon 6563 >>Abandon The Essence of Aku'Mai
-  ]],
+  ]=],
   "Classic Speedrun"
 )

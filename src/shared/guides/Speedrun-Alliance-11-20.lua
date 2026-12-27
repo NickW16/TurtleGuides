@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #xprate <1.5
 #classic
 #version 1
@@ -722,12 +722,12 @@ step
     .goto 1437,4.370,56.762
     >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_while waiting for the boat to Darkshore if needed|r
     .zone Darkshore >> Take the boat to Darkshore
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #version 1
 << Alliance
@@ -3063,12 +3063,12 @@ step << Druid
 
 
 ----End of Druid Quest section----
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #version 1
 << Alliance
@@ -8296,12 +8296,12 @@ step << !Hunter
 
 
 ----End of <1.59x Redridge Transition----
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #xprate <1.59
 #classic
 #version 1
@@ -9939,12 +9939,12 @@ step
 	.target Foreman Oslow
     .goto Redridge Mountains,32.10,48.70
     .turnin 89 >> Turn in The Everstill Bridge
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #version 1
 << Alliance Hunter
@@ -10716,12 +10716,12 @@ step << Dwarf Hunter
     .fly Ashenvale >> Fly to Ashenvale
     .target Vesprystus
     .zoneskip Ashenvale
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #version 1
 << Alliance !Hunter
@@ -11357,6 +11357,6 @@ step
     .turnin 1020 >> Turn in Orendil's Cure
     .timer 24,Orendil's Cure RP
     .accept 1033 >> Accept Elune's Tear
-  ]],
+  ]=],
   "Classic Speedrun"
 )

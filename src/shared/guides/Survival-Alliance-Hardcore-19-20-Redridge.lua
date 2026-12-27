@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #hardcore
 #classic
 << Alliance
@@ -1360,6 +1360,6 @@ step << Rogue
     .turnin 2359 >> Turn in Klaven's Tower
     .target Master Mathias Shaw
     .isQuestComplete 2359
-  ]],
+  ]=],
   "Classic Survival"
 )

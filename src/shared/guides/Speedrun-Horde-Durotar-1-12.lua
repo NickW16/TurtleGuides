@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -1540,12 +1540,12 @@ step
     .goto Durotar,49.02,69.13,20,0
     .goto Durotar,49.90,68.43,25 >>Exit the Valley of Trials
     .isOnQuest 805
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -3779,12 +3779,12 @@ step << Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Kaplak|r
     .train 674 >> Train your class spells
     .target Kaplak
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -5190,12 +5190,12 @@ step << Rogue/Mage/Priest/Warlock
 step
     #optional
     .abandon 816 >>Abandon Lost But Not Forgotten
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Horde
 #xprate <1.99
@@ -7009,12 +7009,12 @@ step
     .goto Tirisfal Glades,53.20,75.82
     .zone Silverpine Forest >> Travel to Silverpine Forest
     .zoneskip Silverpine Forest
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate >1.99
 << Horde
@@ -8486,12 +8486,12 @@ step
     .goto Durotar,49.02,69.13,20,0
     .goto Durotar,49.90,68.43,25 >>Exit the Valley of Trials
     .isOnQuest 805
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate >1.99
 << Horde
@@ -10413,6 +10413,6 @@ step << Warrior
 step
     #optional
     #label End
-  ]],
+  ]=],
   "Classic Speedrun"
 )

@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #hardcore
 #classic
 << Horde
@@ -999,6 +999,6 @@ step << !Tauren !Shaman !Hunter
     .use 6948
     .bindlocation 362,1
     .subzoneskip 362
-  ]],
+  ]=],
   "Classic Survival"
 )

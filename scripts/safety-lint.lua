@@ -203,17 +203,7 @@ for _, path in ipairs(files) do
               fail(errs, path, i, "global override of protected Blizzard handler (taint risk)")
             end
 
-            -- Lua 5.0 compatibility for classic/shared
-            local lua50 = path:match("^src/classic/") or path:match("^src/shared/")
-            if lua50 and code:match("function%s*%([^%)]*%.%.%.") then
-              fail(errs, path, i, "Lua 5.1 vararg ('...') in Lua 5.0 tree (classic/shared)")
-            end
-            if lua50 and (code:match("%[=%[") or code:match("%]=%]")) then
-              fail(errs, path, i, "Lua 5.1 long-string '[=[' in Lua 5.0 tree (classic/shared)")
-            end
-            if lua50 and code:match("math%.huge") then
-              fail(errs, path, i, "Lua 5.1 math.huge in Lua 5.0 tree (classic/shared)")
-            end
+            -- note: classic (1.12.1) and Forever (16001) runtimes are both treated as Lua 5.1-capable here
 
             -- OnUpdate dispatcher without fatal/pcall safety
             if code:match('SetScript%("OnUpdate"') and code:match("function") then

@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Human Mage
 #name 1-10 ADV Elwynn Forest Human Mage AoE
@@ -1160,12 +1160,12 @@ step
     .goto Ironforge,15.16,85.70,20,0
     .goto Dun Morogh,59.84,49.56
     .zone Dun Morogh >> Exit Ironforge
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Human Mage
 #name 10-11 ADV Dun Morogh Human Mage AoE
@@ -1454,12 +1454,12 @@ step << skip
     .goto Ironforge,33.70,76.24
     .zone Dun Morogh >>|cRXP_WARN_Position your character until it looks like they're floating on the edge of the metal railing. Logout skip to Dun Morogh|r
     .isOnQuest 416
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Gnome Mage
 #name 1-10 ADV Dun Morogh Gnome Mage AoE
@@ -3023,12 +3023,12 @@ step << skip
     .goto Ironforge,19.11,52.80
     .zone Dun Morogh >>|cRXP_WARN_Jump on top of the Candles on the table. Logout skip to Dun Morogh|r
     .isOnQuest 416
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 10-12 ADV Darkshore 1 Mage AoE
@@ -3582,12 +3582,12 @@ step
     >>Talk to |cRXP_FRIENDLY_Gryth|r
     .fly Thelsamar >> Fly to Thelsamar
     .target Gryth Thurden
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 10-12 LAUNCH ADV Darkshore 1 Mage AoE
@@ -4152,12 +4152,12 @@ step
     >>Talk to |cRXP_FRIENDLY_Gryth|r
     .fly Thelsamar >> Fly to Thelsamar
     .target Gryth Thurden
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 12-14 ADV Loch Modan Mage AoE
@@ -4935,12 +4935,12 @@ step
     .hs >> |cRXP_WARN_Hearthstone BATCH from Stormwind to Auberdine|r
     .target Innkeeper Allison
     .zoneskip Darkshore
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 14-16 ADV Darkshore 2 Mage AoE
@@ -5586,12 +5586,12 @@ step
     .hs >> |cRXP_WARN_Hearthstone BATCH from Auberdine to Stormwind City|r
     .target Innkeeper Shaussiy
     .zoneskip Stormwind City
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 16-18 ADV Westfall Mage AoE
@@ -6319,12 +6319,12 @@ step
     .hs >> |cRXP_WARN_Hearthstone BATCH from Stormwind to Auberdine|r
     .target Innkeeper Allison
     .zoneskip Darkshore
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 18-20 ADV Darkshore 3 Mage AoE
@@ -7099,12 +7099,12 @@ step
     .turnin 741,3 >>Turn in The Absent Minded Prospector
     .accept 942 >>Accept The Absent Minded Prospector
     .target Chief Archaeologist Greywhisker
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Alliance Mage
 #name 20-22 ADV Redridge 1 Mage AoE
@@ -8142,6 +8142,6 @@ step
     .target Gryth Thurden
 step
     .zone Wetlands >> Travel to Wetlands
-  ]],
+  ]=],
   "Classic Speedrun"
 )

@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -781,12 +781,12 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Calvin|r
     .accept 8 >> Accept A Rogue's Deal
     .target Calvin Montague
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -4095,12 +4095,12 @@ step
     .goto Tirisfal Glades,53.20,75.82
     .zone Silverpine Forest >> Travel to Silverpine Forest
     .zoneskip Silverpine Forest
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #group Classic Horde 1-22
 #xprate <1.99
 << Horde
@@ -5446,12 +5446,12 @@ step << !Undead
     .isOnQuest 924
 step << Mage
     +If you're planning on leveling via AoE, choose the Barrens AoE Guide manually. Otherwise, complete this step
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Horde
 #xprate >1.99
@@ -6513,12 +6513,12 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Calvin|r
     .accept 8 >> Accept A Rogue's Deal
     .target Calvin Montague
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate >1.99
 << Horde
@@ -9878,6 +9878,6 @@ step
     .turnin 840 >>Turn in Conscript of the Horde
     .accept 842 >>Accept Crossroads Conscription
     .target Kargal Battlescar
-  ]],
+  ]=],
   "Classic Speedrun"
 )

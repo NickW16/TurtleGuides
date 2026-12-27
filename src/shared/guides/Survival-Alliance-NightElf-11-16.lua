@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #hardcore
 #classic
 << Alliance
@@ -535,12 +535,12 @@ step
     .zoneskip Stormwind City
     .zoneskip Ironforge
     .zoneskip Westfall
-  ]],
+  ]=],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #hardcore
 #classic
 << Alliance
@@ -1220,6 +1220,6 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r
     .fp Stormwind >> Get the Stormwind City flight path
     .target Dungar Longdrink
-  ]],
+  ]=],
   "Classic Survival"
 )

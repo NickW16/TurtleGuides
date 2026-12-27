@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -576,12 +576,12 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Antur|r
     .accept 1656 >>Accept A Task Unfinished
     .target Antur Fallow
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 #xprate <1.99
 << Horde
@@ -2933,12 +2933,12 @@ step << Warrior
     .turnin 1498 >>Turn in Path of Defense
     .accept 1502 >>Accept Thun'grim Firegaze
     .target Uzzek
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Horde
 #xprate >1.99
@@ -3631,12 +3631,12 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Antur|r
     .accept 1656 >>Accept A Task Unfinished
     .target Antur Fallow
-  ]],
+  ]=],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #classic
 << Horde
 #xprate >1.99
@@ -6030,6 +6030,6 @@ step
 step
     #optional
     .abandon 766 >>Abandon Mazzranache
-  ]],
+  ]=],
   "Classic Speedrun"
 )

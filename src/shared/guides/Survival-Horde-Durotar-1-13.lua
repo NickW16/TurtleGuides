@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #hardcore
 #classic
 << Horde
@@ -1070,12 +1070,12 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Ukor|r
     .accept 2161 >>Accept A Peon's Burden
     .target Ukor
-  ]],
+  ]=],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [[
+  [=[
 #hardcore
 #classic
 << Horde
@@ -5406,6 +5406,6 @@ step
     #label Entersilverpine
     .zone Silverpine Forest >> Travel to Silverpine Forest
     .zoneskip Silverpine Forest
-  ]],
+  ]=],
   "Classic Survival"
 )
