@@ -182,52 +182,6 @@ end
 
 TG.FlightDestination = flightDestination
 
-local function normalizeFlightName(name)
-  local value = cleanFlightText(name)
-  value = string.gsub(value, "[%-_]+", " ")
-  value = string.gsub(value, "%s+", " ")
-  return strtrim(string.lower(value))
-end
-
-local function taxiNodeName(index)
-  if TaxiNodeName then
-    local ok, name = pcall(TaxiNodeName, index)
-    if ok and name then
-      return name
-    end
-  end
-  local button = _G["TaxiButton" .. index]
-  local label = button and (button.Text or button.text or _G["TaxiButton" .. index .. "Text"])
-  if label and label.GetText then
-    return label:GetText()
-  end
-end
-
-local function taxiNodeUsable(index)
-  if not TaxiNodeGetType then
-    return true
-  end
-  local ok, kind = pcall(TaxiNodeGetType, index)
-  if not ok or not kind then
-    return true
-  end
-  kind = string.upper(tostring(kind))
-  return kind ~= "NONE" and kind ~= "CURRENT" and kind ~= "DISTANT"
-end
-
-local function takeTaxiNode(index)
-  if TakeTaxiNode then
-    TakeTaxiNode(index)
-    return true
-  end
-  local button = _G["TaxiButton" .. index]
-  if button and button.Click then
-    button:Click()
-    return true
-  end
-  return false
-end
-
 local function currentFlightElements()
   local step = TG.CurrentStep and TG:CurrentStep()
   if not step then
@@ -282,53 +236,8 @@ function TG:AutoSelectTaxiGossip()
   return false
 end
 
-function TG:AutoTakeFlight(step, el)
-  if not (TG.db and TG.db.autoTakeFlight) then
-    return false
-  end
-  if TG.isForever then
-    return false
-  end
-  if IsShiftKeyDown and IsShiftKeyDown() then
-    return false
-  end
-  local taxiFrame = _G.TaxiFrame
-  if not taxiFrame or not taxiFrame.IsShown or not taxiFrame:IsShown() then
-    return false
-  end
-  step = step or (TG.CurrentStep and TG:CurrentStep())
-  if not step then
-    return false
-  end
-  local elements = el and { el } or (step.elements or {})
-  for _, element in ipairs(elements) do
-    if element.t == "cmd" and (element.tag == "fly" or element.tag == "f") then
-      local want = normalizeFlightName(flightDestination(element))
-      if want ~= "" then
-        local total = NumTaxiNodes and NumTaxiNodes() or (NUM_TAXI_BUTTONS or 20)
-        local exact, partial
-        for i = 1, total do
-          if taxiNodeUsable(i) then
-            local node = normalizeFlightName(taxiNodeName(i))
-            if node ~= "" and node == want then
-              exact = i
-              break
-            elseif
-              not partial
-              and node ~= ""
-              and (string.find(node, want, 1, true) or string.find(want, node, 1, true))
-            then
-              partial = i
-            end
-          end
-        end
-        local index = exact or partial
-        if index then
-          return takeTaxiNode(index)
-        end
-      end
-    end
-  end
+function TG:AutoTakeFlight(_step, _el)
+  -- no native/safe taxi automation on Forever yet
   return false
 end
 
@@ -386,33 +295,8 @@ function TG:AutoUseQuestItems()
 end
 
 function TG:AutoBuyVendor()
-  if not (TG.db and TG.db.autoBuyVendor) then
-    return
-  end
-  -- disabled on Forever: merchant buy actions may be protected/taint-prone
-  if TG.isForever then
-    return
-  end
-  if not MerchantFrame or not MerchantFrame:IsShown() then
-    return
-  end
-  local step = TG.CurrentStep and TG:CurrentStep()
-  if not step then
-    return
-  end
-  for _, el in ipairs(step.elements or {}) do
-    if el.t == "cmd" and (el.tag == "vendor" or el.tag == "buy") then
-      local itemName = strtrim(string.gsub(el.text or "", "|T.-|t", ""))
-      for i = 1, GetMerchantNumItems() do
-        local name = GetMerchantItemInfo(i)
-        if name and itemName ~= "" and string.find(string.lower(name), string.lower(itemName), 1, true) then
-          BuyMerchantItem(i, 1)
-          self:Print("Auto-bought: " .. name)
-          return
-        end
-      end
-    end
-  end
+  -- no native/safe merchant automation on Forever yet
+  return
 end
 
 Actions.canAutoTurnin = canAutoTurnin
