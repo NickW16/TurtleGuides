@@ -6,6 +6,15 @@ lua-language-server = "3.19.4"
 # v1.2.0 ships a standalone binary, pinned by url and checksum
 "http:luacheck" = { version = "1.2.0", url = "https://github.com/lunarmodules/luacheck/releases/download/v1.2.0/luacheck", checksum = "sha256:d68da17fca0697d9e2fb04201f3884abd259fa558b3a449bccaed47f1390defc" }
 
+[tasks."setup:lua50"]
+description = "Install Lua 5.0.3 for classic compatibility checks"
+run = "bash scripts/setup-lua50.sh 5.0.3"
+
+[tasks.check-lua50]
+description = "Parse-check classic and shared Lua files with Lua 5.0"
+depends = ["setup:lua50"]
+run = "bash scripts/check-lua50.sh"
+
 [tasks.format-check]
 description = "Check formatting without modifying files"
 run = "stylua --check ."
@@ -15,12 +24,13 @@ description = "Lint all Lua files"
 run = "luacheck . && lua5.1 scripts/safety-lint.lua"
 
 [tasks.test]
-description = "Run the Lua test suite"
+description = "Run the Lua test suite (Lua 5.1)"
 run = "lua5.1 tests/run.lua"
 
 [tasks.check]
-description = "Check formatting, lint, and test without modifying files"
-run = "stylua --check . && luacheck . && lua5.1 scripts/safety-lint.lua && lua5.1 tests/run.lua"
+description = "Check formatting, lint, Lua 5.0 parse, and Lua 5.1 tests"
+depends = ["setup:lua50"]
+run = "stylua --check . && luacheck . && lua5.1 scripts/safety-lint.lua && bash scripts/check-lua50.sh && lua5.1 tests/run.lua"
 
 [tasks.fix]
 description = "Format all Lua files, then lint"
