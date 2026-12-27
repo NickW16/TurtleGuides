@@ -116,6 +116,51 @@ function TG:GetItemIdFromLink(link)
   return itemIdFromLink(link)
 end
 
+function TG:GetContainerNumSlots(bag)
+  return containerNumSlots(bag)
+end
+
+function TG:GetContainerItemInfoCompat(bag, slot)
+  return containerItemInfo(bag, slot)
+end
+
+function TG:GetContainerItemCooldownCompat(bag, slot)
+  if C_Container and type(C_Container.GetContainerItemCooldown) == "function" then
+    local ok, start, duration, enable = pcall(C_Container.GetContainerItemCooldown, bag, slot)
+    if ok then
+      return start, duration, enable
+    end
+  end
+  if type(GetContainerItemCooldown) == "function" then
+    local ok, start, duration, enable = pcall(GetContainerItemCooldown, bag, slot)
+    if ok then
+      return start, duration, enable
+    end
+  end
+  return nil, nil, nil
+end
+
+function TG:GetContainerItemIDCompat(bag, slot)
+  if C_Container and type(C_Container.GetContainerItemID) == "function" then
+    local ok, id = pcall(C_Container.GetContainerItemID, bag, slot)
+    if ok and id then
+      return id
+    end
+  end
+  local link, _, itemID = containerItemInfo(bag, slot)
+  return itemID or itemIdFromLink(link)
+end
+
+function TG:UseContainerItemCompat(bag, slot)
+  if C_Container and type(C_Container.UseContainerItem) == "function" then
+    return pcall(C_Container.UseContainerItem, bag, slot)
+  end
+  if type(UseContainerItem) == "function" then
+    return pcall(UseContainerItem, bag, slot)
+  end
+  return false
+end
+
 local ITEM_ID_BY_NAME = {
   ["thick bear fur"] = 6952,
 }

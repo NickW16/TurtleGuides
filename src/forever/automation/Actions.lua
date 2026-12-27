@@ -28,9 +28,9 @@ end
 
 local function hasBagSpace()
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = TG:GetContainerNumSlots(bag) or 0
     for slot = 1, slots do
-      local _, count = GetContainerItemInfo(bag, slot)
+      local _, count = TG:GetContainerItemInfoCompat(bag, slot)
       if not count then
         return true
       end
@@ -283,6 +283,20 @@ function TG:AutoSelectTaxiGossip()
   if not currentStepWantsTaxi() then
     return false
   end
+  -- modern C_GossipInfo path
+  if C_GossipInfo and type(C_GossipInfo.GetOptions) == "function" then
+    local ok, options = pcall(C_GossipInfo.GetOptions)
+    if ok and type(options) == "table" then
+      for _, option in ipairs(options) do
+        local kind = option.type or option.icon
+        local isTaxi = (kind == "taxi" or kind == 132057)
+        if isTaxi and option.gossipOptionID and type(C_GossipInfo.SelectOption) == "function" then
+          pcall(C_GossipInfo.SelectOption, option.gossipOptionID)
+          return true
+        end
+      end
+    end
+  end
   if not GetGossipOptions then
     return false
   end
@@ -376,14 +390,18 @@ function TG:AutoUseQuestItems()
   if not (TG.db and TG.db.autoUseQuestItems) then
     return
   end
+  -- disabled on Forever: secure/protected item use cannot be triggered safely from addon code
+  if TG.isForever then
+    return
+  end
   local ids = currentStepUseItemIds()
   if not next(ids) then
     return
   end
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = TG:GetContainerNumSlots(bag) or 0
     for slot = 1, slots do
-      local link = GetContainerItemLink(bag, slot)
+      local link = select(1, TG:GetContainerItemInfoCompat(bag, slot))
       if link then
         local id = tonumber(string.match(link, "item:(%d+)"))
         if id and ids[id] then
@@ -392,7 +410,7 @@ function TG:AutoUseQuestItems()
           end
           TG._autoUseStep = TG.currentStepIndex
           TG._autoUseItem = id
-          UseContainerItem(bag, slot)
+          TG:UseContainerItemCompat(bag, slot)
           if TG.SignalManualAction then
             TG:SignalManualAction("use")
           end

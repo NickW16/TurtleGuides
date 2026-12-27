@@ -27,7 +27,7 @@ globals = {
   "UnitXPMax", "UseContainerItem",
 
   -- frames, constants, and implicit event variables
-  "C_Container", "C_Item", "C_Map", "C_QuestLog", "ClassTrainerFrame", "CreateVector2D", "DEFAULT_CHAT_FRAME",
+  "C_Container", "C_GossipInfo", "C_Item", "C_Map", "C_QuestLog", "ClassTrainerFrame", "CreateVector2D", "DEFAULT_CHAT_FRAME",
   "GameFontHighlightSmall", "GameTooltip", "GetBindingAction", "GetCursorPosition",
   "INVSLOT_LAST_EQUIPPED", "MerchantFrame", "Minimap", "SetBinding", "ToggleDropDownMenu",
   "UIDropDownMenu_AddButton", "UIDropDownMenu_CreateInfo", "UIDropDownMenu_Initialize",

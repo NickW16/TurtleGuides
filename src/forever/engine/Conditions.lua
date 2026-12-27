@@ -73,11 +73,8 @@ function TG:StepDisabledBySettings(step)
 end
 
 local function canReadBags()
-  if not GetContainerNumSlots then
-    return false
-  end
-  local ok, slots = pcall(GetContainerNumSlots, 0)
-  return ok and type(slots) == "number"
+  local slots = TG.GetContainerNumSlots and TG:GetContainerNumSlots(0)
+  return type(slots) == "number"
 end
 
 local function checkItemCountCondition(el)
@@ -112,33 +109,27 @@ local function checkItemCountCondition(el)
 end
 
 local function itemCooldown(id)
-  if GetItemCooldown then
+  if type(GetItemCooldown) == "function" then
     local ok, start, duration = pcall(GetItemCooldown, id)
     if ok and start and duration and duration > 0 then
       return start, duration
     end
   end
-  if not GetContainerNumSlots then
-    return nil
+  if C_Item and type(C_Item.GetItemCooldown) == "function" then
+    local ok, start, duration = pcall(C_Item.GetItemCooldown, id)
+    if ok and start and duration and duration > 0 then
+      return start, duration
+    end
   end
   local found = false
   for bag = 0, 4 do
-    local slots = GetContainerNumSlots(bag) or 0
+    local slots = (TG.GetContainerNumSlots and TG:GetContainerNumSlots(bag)) or 0
     for slot = 1, slots do
-      local itemId
-      if GetContainerItemID then
-        itemId = GetContainerItemID(bag, slot)
-      end
-      if not itemId and GetContainerItemLink then
-        local link = GetContainerItemLink(bag, slot)
-        if link and TG.GetItemIdFromLink then
-          itemId = TG:GetItemIdFromLink(link)
-        end
-      end
+      local itemId = TG.GetContainerItemIDCompat and TG:GetContainerItemIDCompat(bag, slot)
       if tonumber(itemId) == id then
         found = true
-        if GetContainerItemCooldown then
-          local start, duration = GetContainerItemCooldown(bag, slot)
+        if TG.GetContainerItemCooldownCompat then
+          local start, duration = TG:GetContainerItemCooldownCompat(bag, slot)
           if start and duration and duration > 0 then
             return start, duration
           end
