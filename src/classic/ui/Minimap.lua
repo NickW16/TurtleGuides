@@ -7,7 +7,7 @@ function TG:InitMinimap()
   if button then
     return
   end
-  button = TG:CreateFrame("Button", "TurtleGuidesMinimapButton", Minimap)
+  button = CreateFrame("Button", "TurtleGuidesMinimapButton", Minimap)
   button:SetWidth(31)
   button:SetHeight(31)
   button:SetFrameStrata("MEDIUM")
@@ -27,16 +27,15 @@ function TG:InitMinimap()
   button.icon = icon
 
   button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-  button:SetScript("OnClick", function(_frame, btn)
-    local b = btn or arg1
-    if b == "RightButton" then
+  button:SetScript("OnClick", function()
+    if arg1 == "RightButton" then
       TG:ShowSettings()
     else
       TG:ToggleUI()
     end
   end)
-  button:SetScript("OnEnter", function(frame)
-    GameTooltip:SetOwner(frame or this, "ANCHOR_LEFT")
+  button:SetScript("OnEnter", function()
+    GameTooltip:SetOwner(this, "ANCHOR_LEFT")
     local muted = Theme.text.minimapMuted
     local white = Theme.text.white
     GameTooltip:AddLine("|c" .. Theme.hex.title .. "TurtleGuides|r")
@@ -67,30 +66,24 @@ function TG:InitMinimap()
   end)
 
   button:RegisterForDrag("LeftButton")
-  button:SetScript("OnDragStart", function(frame)
-    (frame or this).dragging = true
+  button:SetScript("OnDragStart", function()
+    this.dragging = true
   end)
-  button:SetScript("OnDragStop", function(frame)
-    (frame or this).dragging = false
+  button:SetScript("OnDragStop", function()
+    this.dragging = false
   end)
-  button:SetScript("OnUpdate", function(frame)
-    local frameSelf = frame or this
-    if not frameSelf or not frameSelf.dragging then
+  button:SetScript("OnUpdate", function()
+    if not this.dragging then
       return
     end
-    local ok = pcall(function()
-      local mx, my = Minimap:GetCenter()
-      local cx, cy = GetCursorPosition()
-      local scale = Minimap:GetEffectiveScale()
-      cx, cy = cx / scale, cy / scale
-      local atan2 = TG.math_atan2 or math.atan2
-      local angle = atan2(cy - my, cx - mx)
-      TG.db.minimapPos = math.deg(angle)
-      TG:UpdateMinimap()
-    end)
-    if not ok then
-      frameSelf.dragging = false
-    end
+    local mx, my = Minimap:GetCenter()
+    local cx, cy = GetCursorPosition()
+    local scale = Minimap:GetEffectiveScale()
+    cx, cy = cx / scale, cy / scale
+    local atan2 = TG.math_atan2 or math.atan2
+    local angle = atan2(cy - my, cx - mx)
+    TG.db.minimapPos = math.deg(angle)
+    TG:UpdateMinimap()
   end)
 
   TG.minimapButton = button

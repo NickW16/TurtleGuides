@@ -10,31 +10,37 @@ function TG:CreateFrame(kind, name, parent, template)
 end
 
 function TG:PlayerMapXY(mapID)
-  if not C_Map or type(C_Map.GetPlayerMapPosition) ~= "function" then
-    return nil
-  end
-  mapID = mapID or (type(C_Map.GetBestMapForUnit) == "function" and C_Map.GetBestMapForUnit("player") or nil)
-  if not mapID then
-    return nil
-  end
-  local ok, a, b = pcall(C_Map.GetPlayerMapPosition, mapID, "player")
-  if not ok or a == nil then
-    return nil
-  end
-  if type(a) == "table" then
-    if type(a.GetXY) == "function" then
-      local ok2, x, y = pcall(a.GetXY, a)
-      if ok2 and type(x) == "number" and type(y) == "number" then
-        return x, y
+  if C_Map and type(C_Map.GetPlayerMapPosition) == "function" then
+    mapID = mapID or (type(C_Map.GetBestMapForUnit) == "function" and C_Map.GetBestMapForUnit("player") or nil)
+    if not mapID then
+      return nil
+    end
+    local ok, a, b = pcall(C_Map.GetPlayerMapPosition, mapID, "player")
+    if not ok or a == nil then
+      return nil
+    end
+    if type(a) == "table" then
+      if type(a.GetXY) == "function" then
+        local ok2, x, y = pcall(a.GetXY, a)
+        if ok2 and type(x) == "number" and type(y) == "number" then
+          return x, y
+        end
       end
+      if type(a.x) == "number" and type(a.y) == "number" then
+        return a.x, a.y
+      end
+      return nil
     end
-    if type(a.x) == "number" and type(a.y) == "number" then
-      return a.x, a.y
+    if type(a) == "number" and type(b) == "number" then
+      return a, b
     end
     return nil
   end
-  if type(a) == "number" and type(b) == "number" then
-    return a, b
+  if type(GetPlayerMapPosition) == "function" then
+    local ok, x, y = pcall(GetPlayerMapPosition, "player")
+    if ok and type(x) == "number" and type(y) == "number" then
+      return x, y
+    end
   end
   return nil
 end

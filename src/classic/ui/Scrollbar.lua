@@ -26,7 +26,7 @@ function Scrollbar.create(scroll, content, width)
   width = math.max(8, width or 8)
   local btnH = width
 
-  local up = TG:CreateFrame("Button", nil, scroll)
+  local up = CreateFrame("Button", nil, scroll)
   up:SetWidth(width)
   up:SetHeight(btnH)
   up:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, 0)
@@ -39,7 +39,7 @@ function Scrollbar.create(scroll, content, width)
   up.tex = upTex
   up:EnableMouse(true)
 
-  local down = TG:CreateFrame("Button", nil, scroll)
+  local down = CreateFrame("Button", nil, scroll)
   down:SetWidth(width)
   down:SetHeight(btnH)
   down:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 0, 0)
@@ -52,7 +52,7 @@ function Scrollbar.create(scroll, content, width)
   down.tex = downTex
   down:EnableMouse(true)
 
-  local track = TG:CreateFrame("Frame", nil, scroll)
+  local track = CreateFrame("Frame", nil, scroll)
   track:SetWidth(width)
   track:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, 0)
   track:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 0, 0)
@@ -67,7 +67,7 @@ function Scrollbar.create(scroll, content, width)
   end
   track:EnableMouse(true)
 
-  local thumb = TG:CreateFrame("Frame", nil, scroll)
+  local thumb = CreateFrame("Frame", nil, scroll)
   thumb:SetWidth(width)
   thumb:SetHeight(22)
   thumb:SetBackdrop({ bgFile = THUMB_TEX })
@@ -165,8 +165,8 @@ function Scrollbar.create(scroll, content, width)
   end
 
   scroll:EnableMouseWheel(true)
-  scroll:SetScript("OnMouseWheel", function(self, delta)
-    bar:page(delta or arg1)
+  scroll:SetScript("OnMouseWheel", function()
+    bar:page(arg1)
   end)
 
   up:SetScript("OnClick", function()

@@ -7,12 +7,7 @@ TG.events = {}
 function TG:RegisterEvent(ev, fn)
   if not self.events[ev] then
     self.events[ev] = {}
-    local ok = pcall(eventFrame.RegisterEvent, eventFrame, ev)
-    if not ok then
-      -- unknown/unsupported event on this client; skip registration
-      self.events[ev] = nil
-      return
-    end
+    eventFrame:RegisterEvent(ev)
   end
   if fn then
     table.insert(self.events[ev], fn)
@@ -24,32 +19,17 @@ function TG:UnregisterEvent(ev)
   eventFrame:UnregisterEvent(ev)
 end
 
-eventFrame:SetScript("OnEvent", function(self, ev, a1, a2, a3, a4, a5)
-  if TG._fatal then
-    return
-  end
-  if ev == nil then
-    ev = event
-  end
-  if a1 == nil and a2 == nil and a3 == nil and a4 == nil and a5 == nil then
-    a1, a2, a3, a4, a5 = arg1, arg2, arg3, arg4, arg5
-  end
+eventFrame:SetScript("OnEvent", function()
+  local ev = event
+  local arg1, arg2, arg3, arg4, arg5 = arg1, arg2, arg3, arg4, arg5
   local handlers = TG.events[ev]
   if handlers then
     for _, fn in ipairs(handlers) do
-      local ok, err = pcall(fn, ev, a1, a2, a3, a4, a5)
-      if not ok then
-        TG:Fatal(err)
-        return
-      end
+      fn(ev, arg1, arg2, arg3, arg4, arg5)
     end
   end
   if TG.OnEvent then
-    local ok, err = pcall(TG.OnEvent, TG, ev, a1, a2, a3, a4, a5)
-    if not ok then
-      TG:Fatal(err)
-      return
-    end
+    TG:OnEvent(ev, arg1, arg2, arg3, arg4, arg5)
   end
 end)
 
@@ -78,31 +58,23 @@ TG:AddUpdater("uiFlush", 0, function()
   end
 end)
 
-eventFrame:SetScript("OnUpdate", function(self, elapsed)
-  if TG._fatal then
-    return
+eventFrame:SetScript("OnUpdate", function()
+  local elapsed = arg1
+  local due = {}
+  for name, updater in pairs(TG.updaters) do
+    updater.elapsed = updater.elapsed + elapsed
+    if updater.elapsed >= updater.interval then
+      updater.elapsed = 0
+      table.insert(due, { name = name, fn = updater.fn, interval = updater.interval })
+    end
   end
-  local ok, err = pcall(function()
-    local dt = tonumber(elapsed) or tonumber(arg1) or 0
-    local due = {}
-    for name, updater in pairs(TG.updaters) do
-      updater.elapsed = (tonumber(updater.elapsed) or 0) + dt
-      if updater.elapsed >= (tonumber(updater.interval) or 0) then
-        updater.elapsed = 0
-        table.insert(due, { name = name, fn = updater.fn, interval = updater.interval })
+  for _, item in ipairs(due) do
+    local ok, err = pcall(item.fn, item.interval)
+    if not ok and not TG._updaterErrors[item.name] then
+      TG._updaterErrors[item.name] = true
+      if TG.Print then
+        TG:Print("updater " .. item.name .. " failed: " .. tostring(err))
       end
     end
-    for _, item in ipairs(due) do
-      local ran, uerr = pcall(item.fn, item.interval)
-      if not ran and not TG._updaterErrors[item.name] then
-        TG._updaterErrors[item.name] = true
-        if TG.Print then
-          TG:Print("updater " .. tostring(item.name) .. " failed: " .. tostring(uerr))
-        end
-      end
-    end
-  end)
-  if not ok then
-    TG:Fatal(err)
   end
 end)

@@ -68,7 +68,7 @@ local function stepContentWidth(main)
 end
 
 local function makeRow(parent, size)
-  local row = TG:CreateFrame("Frame", nil, parent)
+  local row = CreateFrame("Frame", nil, parent)
   row.size = size or BODY_SIZE
   row.headerSize = math.max(8, row.size - 1)
   row:SetHeight(Text.size(row.size) + 4)
@@ -91,7 +91,7 @@ local function makeRow(parent, size)
   local contentIcons = {}
   local contentHolders = {}
   for _ = 1, 6 do
-    local holder = TG:CreateFrame("Frame", nil, row)
+    local holder = CreateFrame("Frame", nil, row)
     local contentIcon = holder:CreateTexture(nil, "OVERLAY")
     contentIcon:Hide()
     table.insert(contentIcons, contentIcon)
@@ -115,7 +115,7 @@ local function makeRow(parent, size)
   stepNum:SetTextColor(unpack(Theme.text.stepNum))
   stepNum:Hide()
   row.stepNum = stepNum
-  local check = TG:CreateFrame("Button", nil, row)
+  local check = CreateFrame("Button", nil, row)
   check:SetWidth(10)
   check:SetHeight(10)
   check:SetBackdrop({
@@ -402,10 +402,10 @@ local function renderRow(
 end
 
 local function makeSmallWindow(index)
-  local frame = TG:CreateFrame("Frame", "TurtleGuidesStep" .. index, UIParent)
+  local frame = CreateFrame("Frame", "TurtleGuidesStep" .. index, UIParent)
   panel(frame, 0.90)
   frame.size = (index == 1) and (BODY_SIZE + 1) or BODY_SIZE
-  local plaque = TG:CreateFrame("Frame", nil, frame)
+  local plaque = CreateFrame("Frame", nil, frame)
   plaque:SetHeight(16)
   plaque:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 6, -10)
   panel(plaque, 0.96)
@@ -476,7 +476,7 @@ local function updateSmallWindow(frame, title, entries, width, dim)
 end
 
 local function iconButton(parent, texture, label, onClick, size, noBorder)
-  local button = TG:CreateFrame("Button", nil, parent)
+  local button = CreateFrame("Button", nil, parent)
   button:SetWidth(size or 14)
   button:SetHeight(size or 14)
   local backdrop = { bgFile = DOT, tile = true, tileSize = 4 }
@@ -584,7 +584,7 @@ function TG:InitUI()
   if State.main then
     return
   end
-  local main = TG:CreateFrame("Frame", "TurtleGuidesMainFrame", UIParent)
+  local main = CreateFrame("Frame", "TurtleGuidesMainFrame", UIParent)
   State.main = main
   main:SetFrameStrata("MEDIUM")
   panel(main, 0.92)
@@ -603,27 +603,21 @@ function TG:InitUI()
   main:SetPoint(p.point or "RIGHT", UIParent, p.relPoint or "RIGHT", p.x or -40, p.y or 0)
   main:SetMovable(true)
   main:SetResizable(true)
-  if main.SetResizeBounds then
-    main:SetResizeBounds(170, 38)
-  elseif main.SetMinResize then
-    main:SetMinResize(170, 38)
-  end
+  main:SetMinResize(170, 38)
   main:EnableMouse(true)
   main:RegisterForDrag("LeftButton")
-  main:SetScript("OnDragStart", function(frame)
-    local f = frame or this
+  main:SetScript("OnDragStart", function()
     if not TG.db.locked then
-      f:StartMoving()
+      this:StartMoving()
     end
   end)
-  main:SetScript("OnDragStop", function(frame)
-    local f = frame or this
-    f:StopMovingOrSizing()
-    local point, _, rel, x, y = f:GetPoint(1)
+  main:SetScript("OnDragStop", function()
+    this:StopMovingOrSizing()
+    local point, _, rel, x, y = this:GetPoint(1)
     TG.db.frame.point, TG.db.frame.relPoint, TG.db.frame.x, TG.db.frame.y = point, rel, x, y
-    TG.db.frame.w = f:GetWidth()
+    TG.db.frame.w = this:GetWidth()
     if not main._tgMinimized then
-      TG.db.frame.h = f:GetHeight()
+      TG.db.frame.h = this:GetHeight()
     end
     if TG.RefreshMainWindowLayout then
       TG:RefreshMainWindowLayout()
@@ -646,7 +640,7 @@ function TG:InitUI()
   topbarLine:SetVertexColor(unpack(Theme.panel.topbarLine))
   main.topbarLine = topbarLine
 
-  local classBtn = TG:CreateFrame("Frame", nil, main)
+  local classBtn = CreateFrame("Frame", nil, main)
   classBtn:SetWidth(28)
   classBtn:SetHeight(28)
   classBtn:SetPoint("TOPLEFT", main, "TOPLEFT", 0, 0)
@@ -693,10 +687,10 @@ function TG:InitUI()
   minimizeBtn:SetPoint("TOPRIGHT", main, "TOPRIGHT", -6, -6)
   main.minimizeBtn = minimizeBtn
 
-  local scroll = TG:CreateFrame("ScrollFrame", "TurtleGuidesStepScroll", main)
+  local scroll = CreateFrame("ScrollFrame", "TurtleGuidesStepScroll", main)
   scroll:SetPoint("TOPLEFT", main, "TOPLEFT", 5, -27)
   scroll:SetPoint("BOTTOMRIGHT", main, "BOTTOMRIGHT", -4, 16)
-  local content = TG:CreateFrame("Frame", nil, scroll)
+  local content = CreateFrame("Frame", nil, scroll)
   content:SetWidth(stepContentWidth(main))
   content:SetHeight(20)
   scroll:SetScrollChild(content)
@@ -744,7 +738,7 @@ function TG:InitUI()
   end, 12)
   prevBtn:SetPoint("RIGHT", nextBtn, "LEFT", -2, 0)
 
-  local settingsBtn = TG:CreateFrame("Button", nil, main)
+  local settingsBtn = CreateFrame("Button", nil, main)
   settingsBtn:SetWidth(12)
   settingsBtn:SetHeight(12)
   settingsBtn:SetPoint("RIGHT", prevBtn, "LEFT", -4, 0)
@@ -774,7 +768,7 @@ function TG:InitUI()
   end)
   main.settingsBtn = settingsBtn
 
-  local resizer = TG:CreateFrame("Button", nil, main)
+  local resizer = CreateFrame("Button", nil, main)
   resizer:SetWidth(12)
   resizer:SetHeight(12)
   resizer:SetPoint("BOTTOMRIGHT", main, "BOTTOMRIGHT", -1, 1)
