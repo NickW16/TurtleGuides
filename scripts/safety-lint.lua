@@ -196,6 +196,11 @@ for _, path in ipairs(files) do
               fail(errs, path, i, "global override of protected Blizzard handler (taint risk)")
             end
 
+            -- Lua 5.0 (1.12.1) compatibility
+            if path:match("^src/") and code:match("function%s*%([^%)]*%.%.%.") then
+              fail(errs, path, i, "Lua 5.1 vararg ('...') in src; keep 1.12.1 Lua 5.0 compatible")
+            end
+
             -- OnUpdate dispatcher without fatal/pcall safety
             if code:match('SetScript%("OnUpdate"') and code:match("function") then
               local window = table.concat(ls, "\n", i, math.min(#ls, i + 20))

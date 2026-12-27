@@ -24,11 +24,10 @@ function TG:UnregisterEvent(ev)
   eventFrame:UnregisterEvent(ev)
 end
 
-eventFrame:SetScript("OnEvent", function(self, ev, ...)
+eventFrame:SetScript("OnEvent", function(self, ev, a1, a2, a3, a4, a5)
   if TG._fatal then
     return
   end
-  local a1, a2, a3, a4, a5 = ...
   if ev == nil then
     ev = event
   end
