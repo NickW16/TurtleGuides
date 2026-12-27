@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Horde Mage
 #name 12-17 The Barrens AoE
@@ -707,12 +707,12 @@ step
 .target Makaba Flathoof
 >>Talk to |cRXP_FRIENDLY_Makaba Flathoof|r
     .accept 6548 >> Accept Avenge My Village
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Horde Mage
 #name 17-21 Stonetalon/Barrens AoE
@@ -1134,6 +1134,6 @@ step
 step
     .goto The Barrens,51.50,30.34
     .fly Orgrimmar >> Fly to Orgrimmar
-  ]=],
+  ]],
   "Classic Speedrun"
 )

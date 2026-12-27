@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Human Mage
 #name 1-10 Elwynn Forest Mage AoE
@@ -811,12 +811,12 @@ step
     .turnin 417 >> Turn in A Pilot's Revenge
 step
     .goto Dun Morogh,84.4,31.1,25 >>Go through the tunnel to Loch Modan
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Gnome Mage
 #name 1-10 Dun Morogh Mage AoE
@@ -1474,12 +1474,12 @@ step
     .turnin 413 >> Turn in Shimmer Stout
 .target Mountaineer Barleybrew
     .accept 414 >> Accept Stout to Kadrell
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Alliance Mage
 #name 10-12 Loch Modan Mage AoE
@@ -1912,6 +1912,6 @@ step
     #phase 3-6
     #label Darkshore1
     .zone Darkshore >>Get onto the boat when it comes. Take it to Darkshore. Start conjuring as much level 5 water as possible
-  ]=],
+  ]],
   "Classic Speedrun"
 )

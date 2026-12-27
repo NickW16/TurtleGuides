@@ -7,8 +7,8 @@ local function fresh()
     "src/core/Util.lua",
     "src/compat/Text.lua",
     "src/ui/State.lua",
-    "src/guides/ItemIcons.lua",
-    "src/guides/OctoWowIcons.lua",
+    "src/shared/guides/ItemIcons.lua",
+    "src/shared/guides/OctoWowIcons.lua",
     "src/ui/Icons.lua",
     "src/ui/Text.lua"
   )

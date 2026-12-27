@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 #version 1
 << Alliance
@@ -1320,12 +1320,12 @@ step
     .goto Dun Morogh,35.65,65.79,15 >> Travel through Coldridge Pass
     .subzoneskip 800,1
     .isOnQuest 2160
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate >1.49 << Hunter
 #classic
 #version 1
@@ -4837,12 +4837,12 @@ step << Dwarf Paladin
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Innkeeper Allison|r
     .home >> Set your Hearthstone to Stormwind
     .target Innkeeper Allison
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate >1.49
 #classic
 #version 1
@@ -5106,12 +5106,12 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gakin the Darkbinder|r
     .turnin 1689 >> Turn in The Binding
     .target Gakin the Darkbinder
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate <1.5
 #classic
 << Alliance !Hunter
@@ -5816,12 +5816,12 @@ step << Dwarf Paladin
     .goto StormwindClassic,61.149,11.568,25,0
     .goto StormwindClassic,64.0,8.10
     .zone Ironforge >> Enter the Deeprun Tram. Take the Tram to Ironforge
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 #version 1
 << Alliance !Hunter
@@ -7565,12 +7565,12 @@ step
     .zone Darkshore >> Take the boat to Darkshore
 
     ----End of >1.5x+ IF->Darkshore Section----
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate <1.5
 #classic
 #version 1
@@ -8272,12 +8272,12 @@ step
     .goto Dun Morogh,86.278,48.812
     .turnin 413 >> Turn in Shimmer Stout
     .accept 414 >> Accept Stout to Kadrell
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 #version 1
 << Alliance Hunter
@@ -8929,6 +8929,6 @@ step
     .goto 1437,4.370,56.762
     >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_while waiting for the boat to Darkshore if needed|r
     .zone Darkshore >> Take the boat to Darkshore
-  ]=],
+  ]],
   "Classic Speedrun"
 )

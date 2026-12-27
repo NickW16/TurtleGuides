@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -536,12 +536,12 @@ step << NightElf Hunter
     .target Einris Brightspear
 step << NightElf
     .hs >> Hearth to Auberdine
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -1643,12 +1643,12 @@ step
     .zoneskip Loch Modan
     .zoneskip Dun Morogh
     .zoneskip Ironforge
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -2308,6 +2308,6 @@ step
 step
 .dungeon WC
     .hs >> Hearth to Astranaar
-  ]=],
+  ]],
   "Classic Survival"
 )

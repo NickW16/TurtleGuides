@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Alliance Mage
 #name 12-18 Darkshore Mage AoE
@@ -799,12 +799,12 @@ step
 step
     .goto Elwynn Forest,91.42,73.59,125,0
     .zone Redridge Mountains >> Run all the way east to Redridge Mountains. Sort out your keybinds en route, making sure you have your spells comfortably on your bars
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Alliance Mage
 #name 18-21 Redridge Mage AoE
@@ -1179,6 +1179,6 @@ step
 step
     .goto Redridge Mountains,6.50,91.18,90,0
     .zone Duskwood >> Travel to Duskwood
-  ]=],
+  ]],
   "Classic Speedrun"
 )

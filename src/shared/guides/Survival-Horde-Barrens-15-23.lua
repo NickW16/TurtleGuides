@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -2108,12 +2108,12 @@ step
     .accept 6548 >> Accept Avenge My Village
     .target +Makaba Flathoof
     .goto The Barrens,35.19,27.79
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -5066,6 +5066,6 @@ step
     .zone Tirisfal Glades >>Take the Zeppelin to Tirisfal Glades
     .zoneskip Tirisfal Glades
     .zoneskip Undercity
-  ]=],
+  ]],
   "Classic Survival"
 )

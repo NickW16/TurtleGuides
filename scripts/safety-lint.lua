@@ -62,7 +62,7 @@ local function is_comment(line)
 end
 
 local function is_guide(path)
-  return path:match("^src/guides/") ~= nil
+  return path:match("^src/shared/guides/") ~= nil
 end
 
 local function fail(errs, path, n, msg)
@@ -199,6 +199,9 @@ for _, path in ipairs(files) do
             -- Lua 5.0 (1.12.1) compatibility
             if path:match("^src/") and code:match("function%s*%([^%)]*%.%.%.") then
               fail(errs, path, i, "Lua 5.1 vararg ('...') in src; keep 1.12.1 Lua 5.0 compatible")
+            end
+            if path:match("^src/") and (code:match("%[=%[") or code:match("%]=%]")) then
+              fail(errs, path, i, "Lua 5.1 long-string '[=[' in src; keep 1.12.1 Lua 5.0 compatible")
             end
 
             -- OnUpdate dispatcher without fatal/pcall safety

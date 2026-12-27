@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -359,12 +359,12 @@ step
     .target Falkhaan Isenstrider
     .goto Elwynn Forest,45.563,47.742
     .accept 2158 >> Accept Rest and Relaxation
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -1829,12 +1829,12 @@ step
     .turnin 417 >> Turn in A Pilot's Revenge
 step
     .goto Dun Morogh,84.4,31.1,25 >> Travel to Loch Modan
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -2279,6 +2279,6 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r
     .fly Westfall >> Fly to Westfall
     .target Dungar Longdrink
-  ]=],
+  ]],
   "Classic Survival"
 )

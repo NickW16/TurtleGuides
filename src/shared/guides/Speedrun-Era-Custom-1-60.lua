@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic ADV AoE Alliance Mage
@@ -696,12 +696,12 @@ step
 .target Dungar Longdrink
 .zoneskip Westfall
 .zoneskip Duskwood
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic ADV AoE Alliance Mage
@@ -944,12 +944,12 @@ step
 .turnin 1938 >>Turn in Ur's Treatise on Shadow Magic
 .accept 1940 >>Accept Pristine Spider Silk
 .target High Sorcerer Andromath
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic ADV AoE Alliance Mage
@@ -2295,12 +2295,12 @@ step
 >>|cRXP_BUY_Buy four|r |T134419:0|t[Runes of Teleportation] |cRXP_BUY_from her|r
 .collect 17031,4 
 .target Ginny Longberry
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic ADV AoE Alliance Mage
@@ -3145,12 +3145,12 @@ step
 .accept 525 >>Accept Further Mysteries
 .accept 707 >>Accept Ironband Wants You!
 .target Prospector Stormpike
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic ADV AoE Alliance Mage
 #classic
@@ -3485,12 +3485,12 @@ step
 >>Talk to |cRXP_FRIENDLY_Baldruc|r
 .fp Theramore >> Get the Theramore Flight Path
 .target Baldruc
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic ADV AoE Alliance Mage
 #classic
@@ -4208,12 +4208,12 @@ step << Gnome
 .skill riding,75 >> Train |T136103:0|t[Apprentice Riding] from him
 .target Binjy Featherwhistle
 .zoneskip Dun Morogh,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic ADV AoE Alliance Mage
 #classic
@@ -4772,12 +4772,12 @@ step
 .target Gryth Thurden
 step
 .zone Loch Modan >> Travel to Loch Modan
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic ADV AoE Alliance Mage
 #classic
@@ -5356,12 +5356,12 @@ step
 >>|cRXP_BUY_Buy eight|r |T134419:0|t[Runes of Teleportation] |cRXP_BUY_from her|r
 .collect 17031,8 
 .target Ginny Longberry
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic ADV AoE Alliance Mage
 #classic
@@ -6012,12 +6012,12 @@ step
 >>Talk to |cRXP_FRIENDLY_Haughty|r
 .turnin 8365 >>Turn in Pirate Hats Ahoy!
 .target Haughty Modiste
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic ADV AoE Alliance Mage
 #classic
@@ -7000,12 +7000,12 @@ step
 step
 .zone Tanaris >> Travel to Tanaris
 .xp >54,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic ADV AoE Alliance Mage
@@ -7856,12 +7856,12 @@ step
 .turnin 82 >> Turn in Noxious Lair Investigation
 .goto Tanaris,50.88,26.96
 .target +Alchemist Pestlezugg
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic ADV AoE Alliance Mage
@@ -9619,12 +9619,12 @@ step
 >>Be sure to post your time in Discord to see how your time compares to others!
 >>Special thanks to |cRXP_FRIENDLY_Burning|r for a lot of help with the revised 1-22 route!
 .link https://discord.gg/restedxp >> CLICK HERE for a link to the Discord
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate <1.59
 #version 23
 #group Classic Alliance 20-30
@@ -10264,12 +10264,12 @@ step
 .goto Darkshore,32.44,43.71
 >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_and|r |T133971:0|t[Cooking] |cRXP_WARN_while waiting for the Menethil Harbor boat|r
 .zone Wetlands >> Take the boat to Menethil Harbor
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate <1.59
 #version 23
 #group Classic Alliance 20-30
@@ -11513,12 +11513,12 @@ step
 .goto Darkshore,32.44,43.71
 >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_and|r |T133971:0|t[Cooking] |cRXP_WARN_while waiting for the Menethil Harbor boat|r
 .zone Wetlands >> Take the boat to Menethil Harbor
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate <1.59
 #version 23
 #group Classic Alliance 20-30
@@ -12077,12 +12077,12 @@ step
 step
 .goto Ironforge,76.61,51.28,10,0
 .zone Stormwind City >> Take the tram to Stormwind
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #xprate <1.59
 #version 23
 #group Classic Alliance 20-30
@@ -12513,12 +12513,12 @@ step
 step
 .goto Ironforge,76.61,51.28,10,0
 .zone Stormwind City >> Take the tram to Stormwind
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 20-30
 #classic
@@ -15028,12 +15028,12 @@ step
 .fly Stormwind >> Fly to Stormwind
 .target Ariena Stormfeather
 .zoneskip Stormwind City
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 20-30
 #classic
@@ -16054,12 +16054,12 @@ step << Hunter
 .fly Ironforge >>Fly to Ironforge
 .target Shellei Brondir
 .zoneskip Ironforge
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 20-30
 << Alliance !Hunter
@@ -16576,12 +16576,12 @@ step << !Mage
 .hs >> Hearth to Menethil Harbor
 >>|cRXP_BUY_Buy food/water if needed|r << !Warrior !Rogue
 >>|cRXP_BUY_Buy food if needed|r << Warrior/Rogue
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -18263,12 +18263,12 @@ step
 .fly Wetlands>> Fly to Wetlands
 .target Gryth Thurden
 .zoneskip Wetlands
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -19293,12 +19293,12 @@ step
 .turnin 292 >>Turn in The Eye of Paleth
 .accept 293 >>Accept Cleansing the Eye
 .target Glorin Steelbrow
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -19907,12 +19907,12 @@ step
 .goto The Barrens,63.677,38.618
 >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_while waiting|r
 .zone Stranglethorn Vale >> Take the boat to Booty Bay
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -20819,12 +20819,12 @@ step
 .goto Ironforge,39.09,56.19
 .turnin 700 >>Turn in A King's Tribute
 .target King Magni Bronzebeard
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -21601,12 +21601,12 @@ step
 step
 .goto The Barrens,63.74,38.66
 .zone Stranglethorn Vale >> Take the Boat to Booty Bay
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -22314,12 +22314,12 @@ step
 step
 .goto The Barrens,63.74,38.66
 .zone Stranglethorn Vale >> Take the Boat to Booty Bay
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -23046,12 +23046,12 @@ step << Mage
 .trainer >> Train your class spells
 .target Elsharin
 .target Jennea Cannon
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -23647,12 +23647,12 @@ step
 .fly Arathi >> Fly to Arathi Highlands
 .target Gryth Thurden
 .zoneskip Ironforge,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 30-40
 #classic
@@ -25183,12 +25183,12 @@ step << !Warlock !Paladin
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gryth Thurden|r
 .fly Wetlands >> Fly to Wetlands
 .target Gryth Thurden
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -25760,12 +25760,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Shellei|r
 .fly Ironforge >> Fly to Ironforge
 .target Shellei Brondir
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #version 23
@@ -26234,12 +26234,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Captain Garran Vimes|r
 .turnin 1287 >> Turn in The Deserters
 .target Captain Garran Vimes
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -26565,12 +26565,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Librarian Mae Paledust|r
 .turnin 1050 >> Turn in Mythology of the Titans
 .target Librarian Mae Paledust
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -27272,12 +27272,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Thorgrum Borrelson|r
 .fly Ironforge >> Fly to Ironforge
 .target Thorgrum Borrelson
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -28258,12 +28258,12 @@ step
 step
 .goto Stranglethorn Vale,25.8,73.1
 .zone The Barrens >> Take the Boat to Ratchet
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -28812,12 +28812,12 @@ step
 .dungeon ZF
 #optional
 .abandon 2770 >> Abandon Gahz'rilla
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -29307,12 +29307,12 @@ step
 >>|T133707:0|t[Roc Gizzard] (If you have any) 
 .target Fuzruckle
 .target Zikkel
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -30385,12 +30385,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Thyssiana|r
 .fly Tanaris>> Fly to Tanaris
 .target Thyssiana
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -30775,12 +30775,12 @@ step
 #label HinterlandsEnd
 .hs >> Hearth to Tanaris
 .cooldown item,6948,>0,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 40-50
 #classic
@@ -31731,12 +31731,12 @@ step
 step
 .goto The Barrens,63.74,38.66
 .zone Stranglethorn Vale >> Take the Boat to Booty Bay
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -32091,12 +32091,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gryth Thurden|r
 .fly Thorium Point>> Fly to Searing Gorge
 .target Gryth Thurden
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -32633,12 +32633,12 @@ step
 .turnin 7794 >> Turn in A Donation of Mageweave
 .turnin 7795 >> Turn in A Donation of Runecloth
 .target Clavicus Knavingham
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -32923,12 +32923,12 @@ step << Mage
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dink|r
 .trainer >> Train your class spells
 .target Dink
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -33431,12 +33431,12 @@ step << !Mage !Druid
 .fly Wetlands>> Fly to Wetlands
 .zoneskip Western Plaguelands,1
 .target Bibilfaz Featherwhistle
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -34295,12 +34295,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Jarrodenus|r
 .fly Ratchet>> Fly to Ratchet
 .target Jarrodenus
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 << Alliance
@@ -34929,12 +34929,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Fyldren Moonfeather|r
 .fly Ratchet >> Fly to Ratchet
 .target Fyldren Moonfeather
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -35430,12 +35430,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Bragok|r
 .fly Tanaris>> Fly to Tanaris
 .target Bragok
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -36264,12 +36264,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Vesprystus|r
 .fly Felwood >> Fly to Felwood
 .target Vesprystus
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -37266,12 +37266,12 @@ step
 .goto Winterspring,53.30,43.43
 .complete 5245,1
 .goto Winterspring,55.13,42.98
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -37628,12 +37628,12 @@ step << !Mage
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Shellei|r
 .fly Ironforge >> Fly to Ironforge
 .target Shellei Brondir
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -38693,12 +38693,12 @@ step
 .target Royal Historian Archesonus
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Royal Historian Archesonus|r
 .turnin 3701 >> Turn in The Smoldering Ruins of Thaurissan
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -39907,12 +39907,12 @@ step << !Mage
 step << !Mage
 .goto Ironforge,78.00,52.00,5,0
 .zone Stormwind City >> Enter the Deeprun Tram. Take the tram to Stormwind
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -41241,12 +41241,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Tran'rek|r
 .turnin 4504 >> Turn in Super Sticky
 .target Tran'rek
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance 50-60
 #classic
@@ -42115,12 +42115,12 @@ step
 step
 +|cRXP_WARN_Congratulations on finishing the RestedXP 1-60 Speedrun Guide! Thank you for using RestedXP.|r
 .link https://discord.gg/restedxp >> If you encountered any issues while playing through, report them here!
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic Alliance Mage
@@ -42490,12 +42490,12 @@ step
 step
 .goto Ironforge,55.51,47.75
 .fly Menethil >> Fly to Menethil
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic Alliance Mage
@@ -42917,12 +42917,12 @@ step
 step
 .goto Stormwind City,66.28,62.14
 .fly Redridge >> Fly to Redridge
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic Alliance Mage
@@ -43525,12 +43525,12 @@ step
 step
 .goto Ironforge,55.50,47.74
 .fly Menethil >> Fly to Menethil
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Alliance Mage
 #group Classic Alliance Mage
@@ -43970,12 +43970,12 @@ step
 step
 .goto Ironforge,55.50,47.74
 .fly Arathi >> Fly to Arathi
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Alliance Mage
 #classic
@@ -45100,12 +45100,12 @@ step
 >>DO NOT DIE. Look at the video guide if needed. If you die, you'll need to do the Darkshore jumps or travel to Winterspring again
 step
 +Congratulations on level 60!
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #xprate <1.99
 #group Classic Horde 22-30
@@ -46990,12 +46990,12 @@ step
 step
 #optional
 #label Hillsbradskip1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #group Classic Horde 22-30
 #version 23
 #xprate >1.99
@@ -47899,12 +47899,12 @@ step
 .target Bragok
 .subzoneskip 378
 .dungeon WC
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #classic
 << Horde
 #xprate >1.99
@@ -49126,12 +49126,12 @@ step
 .goto Ashenvale,73.52,63.50,30 >>Travel to Splintertree Post
 >>|cRXP_WARN_You may encounter a few level 29-30 mobs, avoid them if possible|r
 .subzoneskip 431
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #xprate <1.99
 #group Classic Horde 22-30
@@ -50726,12 +50726,12 @@ step << !Hunter
 #label stonetalon25
 .goto Ashenvale,68.66,85.86
 .zone Ashenvale >> Travel to Ashenvale
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 22-30
 #xprate <1.99
@@ -51857,12 +51857,12 @@ step
 .target Bashana Runetotem
 .isQuestComplete 6561
 .dungeon BFD
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 22-30
 #classic
@@ -54302,12 +54302,12 @@ step
 .vendor >>|cRXP_BUY_Sell your junk, then restock on food and water if necessary|r << !Rogue !Warrior
 .vendor >>|cRXP_BUY_Sell your junk, then restock on food if necessary|r << Rogue/Warrior
 .target Innkeeper Abeqwa
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #xprate <1.99
@@ -55738,12 +55738,12 @@ step << Druid
 .fly Freewind Post >>Fly to Freewind Post
 .target Tal
 .zoneskip Thunder Bluff,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #classic
@@ -56373,12 +56373,12 @@ step
 .target Auld Stonespire
 .isQuestComplete 1102
 .dungeon RFK
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #classic
@@ -57452,12 +57452,12 @@ step << Warrior
 .train 8820 >> Train your class spells
 .target Ker Ragetotem
 .xp <38,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #classic
@@ -59028,12 +59028,12 @@ step << Priest
 .train 6078 >> Train your class spells
 .target Ur'kyo
 .xp <38,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #classic
@@ -60198,12 +60198,12 @@ step
 .target Master Apothecary Faranell
 .isQuestComplete 1113
 .dungeon SM
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #xprate <1.99
@@ -61381,12 +61381,12 @@ step
 .turnin 668 >> Turn in Sunken Treasure
 .accept 669 >> Accept Sunken Treasure
 .target Shakes O'Breen
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 30-40
 #xprate <1.99
@@ -62094,12 +62094,12 @@ step << !Mage
 .vendor >>|cRXP_BUY_Sell your junk, then restock on food and water if necessary|r << !Rogue !Warrior
 .vendor >>|cRXP_BUY_Sell your junk, then restock on food if necessary|r << Rogue/Warrior
 .target Barkeep Morag
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #classic
@@ -62800,12 +62800,12 @@ step << Priest
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Hemet Nesingwary|r
 .turnin 79731 >> Turn in The Troll Scroll
 .target Hemet Nesingwary
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #classic
@@ -63666,12 +63666,12 @@ step
 step
 #optional
 .abandon 1424 >> Abandon Pool of Tears
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #xprate <1.5
 #group Classic Horde 40-50
@@ -63968,12 +63968,12 @@ step
 step
 #optional
 .abandon 1380,6132
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #classic
@@ -65145,12 +65145,12 @@ step
 #optional
 .abandon 2202,709
 .dungeon ULDA
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #classic
@@ -66625,12 +66625,12 @@ step
 .goto Durotar,50.8,13.8,40 >>Go up the Zeppelin Tower
 .zone Stranglethorn Vale >>Take the Zeppelin to Grom'Gol Base Camp
 .zoneskip Stranglethorn Vale
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #classic
@@ -67327,12 +67327,12 @@ step
 .fly Stonard>> Fly to Stonard
 .target Thysta
 .zoneskip Swamp of Sorrows
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #version 23
@@ -67808,12 +67808,12 @@ step
 .fly Tanaris >>Fly to Tanaris
 .target Shyn
 .zoneskip Tanaris
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 40-50
 #classic
@@ -69509,12 +69509,12 @@ step
 step
 #optional
 #label TanarisEnd
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #classic
 << Horde
@@ -71463,12 +71463,12 @@ step
 .abandon 7044 >> Abandon Legends of Maraudon
 .isOnQuest 7044
 .dungeon MARA
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #classic
 << Horde
@@ -72475,12 +72475,12 @@ step
 #xprate >1.49
 #optional
 .abandon 580 >>Abandon Whiskey Slim's Lost Grog
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #xprate <1.5
 #group Classic Horde 50-60
@@ -73125,12 +73125,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Rartar|r inside the inn
 .vendor >> |cRXP_BUY_Buy|r |T134833:0|t[Superior Healing Potions] |cRXP_BUY_from him if they're up|r
 .target Rartar
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #xprate <2.0
 #group Classic Horde 50-60
@@ -74302,12 +74302,12 @@ step
 #optional
 .abandon 3452 >> Abandon The Flame's Casing
 .isOnQuest 3452
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -75260,12 +75260,12 @@ step
 step
 .goto Ashenvale,55.78,28.12
 .zone Felwood >>Travel to Felwood
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -75960,12 +75960,12 @@ step
 .target Innkeeper Byula
 .bindlocation 378
 .zoneskip Tanaris << Mage
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -76964,12 +76964,12 @@ step
 .fly Ratchet >>Fly to Ratchet
 .target Tal
 .zoneskip Thunder Bluff,1
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -78791,12 +78791,12 @@ step << !Mage
 .goto Durotar,50.8,13.8,40 >>Go up the Zeppelin Tower
 .zone Tirisfal Glades >>Take the Zeppelin to Tirisfal Glades
 .zoneskip Tirisfal Glades
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -80875,12 +80875,12 @@ step
 .target Thrall
 .isQuestTurnedIn 4003
 .dungeon BRD
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -82430,12 +82430,12 @@ step
 .turnin 4507 >>Turn in Pawn Captures Queen
 .accept 4509 >>Accept Calm Before the Storm
 .target Alchemist Pestlezugg
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde 50-60
 #classic
@@ -82638,12 +82638,12 @@ step
 .turnin 7835 >>Turn in A Donation of Mageweave
 .turnin 7836 >>Turn in A Donation of Runecloth
 .target Vehena
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Horde Mage
 #group Classic Horde Mage AoE
@@ -83140,12 +83140,12 @@ step
 step
 .goto Hillsbrad Foothills,88.20,48.09,40,0
 .zone Arathi Highlands >>Run to Arathi Highlands
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #defaultfor Horde Mage
 #group Classic Horde Mage AoE
@@ -83449,12 +83449,12 @@ step
 step
 .goto Orgrimmar,45.11,63.91
 .fly Camp T >> Fly to Camp Taurajo
-  ]=],
+  ]],
   "Classic Speedrun"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #version 23
 #group Classic Horde Mage AoE
 #classic
@@ -84911,6 +84911,6 @@ step
 .turnin 7823 >> Turn in A Donation of Runecloth
 step
 +Congratulations on level 60!
-  ]=],
+  ]],
   "Classic Speedrun"
 )

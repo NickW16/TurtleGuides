@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -409,12 +409,12 @@ step
 step
     .goto Dun Morogh,34.32,70.95,15,0
     .goto Dun Morogh,35.65,65.79,15 >> Travel through Coldridge Pass
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -1677,12 +1677,12 @@ step << Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Thurman Mullby|r
     .vendor >> |cRXP_BUY_Buy a|r |T135425:0|t[Keen Throwing Knife]|cRXP_BUY_. Equip it when you're level 11|r
     .target Thurman Mullby
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -2318,12 +2318,12 @@ step << Dwarf Paladin
     .goto StormwindClassic,64.0,8.10
     .zone Ironforge >> Enter the Deeprun Tram. Take the Tram to Ironforge
     --.link https://www.youtube.com/watch?v=M_tXROi9nMQ >> |cRXP_WARN_Do a logout skip inside the Tram. Click here for video reference|r
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Alliance
@@ -2812,6 +2812,6 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r
     .fly Westfall >> Fly to Westfall
     .target Dungar Longdrink
-  ]=],
+  ]],
   "Classic Survival"
 )

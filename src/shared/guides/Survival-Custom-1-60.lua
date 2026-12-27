@@ -7,7 +7,7 @@
 local TG = _G.TurtleGuides
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -546,12 +546,12 @@ step
 .goto Darkshore,32.44,43.71
 >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_and|r |T133971:0|t[Cooking] |cRXP_WARN_while waiting for the Menethil Harbor boat|r
 .zone Wetlands >> Take the boat to Menethil Harbor
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -796,12 +796,12 @@ step
 step
 .goto Ironforge,76.61,51.28,10,0
 .zone Stormwind City >> Take the tram to Stormwind
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -2433,12 +2433,12 @@ step
 .abandon 91 >> Abandon Solomon's Law
 step
 .abandon 128 >> Abandon Blackrock Bounty
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -2918,12 +2918,12 @@ step
 .target Karl Boran
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Karl Boran|r
 .turnin 286 >> Turn in Return the Statuette
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -3926,12 +3926,12 @@ step << !Mage
 .hs >> Hearth to Menethil Harbor
 >>|cRXP_BUY_Buy food/water if needed|r << !Warrior !Rogue
 >>|cRXP_BUY_Buy food if needed|r << Warrior/Rogue
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -4446,12 +4446,12 @@ step
 .fly Ironforge >>Fly to Ironforge
 .target Shellei Brondir
 .zoneskip Ironforge
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -6035,12 +6035,12 @@ step
 .fly Southshore>> Fly to Southshore
 .target Gryth Thurden
 .target Shellei Brondir
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -6334,12 +6334,12 @@ step
 .turnin 1250 >> Turn in The Missing Diplomat
 .accept 1264 >> Accept The Missing Diplomat
 .target Mikhail
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -6866,12 +6866,12 @@ step
 .goto The Barrens,63.677,38.618
 >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_while waiting|r
 .zone Stranglethorn Vale >> Take the boat to Booty Bay
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -7474,12 +7474,12 @@ step
 .target Auctioneer Redmuse
 .target Auctioneer Buckler
 .skill leatherworking,150,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -7826,12 +7826,12 @@ step
 .goto Ironforge,39.09,56.19
 .turnin 700 >>Turn in A King's Tribute
 .target King Magni Bronzebeard
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -8582,12 +8582,12 @@ step << !Warlock
 >>|cRXP_WARN_Skip this step if you can't find any|r
 .collect 5996,1 
 .target Auctioneer O'reely
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -9027,12 +9027,12 @@ step << Mage
 .trainer >> Train your class spells
 .target Elsharin
 .target Jennea Cannon
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -9572,12 +9572,12 @@ step
 .goto Ironforge,55.501,47.742
 .fly Wetlands >> Fly to Wetlands
 .target Gryth Thurden
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -9853,12 +9853,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Captain Garran Vimes|r
 .turnin 1287 >> Turn in The Deserters
 .target Captain Garran Vimes
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -10638,12 +10638,12 @@ step
 .fly Arathi>> Fly to Arathi
 .target Gryth Thurden
 .zoneskip Ironforge,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -11648,12 +11648,12 @@ step
 step
 .group
 .abandon 652 >> Abandon Breaking the Keystone
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -12058,12 +12058,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Thorgrum Borrelson|r
 .fly Ironforge >> Fly to Ironforge
 .target Thorgrum Borrelson
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -12903,12 +12903,12 @@ step
 .fly Duskwood >> Fly to Duskwood
 .target Thor
 .zoneskip Duskwood
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -13171,12 +13171,12 @@ step
 .goto Stranglethorn Vale,25.8,73.1
 .zone The Barrens >> Take the Boat to Ratchet
 .zoneskip Stranglethorn Vale,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -13433,12 +13433,12 @@ step
 .turnin 1707 >> Turn in Water Pouch Bounty
 .goto Tanaris,52.486,28.445
 .target +Spigot Operator Luglunket
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -14078,12 +14078,12 @@ step << !Mage
 .goto Wetlands,9.490,59.694
 .fly Arathi>> Fly to Arathi Highlands
 .target Shellei Brondir
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -15170,12 +15170,12 @@ step
 .fly Tanaris >> Fly to Tanaris
 .target Thyssiana
 .zoneskip Feralas,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -15688,12 +15688,12 @@ step
 .goto The Barrens,63.677,38.618
 .zone Stranglethorn Vale >> Take the boat to Booty Bay
 >>|cRXP_WARN_Level your|r |T135966:0|t[First Aid] |cRXP_WARN_while waiting|r
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -16622,12 +16622,12 @@ step
 .fly Searing Gorge >> Fly to Searing Gorge
 .target Gryth Thurden
 .zoneskip Searing Gorge
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -17204,12 +17204,12 @@ step
 .goto Dustwallow Marsh,67.476,51.300
 .fly Tanaris >> Fly to Tanaris
 .target Baldruc
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -18240,12 +18240,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r
 .fly Blasted Lands>> Fly to Blasted Lands
 .target Dungar Longdrink
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -18523,12 +18523,12 @@ step
 .fly Searing Gorge >> Fly to Searing Gorge
 .target Borgun Stoutarm
 .zoneskip Searing Gorge
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -19276,12 +19276,12 @@ step
 .fly Azshara >> Fly to Azshara
 .zoneskip Teldrassil,1
 .target Vesprystus
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -19810,12 +19810,12 @@ step
 .fly Feathermoon >> Fly to Feathermoon Stronghold
 .target Baldruc
 .zoneskip Dustwallow Marsh,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -20457,12 +20457,12 @@ step
 .fly Tanaris >> Fly to Tanaris
 .target Bragok
 .zoneskip The Barrens,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -21295,12 +21295,12 @@ step
 .fly Felwood >> Fly to Felwood
 .target Vesprystus
 .zoneskip Teldrassil,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -21983,12 +21983,12 @@ step << !Mage
 .target Shellei Brondir
 step << Mage
 .zone Ironforge >> Teleport to Ironforge
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -22546,12 +22546,12 @@ step
 .fly Southshore >> Fly to Southshore
 .zoneskip Ironforge,1
 .target Gryth Thurden
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -24138,12 +24138,12 @@ step << !Druid !Mage
 #label TravelRatchet
 .goto Stranglethorn Vale,25.8,73.1
 .zone The Barrens >> Take the Boat to Ratchet
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -24891,12 +24891,12 @@ step
 .fly Tanaris >> Fly to Tanaris
 .target Mishellena
 .zoneskip Felwood,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -25585,12 +25585,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Noggle Ficklespragg|r upstairs
 .turnin 8282 >> Turn in Noggle's Lost Satchel
 .target Noggle Ficklespragg
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #version 23
 #group Classic Survival Alliance
@@ -26403,12 +26403,12 @@ step
 .target Arch Druid Fandral Staghelm
 step
 +Congratulations on finishing the RestedXP 1-60 Hardcore Survival Guide! Thank you for using RestedXP.
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -27466,12 +27466,12 @@ step
 .hs >> Hearth to Thunder Bluff
 .use 6948
 .zoneskip Thunder Bluff
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde-
@@ -29031,12 +29031,12 @@ step << Priest
 .train 8104 >> Train your class spells
 .target Ur'kyo
 .xp <28,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -29822,12 +29822,12 @@ step
 .target Bashana Runetotem
 .isQuestComplete 6561
 .dungeon BFD
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -31722,12 +31722,12 @@ step
 .target Nogg
 .dungeon GNOMER
 .isQuestComplete 2841
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -33060,12 +33060,12 @@ step
 #optional
 .abandon 517 >> Elixir of Agony
 .isOnQuest 517
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -33572,12 +33572,12 @@ step
 .fly Sun Rock >> Fly to Stonetalon Mountains
 .target Tal
 .zoneskip Stonetalon Mountains
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -34475,12 +34475,12 @@ step
 .goto Durotar,50.8,13.8,40 >>Go up the Zeppelin Tower
 .zone Stranglethorn Vale >>Take the Zeppelin to Stranglethorn Vale
 .zoneskip Stranglethorn Vale
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -35284,12 +35284,12 @@ step << Priest
 .train 8106 >> Train your class spells
 .target Ur'kyo
 .xp <40,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -36250,12 +36250,12 @@ step
 .target Andrew Brownell
 .isQuestComplete 3341
 .dungeon RFD
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -37470,12 +37470,12 @@ step
 .turnin 668 >> Turn in Sunken Treasure
 .accept 669 >> Accept Sunken Treasure
 .target Shakes O'Breen
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -37992,12 +37992,12 @@ step
 .vendor >>|cRXP_BUY_Sell your junk, then restock on food and water if necessary|r << !Rogue !Warrior
 .vendor >>|cRXP_BUY_Sell your junk, then restock on food if necessary|r << Rogue/Warrior
 .target Barkeep Morag
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -39299,12 +39299,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Bragok|r
 .fly Camp Taurajo >> Fly to Camp Taurajo
 .target Bragok
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -39689,12 +39689,12 @@ step
 #optional
 .abandon 6132 >> Abandon Get Me Out of Here!
 .isOnQuest 6132
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -40560,12 +40560,12 @@ step
 .abandon 709 >> Abandon Solution to Doom
 .isOnQuest 709
 .dungeon ULDA
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -41441,12 +41441,12 @@ step
 .goto Durotar,50.8,13.8,40 >>Go up the Zeppelin Tower
 .zone Stranglethorn Vale >>Take the Zeppelin to Grom'Gol Base Camp
 .zoneskip Stranglethorn Vale
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -42176,12 +42176,12 @@ step
 .fly Stonard>> Fly to Stonard
 .target Thysta
 .zoneskip Swamp of Sorrows
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -42537,12 +42537,12 @@ step
 #optional
 .abandon 592 >> Abandon in Saving Yenniku
 .isOnQuest 592
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -43774,12 +43774,12 @@ step
 .abandon 3042 >> Abandon Troll Temper
 .isOnQuest 3042
 .dungeon ZF
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -45148,12 +45148,12 @@ step
 .abandon 7044 >> Abandon Legends of Maraudon
 .isOnQuest 7044
 .dungeon MARA
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -45766,12 +45766,12 @@ step
 #optional
 .abandon 3062 >> Abandon Dark Heart
 .isOnQuest 3062
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -46326,12 +46326,12 @@ step
 #optional
 .abandon 630 >> Abandon Message in a Bottle
 .isOnQuest 630
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -47228,12 +47228,12 @@ step
 #optional
 .abandon 3452 >> Abandon The Flame's Casing
 .isOnQuest 3452
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -48025,12 +48025,12 @@ step
 step
 .goto Ashenvale,55.78,28.12
 .zone Felwood >>Travel to Felwood
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -48662,12 +48662,12 @@ step
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Byula|r
 .home >> Set your Hearthstone to Camp Taurajo
 .target Innkeeper Byula
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -49566,12 +49566,12 @@ step
 .fly Ratchet >>Fly to Ratchet
 .target Tal
 .zoneskip Thunder Bluff,1
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -51006,12 +51006,12 @@ step
 #optional
 .abandon 5165 >> Abandon Dousing the Flames of Protection
 .isOnQuest 5165
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -52921,12 +52921,12 @@ step
 .target Thrall
 .isQuestTurnedIn 4003
 .dungeon BRD
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -54165,12 +54165,12 @@ step
 .target Alchemist Pestlezugg
 .isQuestTurnedIn 4507
 .group
-  ]=],
+  ]],
   "Classic Survival"
 )
 
 TG:RegisterGuideText(
-  [=[
+  [[
 #hardcore
 #classic
 << Horde
@@ -54477,6 +54477,6 @@ step
 .goto Azshara,56.00,29.70,50,0
 .goto Azshara,55.40,29.70,50,0
 .xp 60 >>Grind to level 60
-  ]=],
+  ]],
   "Classic Survival"
 )

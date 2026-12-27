@@ -55,8 +55,8 @@ local function fresh()
     "src/parser/Elements.lua",
     "src/parser/Guide.lua",
     "src/parser/Registry.lua",
-    "src/guides/Goblin-1-10.lua",
-    "src/guides/Registry.lua"
+    "src/shared/guides/Goblin-1-10.lua",
+    "src/shared/guides/Registry.lua"
   )
 end
 

@@ -40,4 +40,4 @@ globals = {
   "TurtleGuidesDB", "pfDB", "pfDatabase", "pfQuest_history",
 }
 
-files["src/guides/*.lua"] = { ignore = { "613" }, max_line_length = false }
+files["src/shared/guides/*.lua"] = { ignore = { "613" }, max_line_length = false }
