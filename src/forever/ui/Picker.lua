@@ -4,7 +4,7 @@ local Text = TG.UI.Text
 local Theme = TG.UI.Theme
 
 local ROW_HEIGHT = 16
-local WINDOW_W = 280
+local WINDOW_W = 340
 local WINDOW_H = 360
 local FOOTER_H = 16
 local SCROLLBAR_W = 8
