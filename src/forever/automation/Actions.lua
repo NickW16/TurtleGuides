@@ -10,10 +10,6 @@ TG._lastAutoTurninQuest = TG._lastAutoTurninQuest or nil
 TG._autoTurninCooldown = 3
 
 local function autoOn()
-  -- quest auto accept/turn-in can trigger protected actions on Forever
-  if TG.isForever then
-    return false
-  end
   return TG.db and TG.db.autoTurnIn
 end
 
@@ -43,12 +39,23 @@ local function hasBagSpace()
   return false
 end
 
+local function safeCall(fn, ...)
+  if type(fn) ~= "function" then
+    return nil
+  end
+  local ok, a, b, c, d = pcall(fn, ...)
+  if ok then
+    return a, b, c, d
+  end
+  return nil
+end
+
 function TG:OnQuestDetail()
   if not autoOn() then
     return
   end
-  if AcceptQuest then
-    AcceptQuest()
+  if type(AcceptQuest) == "function" then
+    pcall(AcceptQuest)
   end
 end
 
@@ -56,8 +63,9 @@ function TG:OnQuestProgress()
   if not autoOn() then
     return
   end
-  if IsQuestCompletable and IsQuestCompletable() then
-    CompleteQuest()
+  local completable = safeCall(IsQuestCompletable)
+  if completable and type(CompleteQuest) == "function" then
+    pcall(CompleteQuest)
   end
 end
 
@@ -65,11 +73,11 @@ function TG:OnQuestComplete()
   if not autoOn() then
     return
   end
-  local choices = GetNumQuestChoices and GetNumQuestChoices() or 0
-  local questTitle = GetTitleText and GetTitleText() or nil
+  local choices = safeCall(GetNumQuestChoices) or 0
+  local questTitle = safeCall(GetTitleText)
   if choices <= 1 then
     if choices == 1 then
-      local link = GetQuestItemLink and GetQuestItemLink("reward", 1)
+      local link = safeCall(GetQuestItemLink, "reward", 1)
       if link and not hasBagSpace() then
         self:Print("Bag full - cannot auto-turnin quest reward. Free up space.")
         return
@@ -79,8 +87,8 @@ function TG:OnQuestComplete()
       self:Print("Auto-turnin on cooldown for: " .. tostring(questTitle))
       return
     end
-    if GetQuestReward then
-      GetQuestReward(choices == 1 and 1 or 1)
+    if type(GetQuestReward) == "function" then
+      pcall(GetQuestReward, choices == 1 and 1 or 1)
       if questTitle then
         recordAutoTurnin(questTitle)
       end
@@ -97,8 +105,42 @@ function TG:OnGossipShow()
   if not autoOn() then
     return
   end
+  -- modern C_GossipInfo path
+  if C_GossipInfo then
+    if type(C_GossipInfo.GetActiveQuests) == "function" and type(C_GossipInfo.SelectActiveQuest) == "function" then
+      local ok, quests = pcall(C_GossipInfo.GetActiveQuests)
+      if ok and type(quests) == "table" then
+        for index, q in ipairs(quests) do
+          local complete = q.isComplete or q.isCompleteQuest or q.complete
+          local title = q.title
+          local qid = q.questID or q.questId
+          if complete and not (title and not canAutoTurnin(title)) then
+            pcall(C_GossipInfo.SelectActiveQuest, qid or index)
+            if title then
+              recordAutoTurnin(title)
+            end
+            return
+          end
+        end
+      end
+    end
+    if
+      type(C_GossipInfo.GetAvailableQuests) == "function" and type(C_GossipInfo.SelectAvailableQuest) == "function"
+    then
+      local ok, quests = pcall(C_GossipInfo.GetAvailableQuests)
+      if ok and type(quests) == "table" then
+        local q = quests[1]
+        if q then
+          local qid = q.questID or q.questId
+          pcall(C_GossipInfo.SelectAvailableQuest, qid or 1)
+          return
+        end
+      end
+    end
+  end
+  -- classic fallback
   local active = {}
-  if GetGossipActiveQuests then
+  if type(GetGossipActiveQuests) == "function" then
     active = { GetGossipActiveQuests() }
   end
   local i, idx = 1, 1
@@ -106,8 +148,8 @@ function TG:OnGossipShow()
     local title = active[i]
     local isComplete = active[i + 3]
     if isComplete then
-      if not (title and not canAutoTurnin(title)) and SelectGossipActiveQuest then
-        SelectGossipActiveQuest(idx)
+      if not (title and not canAutoTurnin(title)) and type(SelectGossipActiveQuest) == "function" then
+        pcall(SelectGossipActiveQuest, idx)
         if title then
           recordAutoTurnin(title)
         end
@@ -118,13 +160,13 @@ function TG:OnGossipShow()
     idx = idx + 1
   end
   local available = {}
-  if GetGossipAvailableQuests then
+  if type(GetGossipAvailableQuests) == "function" then
     available = { GetGossipAvailableQuests() }
   end
   i, idx = 1, 1
   while available[i] do
-    if SelectGossipAvailableQuest then
-      SelectGossipAvailableQuest(idx)
+    if type(SelectGossipAvailableQuest) == "function" then
+      pcall(SelectGossipAvailableQuest, idx)
       return
     end
     i = i + 6
@@ -140,9 +182,9 @@ function TG:OnQuestGreeting()
   local numAvailable = GetNumAvailableQuests and GetNumAvailableQuests() or 0
   for i = 1, numActive do
     local title, isComplete = GetActiveTitle(i)
-    if isComplete and SelectActiveQuest then
+    if isComplete and type(SelectActiveQuest) == "function" then
       if not (title and not canAutoTurnin(title)) then
-        SelectActiveQuest(i)
+        pcall(SelectActiveQuest, i)
         if title then
           recordAutoTurnin(title)
         end
@@ -151,8 +193,8 @@ function TG:OnQuestGreeting()
     end
   end
   for i = 1, numAvailable do
-    if SelectAvailableQuest then
-      SelectAvailableQuest(i)
+    if type(SelectAvailableQuest) == "function" then
+      pcall(SelectAvailableQuest, i)
       return
     end
   end
