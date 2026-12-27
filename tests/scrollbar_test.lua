@@ -2,7 +2,12 @@ local env = dofile("tests/env.lua")
 
 local function fresh()
   env.reset()
-  return env.load("src/Core.lua", "src/core/Util.lua", "src/ui/State.lua", "src/ui/Scrollbar.lua")
+  return env.load(
+    "src/classic/Core.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/ui/State.lua",
+    "src/classic/ui/Scrollbar.lua"
+  )
 end
 
 return {

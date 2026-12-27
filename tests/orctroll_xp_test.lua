@@ -57,16 +57,16 @@ local function fresh()
     return "Horde"
   end
   return env.load(
-    "src/Core.lua",
-    "src/core/Util.lua",
-    "src/compat/Text.lua",
-    "src/core/Output.lua",
-    "src/core/State.lua",
-    "src/parser/Applies.lua",
-    "src/parser/Context.lua",
-    "src/parser/Elements.lua",
-    "src/parser/Guide.lua",
-    "src/parser/Registry.lua",
+    "src/classic/Core.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/compat/Text.lua",
+    "src/classic/core/Output.lua",
+    "src/classic/core/State.lua",
+    "src/classic/parser/Applies.lua",
+    "src/classic/parser/Context.lua",
+    "src/classic/parser/Elements.lua",
+    "src/classic/parser/Guide.lua",
+    "src/classic/parser/Registry.lua",
     "src/shared/guides/OrcTroll-1-10.lua",
     "src/shared/guides/Registry.lua"
   )

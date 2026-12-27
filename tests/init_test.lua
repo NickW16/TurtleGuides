@@ -4,12 +4,12 @@ return {
   test_on_initialize_runs_modules_in_order = function()
     env.reset()
     local TG = env.load(
-      "src/Core.lua",
-      "src/core/Util.lua",
-      "src/core/Output.lua",
-      "src/core/State.lua",
-      "src/core/Events.lua",
-      "src/core/Init.lua"
+      "src/classic/Core.lua",
+      "src/classic/core/Util.lua",
+      "src/classic/core/Output.lua",
+      "src/classic/core/State.lua",
+      "src/classic/core/Events.lua",
+      "src/classic/core/Init.lua"
     )
     local calls = {}
     TG.InitCompat = function()
@@ -43,12 +43,12 @@ return {
   test_saved_guide_loads_after_entering_world = function()
     env.reset()
     local TG = env.load(
-      "src/Core.lua",
-      "src/core/Util.lua",
-      "src/core/Output.lua",
-      "src/core/State.lua",
-      "src/core/Events.lua",
-      "src/core/Init.lua"
+      "src/classic/Core.lua",
+      "src/classic/core/Util.lua",
+      "src/classic/core/Output.lua",
+      "src/classic/core/State.lua",
+      "src/classic/core/Events.lua",
+      "src/classic/core/Init.lua"
     )
     local now = 10
     _G.GetTime = function()
@@ -76,7 +76,7 @@ return {
 
   test_player_login_event_registered = function()
     env.reset()
-    env.load("src/Core.lua", "src/core/Events.lua", "src/core/Init.lua")
+    env.load("src/classic/Core.lua", "src/classic/core/Events.lua", "src/classic/core/Init.lua")
     env.eq(env.registered[1], "PLAYER_LOGIN")
   end,
 }

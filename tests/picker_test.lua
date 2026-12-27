@@ -3,30 +3,30 @@ local env = dofile("tests/env.lua")
 local function fresh()
   env.reset()
   return env.load(
-    "src/Core.lua",
-    "src/core/Util.lua",
-    "src/ui/State.lua",
-    "src/ui/Icons.lua",
-    "src/ui/Text.lua",
-    "src/ui/Scrollbar.lua",
-    "src/ui/Windows.lua",
-    "src/ui/Picker.lua"
+    "src/classic/Core.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/ui/State.lua",
+    "src/classic/ui/Icons.lua",
+    "src/classic/ui/Text.lua",
+    "src/classic/ui/Scrollbar.lua",
+    "src/classic/ui/Windows.lua",
+    "src/classic/ui/Picker.lua"
   )
 end
 
 local function freshWithStepRendering()
   env.reset()
   local TG = env.load(
-    "src/Core.lua",
-    "src/compat/Runtime.lua",
-    "src/core/Util.lua",
-    "src/compat/Text.lua",
-    "src/ui/State.lua",
-    "src/ui/Icons.lua",
-    "src/ui/Text.lua",
-    "src/ui/Scrollbar.lua",
-    "src/ui/Windows.lua",
-    "src/ui/Picker.lua"
+    "src/classic/Core.lua",
+    "src/classic/compat/Runtime.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/compat/Text.lua",
+    "src/classic/ui/State.lua",
+    "src/classic/ui/Icons.lua",
+    "src/classic/ui/Text.lua",
+    "src/classic/ui/Scrollbar.lua",
+    "src/classic/ui/Windows.lua",
+    "src/classic/ui/Picker.lua"
   )
   TG.db = {}
   TG.IsElementTrackable = function()

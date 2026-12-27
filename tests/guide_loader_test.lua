@@ -16,17 +16,17 @@ step
 local function fresh()
   env.reset()
   return env.load(
-    "src/Core.lua",
-    "src/core/Util.lua",
-    "src/compat/Text.lua",
-    "src/core/Output.lua",
-    "src/core/Events.lua",
-    "src/core/State.lua",
-    "src/parser/Applies.lua",
-    "src/parser/Context.lua",
-    "src/parser/Elements.lua",
-    "src/parser/Guide.lua",
-    "src/parser/Registry.lua",
+    "src/classic/Core.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/compat/Text.lua",
+    "src/classic/core/Output.lua",
+    "src/classic/core/Events.lua",
+    "src/classic/core/State.lua",
+    "src/classic/parser/Applies.lua",
+    "src/classic/parser/Context.lua",
+    "src/classic/parser/Elements.lua",
+    "src/classic/parser/Guide.lua",
+    "src/classic/parser/Registry.lua",
     "src/shared/guides/Registry.lua",
     "src/shared/guides/Loader.lua"
   )
@@ -120,7 +120,7 @@ step
     local TG = fresh()
     TG:RegisterGuideText(guideText, "test.lua")
     TG:BuildGuideMetaIndex()
-    env.load("src/engine/State.lua", "src/engine/Navigation.lua")
+    env.load("src/classic/engine/State.lua", "src/classic/engine/Navigation.lua")
     env.eq(TG:SetGuide("Turtle Test Guides||1-12 Test Zone", 1, true), true)
     env.eq(table.getn(TG.currentGuide.steps), 2)
     env.eq(TG.currentGuide._fullyParsed, true)

@@ -37,7 +37,7 @@ local function setup(step)
   }
   TG.currentGuide = { steps = { step or { elements = {} } } }
   TG.currentStepIndex = 1
-  env.load("src/engine/TargetMarker.lua")
+  env.load("src/classic/engine/TargetMarker.lua")
   return TG
 end
 

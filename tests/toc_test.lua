@@ -22,10 +22,6 @@ local function findFiles(pattern)
   return files
 end
 
-local function isForeverVariant(path)
-  return path == "src/compat/Forever.lua" or path:match("%.Forever%.lua$") ~= nil
-end
-
 local function inClassicTree(path)
   return path:match("^src/classic/") ~= nil
 end
@@ -46,34 +42,19 @@ return {
   test_classic_toc_lists_expected_sources = function()
     local listed = listedFiles("TurtleGuides.toc")
     local files = findFiles('find src -name "*.lua" -print | sort')
-
     for _, path in ipairs(files) do
-      if inForeverTree(path) or isForeverVariant(path) then
+      if inForeverTree(path) then
         if listed[path] then
           error(path .. " must not be listed in TurtleGuides.toc", 2)
         end
-      elseif inSharedGuides(path) then
+      elseif inSharedGuides(path) or inClassicTree(path) then
         if not listed[path] then
           error(path .. " is missing from TurtleGuides.toc", 2)
-        end
-      elseif inClassicTree(path) then
-        if not listed[path] then
-          error(path .. " is missing from TurtleGuides.toc", 2)
-        end
-      elseif isOldMixedPath(path) then
-        -- legacy mixed layout allowed until Phase 3/4 completes
-        if not listed[path] and not isForeverVariant(path) then
-          -- old mixed files should still be listed by classic toc
-          local hasClassicTree = #findFiles('find src/classic -name "*.lua" -print 2>/dev/null | sort') > 0
-          if not hasClassicTree then
-            error(path .. " is missing from TurtleGuides.toc", 2)
-          end
         end
       end
     end
-
     for path in pairs(listed) do
-      if inForeverTree(path) or isForeverVariant(path) then
+      if inForeverTree(path) then
         error(path .. " must not be listed in TurtleGuides.toc", 2)
       end
     end
@@ -81,25 +62,30 @@ return {
 
   test_forever_toc_lists_expected_sources = function()
     local listed = listedFiles("TurtleGuides-Forever.toc")
-    local foreverFiles = findFiles('find src/forever -name "*.lua" -print | sort')
-    local sharedGuides = findFiles('find src/shared/guides -name "*.lua" -print | sort')
-
-    for _, path in ipairs(foreverFiles) do
-      if not listed[path] then
-        error(path .. " is missing from TurtleGuides-Forever.toc", 2)
-      end
-    end
-    for _, path in ipairs(sharedGuides) do
-      if not listed[path] then
-        error(path .. " is missing from TurtleGuides-Forever.toc", 2)
+    local files = findFiles('find src -name "*.lua" -print | sort')
+    for _, path in ipairs(files) do
+      if inClassicTree(path) then
+        if listed[path] then
+          error(path .. " must not be listed in TurtleGuides-Forever.toc", 2)
+        end
+      elseif inSharedGuides(path) or inForeverTree(path) then
+        if not listed[path] then
+          error(path .. " is missing from TurtleGuides-Forever.toc", 2)
+        end
       end
     end
     for path in pairs(listed) do
       if inClassicTree(path) then
         error(path .. " must not be listed in TurtleGuides-Forever.toc", 2)
       end
+    end
+  end,
+
+  test_no_old_mixed_source_paths = function()
+    local files = findFiles('find src -name "*.lua" -print | sort')
+    for _, path in ipairs(files) do
       if isOldMixedPath(path) then
-        error(path .. " old mixed path must not be listed in TurtleGuides-Forever.toc", 2)
+        error(path .. " is outside src/classic, src/forever, or src/shared/guides", 2)
       end
     end
   end,

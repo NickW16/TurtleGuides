@@ -2,7 +2,7 @@ local env = dofile("tests/env.lua")
 
 local function fresh()
   env.reset()
-  return env.load("src/Core.lua", "src/compat/Text.lua", "src/compat/QuestLog.lua")
+  return env.load("src/classic/Core.lua", "src/classic/compat/Text.lua", "src/classic/compat/QuestLog.lua")
 end
 
 local function withQuestLog(TG)

@@ -2,7 +2,12 @@ local env = dofile("tests/env.lua")
 
 local function fresh()
   env.reset()
-  return env.load("src/Core.lua", "src/core/Util.lua", "src/compat/Text.lua", "src/compat/Item.lua")
+  return env.load(
+    "src/classic/Core.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/compat/Text.lua",
+    "src/classic/compat/Item.lua"
+  )
 end
 
 local function withBags()

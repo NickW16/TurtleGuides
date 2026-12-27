@@ -1,6 +1,6 @@
 _G.TurtleGuides = {}
-dofile("src/core/Util.lua")
-dofile("src/parser/Applies.lua")
+dofile("src/classic/core/Util.lua")
+dofile("src/classic/parser/Applies.lua")
 local Applies = _G.TurtleGuides.Parser.Applies
 
 local function ctx(overrides)

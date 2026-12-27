@@ -36,7 +36,12 @@ local function fresh()
       return nil
     end,
   }
-  return env.load("src/Core.lua", "src/core/Util.lua", "src/compat/Text.lua", "src/compat/Item.Forever.lua")
+  return env.load(
+    "src/forever/Core.lua",
+    "src/forever/core/Util.lua",
+    "src/forever/compat/Text.lua",
+    "src/forever/compat/Item.lua"
+  )
 end
 
 return {

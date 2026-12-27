@@ -3,7 +3,7 @@ local env = dofile("tests/env.lua")
 return {
   test_bearing_and_relative = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/compat/Runtime.lua", "src/waypoint/Geometry.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/compat/Runtime.lua", "src/classic/waypoint/Geometry.lua")
     local Geometry = TG.Arrow.Geometry
     local bearing = Geometry.bearing(0, -1)
     env.eq(bearing, 0)
@@ -12,7 +12,7 @@ return {
 
   test_cell_mapping_wraps = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/compat/Runtime.lua", "src/waypoint/Geometry.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/compat/Runtime.lua", "src/classic/waypoint/Geometry.lua")
     local Geometry = TG.Arrow.Geometry
     env.eq(Geometry.cell(0), 0)
     env.eq(Geometry.cell(2 * math.pi), 0)
@@ -23,7 +23,7 @@ return {
 
   test_pointer_cell_maps_clockwise_sheet = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/compat/Runtime.lua", "src/waypoint/Geometry.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/compat/Runtime.lua", "src/classic/waypoint/Geometry.lua")
     local Geometry = TG.Arrow.Geometry
     -- The rebuilt arrow sheet is rotated clockwise from its first frame.
     env.eq(Geometry.pointerCell(0), 0)
@@ -34,7 +34,7 @@ return {
 
   test_dial_cell_maps_clockwise_sheet = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/compat/Runtime.lua", "src/waypoint/Geometry.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/compat/Runtime.lua", "src/classic/waypoint/Geometry.lua")
     local Geometry = TG.Arrow.Geometry
     -- Facing east puts north on the left, which is dial frame 48 on this sheet.
     env.eq(Geometry.dialCell(0), 0)

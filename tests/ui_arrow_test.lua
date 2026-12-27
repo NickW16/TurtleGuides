@@ -3,17 +3,17 @@ local env = dofile("tests/env.lua")
 local function fresh()
   env.reset()
   local TG = env.load(
-    "src/Core.lua",
-    "src/compat/Runtime.lua",
-    "src/compat/ZoneData.lua",
-    "src/compat/Zone.lua",
-    "src/core/Util.lua",
-    "src/core/Output.lua",
-    "src/core/State.lua",
-    "src/core/Events.lua",
-    "src/waypoint/Geometry.lua",
-    "src/waypoint/State.lua",
-    "src/ui/Arrow.lua"
+    "src/classic/Core.lua",
+    "src/classic/compat/Runtime.lua",
+    "src/classic/compat/ZoneData.lua",
+    "src/classic/compat/Zone.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/core/Output.lua",
+    "src/classic/core/State.lua",
+    "src/classic/core/Events.lua",
+    "src/classic/waypoint/Geometry.lua",
+    "src/classic/waypoint/State.lua",
+    "src/classic/ui/Arrow.lua"
   )
   TG.db = { showArrow = true, arrowFrame = {} }
   return TG

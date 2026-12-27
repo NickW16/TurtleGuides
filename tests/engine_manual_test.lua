@@ -3,14 +3,14 @@ local env = dofile("tests/env.lua")
 local function fresh()
   env.reset()
   local TG = env.load(
-    "src/Core.lua",
-    "src/compat/Runtime.lua",
-    "src/core/Util.lua",
-    "src/compat/Text.lua",
-    "src/engine/State.lua",
-    "src/engine/QuestDiff.lua",
-    "src/engine/Quests.lua",
-    "src/engine/Manual.lua"
+    "src/classic/Core.lua",
+    "src/classic/compat/Runtime.lua",
+    "src/classic/core/Util.lua",
+    "src/classic/compat/Text.lua",
+    "src/classic/engine/State.lua",
+    "src/classic/engine/QuestDiff.lua",
+    "src/classic/engine/Quests.lua",
+    "src/classic/engine/Manual.lua"
   )
   TG.CurrentStep = function()
     return TG._testStep
