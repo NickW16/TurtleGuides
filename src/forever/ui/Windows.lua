@@ -19,8 +19,8 @@ local CLASS_ICON_COORDS = {
   WARLOCK = { 0.7421875, 0.98828125, 0.25, 0.5 },
   PALADIN = { 0, 0.25, 0.5, 0.75 },
 }
-local BODY_SIZE = 10
-local MINIMIZED_HEIGHT = 40
+local BODY_SIZE = 11
+local MINIMIZED_HEIGHT = 42
 local AUTO_MINIMIZE_HEIGHT = 52
 local MIN_EXPANDED_HEIGHT = 120
 local MAX_SMALL = 3
@@ -549,11 +549,11 @@ local function applyMinimizeVisual(main, minimized)
 end
 
 local function expandedHeight()
-  local h = tonumber(TG.db and TG.db.frame and TG.db.frame.h) or 230
+  local h = tonumber(TG.db and TG.db.frame and TG.db.frame.h) or 280
   if h < MIN_EXPANDED_HEIGHT then
-    return 230
+    return 280
   end
-  return math.min(h, 240)
+  return math.min(h, 420)
 end
 
 function TG:SetMainWindowMinimized(value)
@@ -570,7 +570,7 @@ function TG:SetMainWindowMinimized(value)
     if not minimized then
       TG.db.frame.h = expandedHeight()
     elseif main:GetHeight() >= MIN_EXPANDED_HEIGHT then
-      TG.db.frame.h = math.min(main:GetHeight(), 240)
+      TG.db.frame.h = math.min(main:GetHeight(), 420)
     end
   end
   main:SetHeight(minimized and MINIMIZED_HEIGHT or expandedHeight())
@@ -588,17 +588,17 @@ function TG:InitUI()
   State.main = main
   main:SetFrameStrata("MEDIUM")
   panel(main, 0.92)
-  local p = TG.db.frame or { point = "RIGHT", relPoint = "RIGHT", x = -40, y = 0, w = 200, h = 230 }
-  local savedHeight = math.min(p.h or 230, 240)
+  local p = TG.db.frame or { point = "RIGHT", relPoint = "RIGHT", x = -40, y = 0, w = 260, h = 280 }
+  local savedHeight = math.min(p.h or 280, 420)
   local minimized = p.minimized == true or (p.minimized == nil and savedHeight <= AUTO_MINIMIZE_HEIGHT)
   if minimized and TG.db and TG.db.frame then
     TG.db.frame.minimized = true
     if savedHeight <= AUTO_MINIMIZE_HEIGHT then
-      savedHeight = 230
+      savedHeight = 280
       TG.db.frame.h = savedHeight
     end
   end
-  main:SetWidth(math.min(p.w or 200, 210))
+  main:SetWidth(math.max(220, math.min(p.w or 260, 340)))
   main:SetHeight(minimized and MINIMIZED_HEIGHT or savedHeight)
   main:SetPoint(p.point or "RIGHT", UIParent, p.relPoint or "RIGHT", p.x or -40, p.y or 0)
   main:SetMovable(true)
