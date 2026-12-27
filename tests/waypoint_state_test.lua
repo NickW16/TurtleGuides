@@ -8,6 +8,7 @@ local function fresh()
     "src/classic/compat/ZoneData.lua",
     "src/classic/compat/Zone.lua",
     "src/classic/waypoint/Geometry.lua",
+    "src/classic/waypoint/Travel.lua",
     "src/classic/waypoint/State.lua"
   )
 end
@@ -40,12 +41,13 @@ return {
     env.eq(sameZone, true)
   end,
 
-  test_direction_holds_last_heading_without_data = function()
+  test_direction_returns_nil_without_data = function()
     local TG = fresh()
     TG.Arrow.State.set("Dun Morogh", 50, 60)
-    local dx, dy = TG.Arrow.State.direction()
-    env.eq(dx, 0)
-    env.eq(dy, -1)
+    local dx, dy, _, _, status = TG.Arrow.State.direction()
+    env.eq(dx, nil)
+    env.eq(dy, nil)
+    env.eq(status, "none")
   end,
 
   test_direction_reports_world_status = function()
@@ -201,8 +203,8 @@ return {
     TG.Arrow.State.set("Dun Morogh", 50, 60)
     local dx, dy, yards, sameZone, status = TG.Arrow.State.direction()
     env.eq(status, "travel")
-    env.eq(dx, 0)
-    env.eq(dy, -1)
+    env.eq(dx, nil)
+    env.eq(dy, nil)
     env.eq(yards, nil)
     env.eq(sameZone, true)
   end,
@@ -234,5 +236,22 @@ return {
     clock = clock + 0.2
     TG.Arrow.State.direction()
     env.eq(calls, 2)
+  end,
+
+  test_direction_uses_travel_handoff_for_wrong_zone = function()
+    local TG = fresh()
+    _G.GetZoneText = function()
+      return "Durotar"
+    end
+    _G.GetPlayerMapPosition = function()
+      return 0.5, 0.5
+    end
+    TG.Arrow.State.set("The Barrens", 44.0, 60.0)
+    local dx, dy, yards, sameZone, status = TG.Arrow.State.direction()
+    env.eq(sameZone, false)
+    env.eq(status, "travel")
+    env.eq(math.abs(dx - 0.8) < 0.01, true)
+    env.eq(math.abs(dy - 27.6) < 0.01, true)
+    env.eq(yards > 0, true)
   end,
 }

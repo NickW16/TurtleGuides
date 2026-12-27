@@ -108,7 +108,11 @@ function TG:GetStepGoto(step)
   local groups = stepGotoObjectives(step, gotos)
   for i, g in ipairs(gotos) do
     if groups[i] and not gotoObjectivesDone(self, groups[i]) then
-      return g.zone, g.x, g.y, g.text, g.radius, g.optional
+      local r = g.radius
+      if (not r or r <= 0) and groups[i] and table.getn(groups[i]) > 0 then
+        r = Shared.AREA_GOTO_RADIUS or 25
+      end
+      return g.zone, g.x, g.y, g.text, r, g.optional
     end
   end
   if not self._gotoIndex then
@@ -120,7 +124,11 @@ function TG:GetStepGoto(step)
     idx = table.getn(gotos)
   end
   local target = gotos[idx]
-  return target.zone, target.x, target.y, target.text, target.radius, target.optional
+  local r = target.radius
+  if (not r or r <= 0) and groups[idx] and table.getn(groups[idx]) > 0 then
+    r = Shared.AREA_GOTO_RADIUS or 25
+  end
+  return target.zone, target.x, target.y, target.text, r, target.optional
 end
 
 local function localPlayerPos()
@@ -163,12 +171,22 @@ local function isDynamicGoto(g)
   return g and g.radius and g.radius < 0
 end
 
-local function gotoRadius(g)
+local function gotoRadius(g, isArea)
   local r = g.radius or g.range
   if r and r > 0 then
     return r
   end
+  if r and r < 0 then
+    return 0
+  end
+  if isArea then
+    return Shared.AREA_GOTO_RADIUS or 25
+  end
   return Shared.DEFAULT_GOTO_RADIUS
+end
+
+local function gotoIsArea(groups, idx)
+  return groups and groups[idx] and table.getn(groups[idx]) > 0
 end
 
 local function reachedTable(self, stepKey)
@@ -304,18 +322,29 @@ function TG:CheckGotoAdvance()
     end
   end
 
-  selectNearestGoto(self, gotos, stepKey, idx, reached, groups)
-  idx = self._gotoIndex[stepKey] or idx
+  local hasObjectiveGroups = false
+  for i = 1, total do
+    if groups[i] then
+      hasObjectiveGroups = true
+      break
+    end
+  end
+  if hasObjectiveGroups then
+    selectNearestGoto(self, gotos, stepKey, idx, reached, groups)
+    idx = self._gotoIndex[stepKey] or idx
+  end
   local g = gotos[idx]
 
   local reachedIdx
+  local routeChain = not hasObjectiveGroups and total > 1
   for i, candidate in ipairs(gotos) do
     if groups[i] and not gotoObjectivesDone(self, groups[i]) then
       break
     end
-    if not reached[i] and not isDynamicGoto(candidate) then
+    local allow = (not routeChain) or i == idx
+    if allow and not reached[i] and not isDynamicGoto(candidate) then
       local d = gotoDistance(candidate)
-      if d and d <= gotoRadius(candidate) then
+      if d and d <= gotoRadius(candidate, gotoIsArea(groups, i)) then
         reachedIdx = i
         break
       end
@@ -369,7 +398,7 @@ function TG:CheckGotoAdvance()
   if not dist then
     return
   end
-  if dist > gotoRadius(g) then
+  if dist > gotoRadius(g, gotoIsArea(groups, idx)) then
     return
   end
 

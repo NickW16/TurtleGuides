@@ -87,6 +87,7 @@ src\classic\vendor\Icons.lua
 src\classic\vendor\Hooks.lua
 src\classic\vendor\Events.lua
 src\classic\waypoint\Geometry.lua
+src\classic\waypoint\Travel.lua
 src\classic\waypoint\State.lua
 src\classic\ui\Theme.lua
 src\classic\ui\State.lua

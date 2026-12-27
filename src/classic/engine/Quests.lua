@@ -65,6 +65,9 @@ function TG:QuestEvidenceConfidence(id, title)
     if rec and rec.inLog then
       return "confirmed"
     end
+    if self.ModernQuestCompleted and self:ModernQuestCompleted(numeric) == true then
+      return "confirmed"
+    end
   end
   local key = titleKey(title)
   if key then
@@ -235,6 +238,9 @@ function TG:GetQuestEvidence(id, title)
     if key and (ledger.confirmedTitles[key] or ledger.turnedInTitles[key]) then
       return { id = numericId, title = title, inLog = false, complete = false, turnedIn = true, logIndex = nil }
     end
+    if numericId and self.ModernQuestCompleted and self:ModernQuestCompleted(numericId) == true then
+      return { id = numericId, title = title, inLog = false, complete = false, turnedIn = true, logIndex = nil }
+    end
     return nil
   end
 
@@ -261,6 +267,14 @@ function TG:GetQuestEvidence(id, title)
     local numeric = tonumber(result.id)
     result.turnedIn = false
     if not result.inLog and (ledger.turnedIn[numeric] or ledger.accountTurnedIn[numeric]) then
+      result.turnedIn = true
+    end
+    if
+      not result.inLog
+      and not result.turnedIn
+      and self.ModernQuestCompleted
+      and self:ModernQuestCompleted(numeric) == true
+    then
       result.turnedIn = true
     end
   end

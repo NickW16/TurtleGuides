@@ -274,7 +274,7 @@ return {
     env.eq(TG:GetQuestEvidence(nil, "Foo").turnedIn, false)
   end,
 
-  test_modern_completed_api_is_not_used = function()
+  test_modern_completed_api_marks_quest_turned_in = function()
     local TG = fresh()
     TG.cdb = {}
     _G.C_QuestLog = {
@@ -282,8 +282,9 @@ return {
         return id == 42
       end,
     }
-    env.eq(TG:GetQuestEvidence(42), nil)
-    env.eq(TG:QuestEvidenceConfidence(42), nil)
+    local ev = TG:GetQuestEvidence(42)
+    env.eq(ev and ev.turnedIn, true)
+    env.eq(TG:QuestEvidenceConfidence(42), "confirmed")
   end,
 
   test_ledger_survives_id_lookup_errors = function()
