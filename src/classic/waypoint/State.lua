@@ -161,19 +161,27 @@ function State.sample()
     sameZone = zoneMatches(zone, target.zone)
   end
 
-  local dx, dy, yards, status
+  local dx, dy, yards, status, source
   if px and sameZone and not wrongInstance then
     dx, dy = target.x - px, target.y - py
     yards = math.sqrt(dx * dx + dy * dy) * 10
     status = mapSource or "map"
+    source = status
   else
     local handoff
+    local handoffSource
     if not sameZone and TG.Travel then
       if TG.Travel.PfQuestHandoff then
         handoff = TG.Travel.PfQuestHandoff(zone)
+        if handoff then
+          handoffSource = "pfquest"
+        end
       end
       if not handoff and TG.Travel.Handoff then
         handoff = TG.Travel.Handoff(zone, target.zone)
+        if handoff then
+          handoffSource = "handoff"
+        end
       end
     end
     if handoff then
@@ -182,12 +190,14 @@ function State.sample()
         dx, dy = handoff.x - curPx, handoff.y - curPy
         yards = math.sqrt(dx * dx + dy * dy) * 10
         status = "travel"
+        source = handoffSource
       elseif wx and not wrongInstance then
         local hx, hy = TG:ZoneWorldPos(zone, handoff.x, handoff.y)
         if hx then
           dx, dy = hx - wx, hy - wy
           yards = math.sqrt(dx * dx + dy * dy)
           status = "travel"
+          source = handoffSource
         end
       end
     end
@@ -195,6 +205,7 @@ function State.sample()
       dx, dy = tx - wx, ty - wy
       yards = math.sqrt(dx * dx + dy * dy)
       status = "world"
+      source = "world"
     end
     if not dx and wx and not wrongInstance then
       local centerX, centerY
@@ -208,11 +219,13 @@ function State.sample()
       if cx then
         dx, dy = cx - wx, cy - wy
         status = "travel"
+        source = "center"
       end
     end
     if not dx then
       dx, dy = nil, nil
       status = wrongInstance and "travel" or "none"
+      source = status
     end
   end
 
@@ -222,6 +235,7 @@ function State.sample()
     yards = yards,
     sameZone = sameZone,
     status = status,
+    source = source,
     zone = zone,
   }
   sampleTime = t
@@ -256,8 +270,25 @@ function State.debugLines()
     map = GetMapInfo() or ""
   end
   local s = State.sample()
+  local handoff
+  if
+    TG.Travel
+    and TG.Travel.Handoff
+    and zone ~= ""
+    and target.zone
+    and not (TG.ZoneMatches and TG:ZoneMatches(zone, target.zone))
+  then
+    handoff = TG.Travel.Handoff(zone, target.zone)
+  end
   local lines = {
-    "target zone=" .. tostring(target.zone) .. " x=" .. tostring(target.x) .. " y=" .. tostring(target.y),
+    "target zone="
+      .. tostring(target.zone)
+      .. " x="
+      .. tostring(target.x)
+      .. " y="
+      .. tostring(target.y)
+      .. " radius="
+      .. tostring(target.radius),
     "GetZoneText=" .. tostring(zone) .. " sub=" .. tostring(sub) .. " map=" .. tostring(map),
     "pfmap id=" .. tostring(pmapId) .. " pos=" .. tostring(ppx) .. "," .. tostring(ppy),
     "raw map pos=" .. tostring(rpx) .. "," .. tostring(rpy),
@@ -266,11 +297,19 @@ function State.debugLines()
     "target world=" .. tostring(tx) .. "," .. tostring(ty) .. " inst=" .. tostring(tinstance),
     "sameZone=" .. tostring(TG.IsInNamedZone and TG:IsInNamedZone(target.zone)),
   }
+  if handoff then
+    table.insert(
+      lines,
+      "handoff next=" .. tostring(handoff.nextZone) .. " x=" .. tostring(handoff.x) .. " y=" .. tostring(handoff.y)
+    )
+  end
   if s then
     table.insert(
       lines,
       "sample status="
         .. tostring(s.status)
+        .. " source="
+        .. tostring(s.source)
         .. " dx="
         .. tostring(s.dx)
         .. " dy="
