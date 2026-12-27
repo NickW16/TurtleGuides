@@ -211,6 +211,9 @@ for _, path in ipairs(files) do
             if lua50 and (code:match("%[=%[") or code:match("%]=%]")) then
               fail(errs, path, i, "Lua 5.1 long-string '[=[' in Lua 5.0 tree (classic/shared)")
             end
+            if lua50 and code:match("math%.huge") then
+              fail(errs, path, i, "Lua 5.1 math.huge in Lua 5.0 tree (classic/shared)")
+            end
 
             -- OnUpdate dispatcher without fatal/pcall safety
             if code:match('SetScript%("OnUpdate"') and code:match("function") then

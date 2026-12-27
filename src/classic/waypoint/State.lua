@@ -8,7 +8,7 @@ local DIRECTION_SAMPLE_INTERVAL = 0.1
 local target
 local lastDx, lastDy = 0, -1
 local sample
-local sampleTime = -math.huge
+local sampleTime = -1000000
 
 local function normalized(s)
   s = string.lower(tostring(s or ""))
@@ -100,7 +100,7 @@ end
 
 local function invalidateSample()
   sample = nil
-  sampleTime = -math.huge
+  sampleTime = -1000000
 end
 
 local clearWorldPosCache = TG.ClearWorldPosCache
