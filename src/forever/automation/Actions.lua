@@ -10,6 +10,10 @@ TG._lastAutoTurninQuest = TG._lastAutoTurninQuest or nil
 TG._autoTurninCooldown = 3
 
 local function autoOn()
+  -- quest auto accept/turn-in can trigger protected actions on Forever
+  if TG.isForever then
+    return false
+  end
   return TG.db and TG.db.autoTurnIn
 end
 
@@ -277,6 +281,9 @@ function TG:AutoSelectTaxiGossip()
   if not (TG.db and TG.db.autoTakeFlight) then
     return false
   end
+  if TG.isForever then
+    return false
+  end
   if IsShiftKeyDown and IsShiftKeyDown() then
     return false
   end
@@ -323,6 +330,9 @@ end
 
 function TG:AutoTakeFlight(step, el)
   if not (TG.db and TG.db.autoTakeFlight) then
+    return false
+  end
+  if TG.isForever then
     return false
   end
   if IsShiftKeyDown and IsShiftKeyDown() then
@@ -423,6 +433,10 @@ end
 
 function TG:AutoBuyVendor()
   if not (TG.db and TG.db.autoBuyVendor) then
+    return
+  end
+  -- disabled on Forever: merchant buy actions may be protected/taint-prone
+  if TG.isForever then
     return
   end
   if not MerchantFrame or not MerchantFrame:IsShown() then
