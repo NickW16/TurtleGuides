@@ -2,70 +2,78 @@ name: release
 
 on:
   push:
-    tags:
-      - "v*"
+    tags: ["v*"]
 
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+permissions:
+  contents: write
 
 jobs:
-  # version bumps and RELEASE.md are prepared before tagging; CI validates,
-  # packages, and publishes the release.
-  build:
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
+  release-classic:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Install Lua 5.1
         run: sudo apt-get update && sudo apt-get install -y lua5.1
-
       - uses: jdx/mise-action@v2
-
-      - name: Verify version matches tag
-        run: bash scripts/check-version.sh "${{ github.ref_name }}"
-
-      - name: Run checks
-        run: mise run check
-
-      - name: Read release notes
-        run: |
-          {
-            echo 'RELEASE_BODY<<EOF'
-            cat RELEASE.md
-            if [ -n "$(tail -c 1 RELEASE.md)" ]; then echo; fi
-            echo 'EOF'
-          } >> "$GITHUB_ENV"
-
-      - name: Package addon
+      - run: mise run check
+      - name: Package Classic
         run: |
           set -euo pipefail
-          name="TurtleGuides-${{ github.ref_name }}"
+          name="TurtleGuides-Classic-${GITHUB_REF_NAME}"
           mkdir -p dist/TurtleGuides
-          rsync -a ./ dist/TurtleGuides/ \
-            --exclude '.git' \
-            --exclude '.github' \
-            --exclude 'tests' \
-            --exclude 'tools' \
-            --exclude 'scripts' \
-            --exclude 'docs' \
-            --exclude 'archive' \
-            --exclude 'dist' \
-            --exclude 'mise.toml' \
-            --exclude 'stylua.toml' \
-            --exclude '.luacheckrc' \
-            --exclude 'CONTRIBUTING.md' \
-            --exclude 'RELEASE.md' \
-            --exclude '.gitignore'
-          (cd dist && zip -r "../${name}.zip" TurtleGuides)
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
+          cp TurtleGuides.toc dist/TurtleGuides/TurtleGuides.toc
+          while IFS= read -r line || [ -n "$line" ]; do
+            line=$(printf '%s' "$line" | tr -d '\r')
+            case "$line" in
+              ''|'##'*) continue ;;
+            esac
+            file=$(printf '%s' "$line" | tr '\\' '/')
+            mkdir -p "dist/TurtleGuides/$(dirname "$file")"
+            cp "$file" "dist/TurtleGuides/$file"
+          done < TurtleGuides.toc
+          cp -r Media dist/TurtleGuides/
+          cp README.md LICENSE NOTICE THIRD_PARTY_LICENSES.txt dist/TurtleGuides/
+          cd dist
+          zip -r "../${name}.zip" TurtleGuides
+          tar -czf "../${name}.tar.gz" TurtleGuides
+      - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: "TurtleGuides ${{ github.ref_name }}"
-          body: ${{ env.RELEASE_BODY }}
-          files: TurtleGuides-${{ github.ref_name }}.zip
-          draft: true
+          files: |
+            TurtleGuides-Classic-${{ github.ref_name }}.zip
+            TurtleGuides-Classic-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true
+
+  release-forever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - uses: jdx/mise-action@v2
+      - run: mise run check
+      - name: Package Forever
+        run: |
+          set -euo pipefail
+          name="TurtleGuides-Forever-${GITHUB_REF_NAME}"
+          mkdir -p dist/TurtleGuides
+          cp TurtleGuides-Forever.toc dist/TurtleGuides/TurtleGuides.toc
+          while IFS= read -r line || [ -n "$line" ]; do
+            line=$(printf '%s' "$line" | tr -d '\r')
+            case "$line" in
+              ''|'##'*) continue ;;
+            esac
+            file=$(printf '%s' "$line" | tr '\\' '/')
+            mkdir -p "dist/TurtleGuides/$(dirname "$file")"
+            cp "$file" "dist/TurtleGuides/$file"
+          done < TurtleGuides-Forever.toc
+          cp -r Media dist/TurtleGuides/
+          cp README.md LICENSE NOTICE THIRD_PARTY_LICENSES.txt dist/TurtleGuides/
+          cd dist
+          zip -r "../${name}.zip" TurtleGuides
+          tar -czf "../${name}.tar.gz" TurtleGuides
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            TurtleGuides-Forever-${{ github.ref_name }}.zip
+            TurtleGuides-Forever-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true

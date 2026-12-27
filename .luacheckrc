@@ -12,13 +12,13 @@ globals = {
   "GetActiveTitle", "GetBindLocation", "GetContainerItemCooldown", "GetContainerItemID",
   "GetContainerItemInfo", "GetContainerItemLink", "GetContainerNumSlots", "GetCursorInfo",
   "GetCursorPosition", "GetGossipActiveQuests", "GetGossipAvailableQuests", "GetGossipOptions",
-  "GetItemCooldown", "GetInventoryItemID", "GetInventoryItemLink", "GetItemInfo", "GetQuestLink",
+  "GetItemCooldown", "GetInventoryItemID", "GetInventoryItemLink", "GetItemIcon", "GetItemInfo", "GetQuestLink",
   "GetQuestLinkForLogIndex", "GetSpellCooldown",
   "GetLocale", "GetMapInfo", "GetMerchantItemInfo", "GetMerchantNumItems",
   "GetNumActiveQuests", "GetNumAvailableQuests", "GetNumQuestChoices",
   "GetNumQuestLeaderBoards", "GetNumQuestLogEntries", "GetPlayerFacing",
   "GetPlayerMapPosition", "GetQuestItemLink", "GetQuestLogLeaderBoard", "GetQuestLogTitle",
-  "GetQuestReward", "GetScreenHeight", "GetSpellInfo", "GetSubZoneText", "GetTime",
+  "GetQuestReward", "GetScreenHeight", "GetSpellInfo", "GetSpellTexture", "GetSubZoneText", "GetTime",
   "GetTitleText", "GetZoneText", "IsAltKeyDown", "IsControlKeyDown", "IsQuestCompletable",
   "IsShiftKeyDown", "NumTaxiNodes", "SelectActiveQuest", "SelectAvailableQuest",
   "SelectGossipActiveQuest", "SelectGossipAvailableQuest", "SelectGossipOption",
@@ -27,7 +27,7 @@ globals = {
   "UnitXPMax", "UseContainerItem",
 
   -- frames, constants, and implicit event variables
-  "C_Map", "C_QuestLog", "ClassTrainerFrame", "CreateVector2D", "DEFAULT_CHAT_FRAME",
+  "C_Container", "C_GossipInfo", "C_Item", "C_Map", "C_QuestLog", "C_Spell", "ClassTrainerFrame", "CreateVector2D", "DEFAULT_CHAT_FRAME",
   "GameFontHighlightSmall", "GameTooltip", "GetBindingAction", "GetCursorPosition",
   "INVSLOT_LAST_EQUIPPED", "MerchantFrame", "Minimap", "SetBinding", "ToggleDropDownMenu",
   "UIDropDownMenu_AddButton", "UIDropDownMenu_CreateInfo", "UIDropDownMenu_Initialize",
@@ -40,4 +40,4 @@ globals = {
   "TurtleGuidesDB", "pfDB", "pfDatabase", "pfQuest_history",
 }
 
-files["src/guides/*.lua"] = { ignore = { "613" }, max_line_length = false }
+files["src/shared/guides/*.lua"] = { ignore = { "613" }, max_line_length = false }

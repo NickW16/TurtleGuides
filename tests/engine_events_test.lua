@@ -3,7 +3,7 @@ local env, loadEngine = dofile("tests/engine_base.lua")
 return {
   test_engine_events_are_registered = function()
     loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local found = {}
     for _, event in ipairs(env.registered) do
       found[event] = true
@@ -18,7 +18,7 @@ return {
 
   test_player_login_seeds_quest_log = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     TG._questLogSeeded = false
     _G.event = "PLAYER_LOGIN"
     env.scripts.OnEvent()
@@ -27,7 +27,7 @@ return {
 
   test_trainer_signals_wait_until_dialog_closes = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local signals = {}
     TG.SignalManualAction = function(_, tag)
       table.insert(signals, tag)
@@ -42,7 +42,7 @@ return {
 
   test_trainer_step_advances_on_dialog_close = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local step = { elements = { { t = "cmd", tag = "train", args = {} } } }
     TG.currentGuide = { key = "k", steps = { step, { elements = {} } } }
     TG.currentStepIndex = 1
@@ -62,7 +62,7 @@ return {
 
   test_trainer_close_signals_even_without_show = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local signals = {}
     TG.SignalManualAction = function(_, tag)
       table.insert(signals, tag)
@@ -74,7 +74,7 @@ return {
 
   test_trainer_visibility_poll_signals_close = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local signals = {}
     TG.SignalManualAction = function(_, tag)
       table.insert(signals, tag)
@@ -95,7 +95,7 @@ return {
 
   test_trainer_close_clears_manual_nav_hold_and_completes = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     _G.UnitLevel = function()
       return 7
     end

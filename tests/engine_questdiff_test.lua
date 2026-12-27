@@ -2,7 +2,7 @@ local env = dofile("tests/env.lua")
 
 local function fresh()
   env.reset()
-  return env.load("src/Core.lua", "src/engine/QuestDiff.lua")
+  return env.load("src/classic/Core.lua", "src/classic/engine/QuestDiff.lua")
 end
 
 return {

@@ -61,7 +61,7 @@ return {
 
   test_resume_updater_respects_debounce = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local now = 10
     _G.GetTime = function()
       return now
@@ -101,7 +101,7 @@ return {
 
   test_step_cache_updater_refreshes_nearby_steps = function()
     local TG = loadEngine()
-    env.load("src/engine/Events.lua")
+    env.load("src/classic/engine/Events.lua")
     local steps = {}
     for i = 1, 10 do
       table.insert(steps, { elements = { { t = "text", text = "step " .. i } } })

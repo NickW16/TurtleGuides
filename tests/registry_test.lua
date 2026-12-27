@@ -2,7 +2,7 @@ local env = dofile("tests/env.lua")
 
 local function fresh()
   env.reset()
-  return env.load("src/Core.lua", "src/parser/Registry.lua")
+  return env.load("src/classic/Core.lua", "src/classic/parser/Registry.lua")
 end
 
 return {

@@ -4,12 +4,12 @@ return {
   test_context_uses_player_info = function()
     env.reset()
     local TG = env.load(
-      "src/Core.lua",
-      "src/core/Util.lua",
-      "src/core/Output.lua",
-      "src/core/State.lua",
-      "src/parser/Applies.lua",
-      "src/parser/Context.lua"
+      "src/classic/Core.lua",
+      "src/classic/core/Util.lua",
+      "src/classic/core/Output.lua",
+      "src/classic/core/State.lua",
+      "src/classic/parser/Applies.lua",
+      "src/classic/parser/Context.lua"
     )
     local ctx = TG.Parser.Context.player()
     env.eq(ctx.class, "MAGE")

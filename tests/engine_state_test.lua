@@ -3,7 +3,7 @@ local env = dofile("tests/env.lua")
 return {
   test_constants_are_exposed = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/engine/State.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/engine/State.lua")
     local Shared = TG.Engine.Shared
     env.eq(Shared.RECENT_ACCEPT_WINDOW, 2)
     env.eq(Shared.RESUME_DELAY, 0.5)
@@ -14,7 +14,7 @@ return {
 
   test_objective_helpers = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/engine/State.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/engine/State.lua")
     local Shared = TG.Engine.Shared
     local step = { elements = { { t = "cmd", tag = "accept" }, { t = "text", text = "hi" } } }
     env.eq(Shared.isObjectiveElement(step.elements[1]), true)

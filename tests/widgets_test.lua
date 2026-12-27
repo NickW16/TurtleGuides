@@ -3,7 +3,7 @@ local env = dofile("tests/env.lua")
 return {
   test_builders_create_frames = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/ui/Widgets.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/ui/Widgets.lua")
     local Widgets = TG.UI.Widgets
     local parent = { CreateFrame = nil }
     local button = Widgets.makeButton(parent, "Go", 0, 0, function() end)
@@ -20,7 +20,7 @@ return {
 
   test_short_text = function()
     env.reset()
-    local TG = env.load("src/Core.lua", "src/ui/Widgets.lua")
+    local TG = env.load("src/classic/Core.lua", "src/classic/ui/Widgets.lua")
     env.eq(TG.UI.Widgets.shortText("abcdef", 4), "a...")
   end,
 }

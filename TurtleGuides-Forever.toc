@@ -1,0 +1,102 @@
+## Interface: 16001
+## Interface-Camelot: 16001
+## Interface-Forever: 16001
+## Title: TurtleGuides
+## Notes: RXP-style leveling guides for Turtle WoW (Classic). Speedrun and Survival.
+## Author: TurtleGuides
+## Version: 0.2.0
+## SavedVariables: TurtleGuidesDB
+## SavedVariablesPerCharacter: TurtleGuidesCharDB
+## OptionalDeps: pfQuest, pfQuest-turtle
+
+src\forever\Core.lua
+src\forever\compat\Forever.lua
+src\forever\compat\Runtime.lua
+src\forever\core\Util.lua
+src\forever\compat\Text.lua
+src\forever\compat\ZoneData.lua
+src\forever\compat\Zone.lua
+src\forever\compat\Npc.lua
+src\forever\compat\QuestLog.lua
+src\forever\compat\Item.lua
+src\forever\core\Output.lua
+src\forever\core\State.lua
+src\forever\core\Events.lua
+src\forever\core\Commands.lua
+src\forever\core\Init.lua
+src\forever\parser\Applies.lua
+src\forever\parser\Context.lua
+src\forever\parser\Elements.lua
+src\forever\parser\Guide.lua
+src\forever\parser\Registry.lua
+src\shared\guides\HighElf-1-10.lua
+src\shared\guides\Human-1-10.lua
+src\shared\guides\DwarfGnome-1-10.lua
+src\shared\guides\NightElf-1-10.lua
+src\shared\guides\Undead-1-10.lua
+src\shared\guides\Goblin-1-10.lua
+src\shared\guides\OrcTroll-1-10.lua
+src\shared\guides\Tauren-1-10.lua
+src\shared\guides\Speedrun-Alliance-NightElf-1-10.lua
+src\shared\guides\Speedrun-Alliance-Human-1-13.lua
+src\shared\guides\Speedrun-Alliance-DwarfGnome-1-14.lua
+src\shared\guides\Speedrun-Alliance-11-20.lua
+src\shared\guides\Speedrun-Alliance-Mage-AoE-1-22.lua
+src\shared\guides\Speedrun-Alliance-Mage-1-12.lua
+src\shared\guides\Speedrun-Alliance-Mage-12-21.lua
+src\shared\guides\Speedrun-Horde-Durotar-1-12.lua
+src\shared\guides\Speedrun-Horde-Undead-1-14.lua
+src\shared\guides\Speedrun-Horde-Mulgore-1-12.lua
+src\shared\guides\Speedrun-Horde-Barrens-12-22.lua
+src\shared\guides\Speedrun-Horde-Mage-12-21.lua
+src\shared\guides\Speedrun-Era-Custom-1-60.lua
+src\shared\guides\Survival-Alliance-NightElf-1-10.lua
+src\shared\guides\Survival-Alliance-Human-1-13.lua
+src\shared\guides\Survival-Alliance-DwarfGnome-1-14.lua
+src\shared\guides\Survival-Alliance-NightElf-11-16.lua
+src\shared\guides\Survival-Alliance-11-20.lua
+src\shared\guides\Survival-Alliance-Hardcore-18-19-LochModan.lua
+src\shared\guides\Survival-Alliance-Hardcore-19-20-Redridge.lua
+src\shared\guides\Survival-Custom-1-60.lua
+src\shared\guides\Survival-Horde-Durotar-1-13.lua
+src\shared\guides\Survival-Horde-Undead-1-13.lua
+src\shared\guides\Survival-Horde-Mulgore-1-13.lua
+src\shared\guides\Survival-Horde-Silverpine-13-15.lua
+src\shared\guides\Survival-Horde-Barrens-15-23.lua
+src\shared\guides\Registry.lua
+src\shared\guides\Loader.lua
+src\shared\guides\Suggestions.lua
+src\forever\engine\State.lua
+src\forever\engine\QuestDiff.lua
+src\forever\engine\Quests.lua
+src\forever\engine\Conditions.lua
+src\forever\engine\Manual.lua
+src\forever\engine\Completion.lua
+src\forever\engine\Resume.lua
+src\forever\engine\Prereqs.lua
+src\forever\engine\Orphans.lua
+src\forever\engine\Goto.lua
+src\forever\engine\Navigation.lua
+src\forever\engine\Advance.lua
+src\forever\engine\Debug.lua
+src\forever\engine\Events.lua
+src\forever\engine\TargetMarker.lua
+src\forever\automation\Actions.lua
+src\forever\automation\Events.lua
+src\forever\vendor\Junk.lua
+src\forever\vendor\Icons.lua
+src\forever\vendor\Hooks.lua
+src\forever\vendor\Events.lua
+src\forever\waypoint\Geometry.lua
+src\forever\waypoint\State.lua
+src\forever\ui\Theme.lua
+src\forever\ui\State.lua
+src\forever\ui\Icons.lua
+src\forever\ui\Text.lua
+src\forever\ui\Scrollbar.lua
+src\forever\ui\Windows.lua
+src\forever\ui\Picker.lua
+src\forever\ui\Settings.lua
+src\forever\ui\Widgets.lua
+src\forever\ui\Arrow.lua
+src\forever\ui\Minimap.lua

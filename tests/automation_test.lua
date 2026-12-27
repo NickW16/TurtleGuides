@@ -3,7 +3,7 @@ local env, loadEngine = dofile("tests/engine_base.lua")
 return {
   test_auto_accept_quest = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua")
+    env.load("src/classic/automation/Actions.lua")
     TG.db = { autoTurnIn = true }
     local accepted = false
     _G.AcceptQuest = function()
@@ -15,7 +15,7 @@ return {
 
   test_auto_use_fires_once_per_step = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua")
+    env.load("src/classic/automation/Actions.lua")
     TG.db = { autoUseQuestItems = true }
     TG.currentStepIndex = 1
     TG.CurrentStep = function()
@@ -38,7 +38,7 @@ return {
 
   test_auto_take_flight_matches_taxi_node_name = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua")
+    env.load("src/classic/automation/Actions.lua")
     TG.db = { autoTakeFlight = true }
     _G.IsShiftKeyDown = function()
       return false
@@ -74,7 +74,7 @@ return {
 
   test_auto_take_flight_uses_inline_text_without_location_arg = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua")
+    env.load("src/classic/automation/Actions.lua")
     TG.db = { autoTakeFlight = true }
     _G.IsShiftKeyDown = function()
       return false
@@ -110,7 +110,7 @@ return {
 
   test_auto_select_taxi_gossip_for_flight_step = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua")
+    env.load("src/classic/automation/Actions.lua")
     TG.db = { autoTakeFlight = true }
     _G.IsShiftKeyDown = function()
       return false
@@ -135,7 +135,7 @@ return {
 
   test_taxi_open_captures_flight_step_before_auto_take = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua", "src/automation/Events.lua")
+    env.load("src/classic/automation/Actions.lua", "src/classic/automation/Events.lua")
     TG:InitAutomation()
     TG.db = { autoTakeFlight = true }
     _G.GetTime = function()
@@ -182,7 +182,7 @@ return {
 
   test_taxi_start_signals_captured_flight_step = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua", "src/automation/Events.lua")
+    env.load("src/classic/automation/Actions.lua", "src/classic/automation/Events.lua")
     TG:InitAutomation()
     TG.db = { autoTakeFlight = true }
     _G.GetTime = function()
@@ -216,7 +216,7 @@ return {
 
   test_taxi_close_signals_flight_path_step = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua", "src/automation/Events.lua")
+    env.load("src/classic/automation/Actions.lua", "src/classic/automation/Events.lua")
     TG:InitAutomation()
     TG.db = { autoTakeFlight = true }
     _G.GetTime = function()
@@ -240,7 +240,7 @@ return {
 
   test_turnin_cooldown = function()
     local TG = loadEngine()
-    env.load("src/automation/Actions.lua")
+    env.load("src/classic/automation/Actions.lua")
     local Actions = TG.Automation.Actions
     _G.GetTime = function()
       return 10

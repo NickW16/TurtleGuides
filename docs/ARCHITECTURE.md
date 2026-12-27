@@ -4,10 +4,11 @@
 
 TurtleGuides targets the 1.12.1 client and its Lua 5.0 based sandbox. The client lacks several Lua 5.1 functions, so `src/compat/Runtime.lua` installs the needed shims. The game owns the runtime, so the code follows its loading rules.
 
-- Only files listed in `TurtleGuides.toc` are loaded, in the order listed.
+- Only files listed in a `.toc` are loaded, in the order listed.
+- Two tocs are shipped: `TurtleGuides.toc` (Classic 11200) and `TurtleGuides-Forever.toc` (Forever 16001). Client-specific modules use `*.Forever.lua` variants selected by the forever toc; shared modules stay neutral.
 - All Lua lives under `src/`, and subfolders are allowed using backslash paths, for example `src\core\Util.lua`.
 - The client provides no `dofile`, `require`, `io`, or directory enumeration. There is no way to discover or load files at runtime.
-- Adding, removing, or reordering entries in the `.toc` requires a full client restart. Editing an already listed `.lua` file only needs `/reload`.
+- Adding, removing, or reordering entries in a `.toc` requires a full client restart. Editing an already listed `.lua` file only needs `/reload`.
 
 ## Shared state
 
@@ -44,7 +45,7 @@ The root stays flat. Code lives in `src/`, tests in `tests/`, and documentation 
 
 1. Create the file in the matching package under `src/` and attach its table to `TG`.
 2. Keep game API calls at the edges and pass context into pure logic.
-3. Add the file to `TurtleGuides.toc` after everything it depends on.
+3. Add the file to the relevant `.toc` files after everything it depends on. If the module is client-specific, add a `*.Forever.lua` variant and list each file in the matching toc.
 4. Add tests and register them in `tests/run.lua`.
 5. Run `mise run check`.
 6. Restart the client to pick up `.toc` changes before testing in game.

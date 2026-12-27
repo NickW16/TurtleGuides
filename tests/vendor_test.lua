@@ -5,7 +5,7 @@ local GREY = "|cff9d9d9d|Hitem:42::::::::::::|h[Poor Item]|h|r"
 return {
   test_grey_item_is_junk = function()
     local TG = loadEngine()
-    env.load("src/vendor/Junk.lua", "src/vendor/Icons.lua", "src/vendor/Hooks.lua")
+    env.load("src/classic/vendor/Junk.lua", "src/classic/vendor/Icons.lua", "src/classic/vendor/Hooks.lua")
     TG.cdb = { junk = {} }
     _G.GetContainerItemLink = function()
       return GREY
@@ -15,7 +15,7 @@ return {
 
   test_protected_item_is_not_junk = function()
     local TG = loadEngine()
-    env.load("src/vendor/Junk.lua", "src/vendor/Icons.lua", "src/vendor/Hooks.lua")
+    env.load("src/classic/vendor/Junk.lua", "src/classic/vendor/Icons.lua", "src/classic/vendor/Hooks.lua")
     TG.cdb = { junk = { [42] = false } }
     _G.GetContainerItemLink = function()
       return GREY
@@ -25,7 +25,7 @@ return {
 
   test_toggle_junk_item = function()
     local TG = loadEngine()
-    env.load("src/vendor/Junk.lua", "src/vendor/Icons.lua", "src/vendor/Hooks.lua")
+    env.load("src/classic/vendor/Junk.lua", "src/classic/vendor/Icons.lua", "src/classic/vendor/Hooks.lua")
     TG.cdb = { junk = {} }
     _G.GetContainerItemLink = function()
       return "|cffffffff|Hitem:99::::::::::::|h[Item]|h|r"
@@ -36,7 +36,7 @@ return {
 
   test_junk_count = function()
     local TG = loadEngine()
-    env.load("src/vendor/Junk.lua", "src/vendor/Icons.lua", "src/vendor/Hooks.lua")
+    env.load("src/classic/vendor/Junk.lua", "src/classic/vendor/Icons.lua", "src/classic/vendor/Hooks.lua")
     TG.cdb = { junk = {} }
     _G.GetContainerNumSlots = function(bag)
       if bag == 0 then

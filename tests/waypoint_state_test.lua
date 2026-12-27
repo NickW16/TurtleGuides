@@ -3,12 +3,12 @@ local env = dofile("tests/env.lua")
 local function fresh()
   env.reset()
   return env.load(
-    "src/Core.lua",
-    "src/compat/Runtime.lua",
-    "src/compat/ZoneData.lua",
-    "src/compat/Zone.lua",
-    "src/waypoint/Geometry.lua",
-    "src/waypoint/State.lua"
+    "src/classic/Core.lua",
+    "src/classic/compat/Runtime.lua",
+    "src/classic/compat/ZoneData.lua",
+    "src/classic/compat/Zone.lua",
+    "src/classic/waypoint/Geometry.lua",
+    "src/classic/waypoint/State.lua"
   )
 end
 
