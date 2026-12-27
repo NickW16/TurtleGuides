@@ -104,10 +104,17 @@ local function updatePointer()
     return
   end
   frame:Show()
+  local dx, dy = State.direction()
+  if dx == nil or dy == nil then
+    if pointer then
+      pointer:Hide()
+      rim:Hide()
+    end
+    return
+  end
   if pointer then
     pointer:Show()
   end
-  local dx, dy = State.direction()
   point(dx, dy)
 end
 

@@ -6,7 +6,6 @@ TG.Arrow.State = State
 
 local DIRECTION_SAMPLE_INTERVAL = 0.1
 local target
-local lastDx, lastDy = 0, -1
 local sample
 local sampleTime = -math.huge
 
@@ -117,7 +116,6 @@ end
 
 function State.set(zone, x, y, title, radius)
   TG:ClearWorldPosCache()
-  lastDx, lastDy = 0, -1
   if not zone or not x or not y then
     target = nil
     return
@@ -134,7 +132,6 @@ end
 function State.clear()
   target = nil
   TG:ClearWorldPosCache()
-  lastDx, lastDy = 0, -1
 end
 
 function State.get()
@@ -169,32 +166,54 @@ function State.sample()
     dx, dy = target.x - px, target.y - py
     yards = math.sqrt(dx * dx + dy * dy) * 10
     status = mapSource or "map"
-  elseif wx and tx and not wrongInstance then
-    dx, dy = tx - wx, ty - wy
-    yards = math.sqrt(dx * dx + dy * dy)
-    status = "world"
-  elseif wx and not wrongInstance then
-    local centerX, centerY
-    if TG.ZoneCenter then
-      centerX, centerY = TG:ZoneCenter(target.zone)
+  else
+    local handoff
+    if not sameZone and TG.Travel then
+      if TG.Travel.PfQuestHandoff then
+        handoff = TG.Travel.PfQuestHandoff(zone)
+      end
+      if not handoff and TG.Travel.Handoff then
+        handoff = TG.Travel.Handoff(zone, target.zone)
+      end
     end
-    local cx, cy
-    if centerX and centerY then
-      cx, cy = TG:ZoneWorldPos(target.zone, centerX, centerY)
+    if handoff then
+      local curPx, curPy = rawMapPos()
+      if curPx and curPy then
+        dx, dy = handoff.x - curPx, handoff.y - curPy
+        yards = math.sqrt(dx * dx + dy * dy) * 10
+        status = "travel"
+      elseif wx and not wrongInstance then
+        local hx, hy = TG:ZoneWorldPos(zone, handoff.x, handoff.y)
+        if hx then
+          dx, dy = hx - wx, hy - wy
+          yards = math.sqrt(dx * dx + dy * dy)
+          status = "travel"
+        end
+      end
     end
-    if cx then
-      dx, dy = cx - wx, cy - wy
-      status = "travel"
-    else
-      dx, dy = lastDx, lastDy
+    if not dx and wx and tx and not wrongInstance then
+      dx, dy = tx - wx, ty - wy
+      yards = math.sqrt(dx * dx + dy * dy)
+      status = "world"
+    end
+    if not dx and wx and not wrongInstance then
+      local centerX, centerY
+      if TG.ZoneCenter then
+        centerX, centerY = TG:ZoneCenter(target.zone)
+      end
+      local cx, cy
+      if centerX and centerY then
+        cx, cy = TG:ZoneWorldPos(target.zone, centerX, centerY)
+      end
+      if cx then
+        dx, dy = cx - wx, cy - wy
+        status = "travel"
+      end
+    end
+    if not dx then
+      dx, dy = nil, nil
       status = wrongInstance and "travel" or "none"
     end
-  else
-    dx, dy = lastDx, lastDy
-    status = wrongInstance and "travel" or "none"
-  end
-  if dx ~= 0 or dy ~= 0 then
-    lastDx, lastDy = dx, dy
   end
 
   sample = {
