@@ -89,7 +89,20 @@ function Icons.fromText(text)
   end
   local num = tonumber(token)
   if num then
-    return TG.ItemIcons and TG.ItemIcons[num] or nil
+    -- prefer native item icon when available; no bundled icon tables on Forever
+    if C_Item and type(C_Item.GetItemIconByID) == "function" then
+      local ok, texture = pcall(C_Item.GetItemIconByID, num)
+      if ok and texture then
+        return texture
+      end
+    end
+    if type(GetItemIcon) == "function" then
+      local ok, texture = pcall(GetItemIcon, num)
+      if ok and texture then
+        return texture
+      end
+    end
+    return nil
   end
   if string.find(token, "\\", 1, true) or string.find(token, "/", 1, true) then
     return token
@@ -102,14 +115,25 @@ function Icons.spell(id)
   if not num then
     return nil
   end
-  if TG.OctoWowIcons and TG.OctoWowIcons.spells[num] then
-    return TG.OctoWowIcons.spells[num]
+  if C_Spell and type(C_Spell.GetSpellTexture) == "function" then
+    local ok, texture = pcall(C_Spell.GetSpellTexture, num)
+    if ok and type(texture) == "string" and texture ~= "" then
+      return texture
+    end
   end
-  if not GetSpellInfo then
-    return nil
+  if type(GetSpellTexture) == "function" then
+    local ok, texture = pcall(GetSpellTexture, num)
+    if ok and type(texture) == "string" and texture ~= "" then
+      return texture
+    end
   end
-  local _, _, texture = GetSpellInfo(num)
-  return texture
+  if type(GetSpellInfo) == "function" then
+    local ok, _, _, texture = pcall(GetSpellInfo, num)
+    if ok and type(texture) == "string" and texture ~= "" then
+      return texture
+    end
+  end
+  return nil
 end
 
 function Icons.item(id)
@@ -117,18 +141,23 @@ function Icons.item(id)
   if not num then
     return nil
   end
-  if TG.OctoWowIcons and TG.OctoWowIcons.items[num] then
-    return TG.OctoWowIcons.items[num]
+  if C_Item and type(C_Item.GetItemIconByID) == "function" then
+    local ok, texture = pcall(C_Item.GetItemIconByID, num)
+    if ok and type(texture) == "string" and texture ~= "" then
+      return texture
+    end
   end
-  if TG.ItemIcons and TG.ItemIcons[num] then
-    return TG.ItemIcons[num]
+  if type(GetItemIcon) == "function" then
+    local ok, texture = pcall(GetItemIcon, num)
+    if ok and type(texture) == "string" and texture ~= "" then
+      return texture
+    end
   end
-  if not GetItemInfo then
-    return nil
-  end
-  local texture = select(9, GetItemInfo(num))
-  if type(texture) == "string" and texture ~= "" then
-    return texture
+  if type(GetItemInfo) == "function" then
+    local ok, _, _, _, _, _, _, _, _, texture = pcall(GetItemInfo, num)
+    if ok and type(texture) == "string" and texture ~= "" then
+      return texture
+    end
   end
   return nil
 end

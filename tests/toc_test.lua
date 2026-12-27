@@ -34,6 +34,12 @@ local function inSharedGuides(path)
   return path:match("^src/shared/guides/") ~= nil
 end
 
+-- classic-only shared data (not needed on Forever)
+local CLASSIC_ONLY_SHARED = {
+  ["src/shared/guides/ItemIcons.lua"] = true,
+  ["src/shared/guides/OctoWowIcons.lua"] = true,
+}
+
 local function isOldMixedPath(path)
   return path:match("^src/") and not inClassicTree(path) and not inForeverTree(path) and not inSharedGuides(path)
 end
@@ -69,13 +75,17 @@ return {
           error(path .. " must not be listed in TurtleGuides-Forever.toc", 2)
         end
       elseif inSharedGuides(path) or inForeverTree(path) then
-        if not listed[path] then
+        if CLASSIC_ONLY_SHARED[path] then
+          if listed[path] then
+            error(path .. " must not be listed in TurtleGuides-Forever.toc", 2)
+          end
+        elseif not listed[path] then
           error(path .. " is missing from TurtleGuides-Forever.toc", 2)
         end
       end
     end
     for path in pairs(listed) do
-      if inClassicTree(path) then
+      if inClassicTree(path) or CLASSIC_ONLY_SHARED[path] then
         error(path .. " must not be listed in TurtleGuides-Forever.toc", 2)
       end
     end
