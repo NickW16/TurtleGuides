@@ -98,12 +98,12 @@ for _, path in ipairs(files) do
               and not code:match("TG:CreateFrame%(")
               and not code:match("function TG:CreateFrame")
             then
-              if
-                path ~= "src/Core.lua"
-                and path ~= "src/compat/Forever.lua"
-                and path ~= "src/core/Events.lua"
-                and not path:match("^scripts/")
-              then
+              local is_core = path == "src/Core.lua" or path == "src/forever/Core.lua" or path == "src/classic/Core.lua"
+              local is_forever_boot = path == "src/compat/Forever.lua" or path == "src/forever/compat/Forever.lua"
+              local is_event_frame = path == "src/core/Events.lua"
+                or path == "src/forever/core/Events.lua"
+                or path == "src/classic/core/Events.lua"
+              if not is_core and not is_forever_boot and not is_event_frame and not path:match("^scripts/") then
                 fail(errs, path, i, "direct CreateFrame call; use TG:CreateFrame")
               end
             end
@@ -154,7 +154,8 @@ for _, path in ipairs(files) do
             end
 
             -- classic quest/map globals in forever-loaded files
-            if has(forever, path) and not path:match("^src/compat/") then
+            local in_forever = has(forever, path) or path:match("^src/forever/")
+            if in_forever and not path:match("^src/compat/") and not path:match("^src/forever/compat/") then
               local bad = {
                 "GetNumQuestLogEntries%(",
                 "GetQuestLogTitle%(",
@@ -181,8 +182,12 @@ for _, path in ipairs(files) do
             if
               code:match("C_Map%.GetPlayerMapPosition%(")
               and path ~= "src/Core.lua"
+              and path ~= "src/forever/Core.lua"
+              and path ~= "src/classic/Core.lua"
               and path ~= "src/waypoint/State.lua"
               and path ~= "src/waypoint/State.Forever.lua"
+              and path ~= "src/forever/waypoint/State.lua"
+              and path ~= "src/classic/waypoint/State.lua"
               and not path:match("^scripts/")
             then
               fail(errs, path, i, "direct C_Map.GetPlayerMapPosition call; use TG:PlayerMapXY()")
@@ -192,6 +197,8 @@ for _, path in ipairs(files) do
             if
               (code:match("^%s*ContainerFrameItemButton_OnClick%s*=") or code:match("^%s*UseContainerItem%s*="))
               and path ~= "src/vendor/Hooks.lua"
+              and path ~= "src/forever/vendor/Hooks.lua"
+              and path ~= "src/classic/vendor/Hooks.lua"
             then
               fail(errs, path, i, "global override of protected Blizzard handler (taint risk)")
             end
