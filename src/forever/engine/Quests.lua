@@ -36,11 +36,6 @@ function Quests.canReadQuestIds()
     if ok and type(count) == "number" then
       n = count
     end
-  elseif type(GetNumQuestLogEntries) == "function" then
-    local ok, count = pcall(GetNumQuestLogEntries)
-    if ok and type(count) == "number" then
-      n = count
-    end
   end
   if n == 0 then
     return false
@@ -157,11 +152,6 @@ function TG:RefreshQuestLedger()
     if okCount and type(count) == "number" then
       n = count
     end
-  elseif type(GetNumQuestLogEntries) == "function" then
-    local okCount, count = pcall(GetNumQuestLogEntries)
-    if okCount and type(count) == "number" then
-      n = count
-    end
   end
   for i = 1, n do
     local title, isHeader, isComplete
@@ -171,11 +161,6 @@ function TG:RefreshQuestLedger()
         title = info.title
         isHeader = info.isHeader
         isComplete = info.isComplete
-      end
-    elseif type(GetQuestLogTitle) == "function" then
-      local okTitle, t, _, _, hdr, _, comp = pcall(GetQuestLogTitle, i)
-      if okTitle then
-        title, isHeader, isComplete = t, hdr, comp
       end
     end
     if title and not isHeader then
@@ -447,11 +432,6 @@ function TG:GetQuestLogIdByTitle(title)
     if ok and type(count) == "number" then
       n = count
     end
-  elseif type(GetNumQuestLogEntries) == "function" then
-    local ok, count = pcall(GetNumQuestLogEntries)
-    if ok and type(count) == "number" then
-      n = count
-    end
   end
   for i = 1, n do
     local t, isHeader
@@ -459,11 +439,6 @@ function TG:GetQuestLogIdByTitle(title)
       local okInfo, info = pcall(C_QuestLog.GetInfo, i)
       if okInfo and type(info) == "table" then
         t, isHeader = info.title, info.isHeader
-      end
-    elseif type(GetQuestLogTitle) == "function" then
-      local okT, titleV, _, _, hdr = pcall(GetQuestLogTitle, i)
-      if okT then
-        t, isHeader = titleV, hdr
       end
     end
     if not isHeader and t and string.lower(TG.stripCodes and TG.stripCodes(t) or t) == want then
@@ -515,11 +490,6 @@ function TG:OnQuestAccepted(questLogIndex)
       local okInfo, info = pcall(C_QuestLog.GetInfo, idx)
       if okInfo and type(info) == "table" then
         title = info.title
-      end
-    elseif type(GetQuestLogTitle) == "function" then
-      local okT, t = pcall(GetQuestLogTitle, idx)
-      if okT then
-        title = t
       end
     end
     if self.GetQuestIdsForLogIndex then
@@ -589,30 +559,36 @@ end
 local function snapshotQuestLog(self)
   local rows = {}
   local n = 0
-  if GetNumQuestLogEntries then
-    local ok, count = pcall(GetNumQuestLogEntries)
+  if C_QuestLog and type(C_QuestLog.GetNumQuestLogEntries) == "function" then
+    local ok, count = pcall(C_QuestLog.GetNumQuestLogEntries)
     if ok and type(count) == "number" then
       n = count
     end
   end
   for i = 1, n do
-    if GetQuestLogTitle then
-      local ok, title, _, _, isHeader, _, isComplete = pcall(GetQuestLogTitle, i)
-      local key = ok and title and not isHeader and titleKey(TG.stripCodes and TG.stripCodes(title) or title)
-      if key then
-        local ids = {}
-        if self.GetQuestIdsForLogIndex then
-          local okIds, found = pcall(self.GetQuestIdsForLogIndex, self, i)
-          if okIds then
-            ids = found or {}
-          end
-        end
-        rows[key] = {
-          title = title,
-          ids = ids,
-          complete = isComplete == 1 or isComplete == -1,
-        }
+    local title, isHeader, isComplete
+    if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
+      local okInfo, info = pcall(C_QuestLog.GetInfo, i)
+      if okInfo and type(info) == "table" then
+        title = info.title
+        isHeader = info.isHeader
+        isComplete = info.isComplete
       end
+    end
+    local key = title and not isHeader and titleKey(TG.stripCodes and TG.stripCodes(title) or title)
+    if key then
+      local ids = {}
+      if self.GetQuestIdsForLogIndex then
+        local okIds, found = pcall(self.GetQuestIdsForLogIndex, self, i)
+        if okIds then
+          ids = found or {}
+        end
+      end
+      rows[key] = {
+        title = title,
+        ids = ids,
+        complete = isComplete == 1 or isComplete == -1 or isComplete == true,
+      }
     end
   end
   return rows

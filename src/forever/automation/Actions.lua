@@ -278,53 +278,7 @@ function TG:ClearAutoFlight()
 end
 
 function TG:AutoSelectTaxiGossip()
-  if not (TG.db and TG.db.autoTakeFlight) then
-    return false
-  end
-  if TG.isForever then
-    return false
-  end
-  if IsShiftKeyDown and IsShiftKeyDown() then
-    return false
-  end
-  if not currentStepWantsTaxi() then
-    return false
-  end
-  -- modern C_GossipInfo path
-  if C_GossipInfo and type(C_GossipInfo.GetOptions) == "function" then
-    local ok, options = pcall(C_GossipInfo.GetOptions)
-    if ok and type(options) == "table" then
-      for _, option in ipairs(options) do
-        local kind = option.type or option.icon
-        local isTaxi = (kind == "taxi" or kind == 132057)
-        if isTaxi and option.gossipOptionID and type(C_GossipInfo.SelectOption) == "function" then
-          pcall(C_GossipInfo.SelectOption, option.gossipOptionID)
-          return true
-        end
-      end
-    end
-  end
-  if not GetGossipOptions then
-    return false
-  end
-  local options = { GetGossipOptions() }
-  for i = 1, table.getn(options) - 1, 2 do
-    local kind = options[i + 1]
-    if kind and string.lower(tostring(kind)) == "taxi" then
-      if SelectGossipOption then
-        SelectGossipOption((i + 1) / 2)
-      end
-      return true
-    end
-  end
-  for i, option in ipairs(options) do
-    if type(option) == "table" and (option.type == "taxi" or option.icon == 132057) then
-      if SelectGossipOption then
-        SelectGossipOption(i)
-      end
-      return true
-    end
-  end
+  -- no native/safe taxi-gossip automation on Forever yet
   return false
 end
 

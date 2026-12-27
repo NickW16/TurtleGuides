@@ -14,41 +14,29 @@ local function numEntries()
     if ok and type(n) == "number" then
       return n
     end
-  end
-  if type(GetNumQuestLogEntries) == "function" then
-    local ok, n = pcall(GetNumQuestLogEntries)
-    if ok and type(n) == "number" then
-      return n
+    -- some clients return (numEntries, numQuests)
+    if ok and type(n) == "table" and type(n.numEntries) == "number" then
+      return n.numEntries
     end
   end
   return 0
 end
 
 local function questInfo(index)
-  if C_QuestLog and type(C_QuestLog.GetInfo) == "function" then
-    local ok, info = pcall(C_QuestLog.GetInfo, index)
-    if ok and type(info) == "table" then
-      return {
-        title = asString(info.title),
-        level = info.level,
-        isHeader = info.isHeader and true or false,
-        questID = tonumber(info.questID),
-      }
-    end
+  if not (C_QuestLog and type(C_QuestLog.GetInfo) == "function") then
+    return nil
   end
-  if type(GetQuestLogTitle) == "function" then
-    local ok, title, level, _, isHeader, _, isComplete, questID = pcall(GetQuestLogTitle, index)
-    if ok and title then
-      return {
-        title = asString(title),
-        level = level,
-        isHeader = isHeader and true or false,
-        questID = tonumber(questID),
-        complete = isComplete,
-      }
-    end
+  local ok, info = pcall(C_QuestLog.GetInfo, index)
+  if not (ok and type(info) == "table") then
+    return nil
   end
-  return nil
+  local qid = tonumber(info.questID)
+  return {
+    title = asString(info.title),
+    level = info.level,
+    isHeader = info.isHeader and true or false,
+    questID = qid,
+  }
 end
 
 local function questIdForIndex(index)
@@ -96,13 +84,7 @@ function TG:ModernQuestCompleted(id)
       return value == true
     end
   end
-  local flagged = _G.IsQuestFlaggedCompleted
-  if type(flagged) == "function" then
-    local ok, value = pcall(flagged, id)
-    if ok then
-      return value == true
-    end
-  end
+  -- no classic fallback; availability depends on client
   return nil
 end
 
@@ -170,9 +152,6 @@ function TG:IsQuestComplete(title)
       return done == true
     end
   end
-  if info and info.complete ~= nil then
-    return info.complete == 1 or info.complete == true
-  end
   return nil
 end
 
@@ -182,34 +161,26 @@ local function objectivesForIndex(index)
     return nil
   end
   local qid = questIdForIndex(index)
-  if qid and C_QuestLog and type(C_QuestLog.GetQuestObjectives) == "function" then
-    local ok, list = pcall(C_QuestLog.GetQuestObjectives, qid)
-    if ok and type(list) == "table" then
-      local objectives = {}
-      for j, obj in ipairs(list) do
-        if type(obj) == "table" then
-          objectives[j] = {
-            text = asString(obj.text),
-            type = obj.type,
-            done = obj.finished == true or obj.done == true or obj.complete == true,
-          }
-        else
-          objectives[j] = { text = asString(obj), type = nil, done = false }
-        end
-      end
-      return objectives
+  if not (qid and C_QuestLog and type(C_QuestLog.GetQuestObjectives) == "function") then
+    return nil
+  end
+  local ok, list = pcall(C_QuestLog.GetQuestObjectives, qid)
+  if not (ok and type(list) == "table") then
+    return nil
+  end
+  local objectives = {}
+  for j, obj in ipairs(list) do
+    if type(obj) == "table" then
+      objectives[j] = {
+        text = asString(obj.text),
+        type = obj.type,
+        done = obj.finished == true or obj.done == true or obj.complete == true,
+      }
+    else
+      objectives[j] = { text = asString(obj), type = nil, done = false }
     end
   end
-  if type(GetNumQuestLeaderBoards) == "function" and type(GetQuestLogLeaderBoard) == "function" then
-    local objectives = {}
-    local n = GetNumQuestLeaderBoards(index)
-    for j = 1, (tonumber(n) or 0) do
-      local text, objType, finished = GetQuestLogLeaderBoard(j, index)
-      objectives[j] = { text = text, type = objType, done = finished and true or false }
-    end
-    return objectives
-  end
-  return nil
+  return objectives
 end
 
 local OBJECTIVE_STOP_WORDS = {

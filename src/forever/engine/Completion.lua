@@ -120,11 +120,6 @@ function TG:DetectElementDone(el)
               return fin and true or false
             end
           end
-        elseif type(GetQuestLogLeaderBoard) == "function" then
-          local okLb, _, _, finished = pcall(GetQuestLogLeaderBoard, objNum, logIdx)
-          if okLb and finished ~= nil then
-            return finished and true or false
-          end
         end
         return nil
       end
@@ -133,11 +128,6 @@ function TG:DetectElementDone(el)
         local okInfo, info = pcall(C_QuestLog.GetInfo, logIdx)
         if okInfo and type(info) == "table" then
           isComplete = info.isComplete
-        end
-      elseif type(GetQuestLogTitle) == "function" then
-        local okT, _, _, _, _, _, c = pcall(GetQuestLogTitle, logIdx)
-        if okT then
-          isComplete = c
         end
       end
       if isComplete == 1 or isComplete == true then
@@ -171,11 +161,6 @@ function TG:DetectElementDone(el)
             local okInfo, info = pcall(C_QuestLog.GetInfo, idx)
             if okInfo and type(info) == "table" then
               isComplete = info.isComplete
-            end
-          elseif type(GetQuestLogTitle) == "function" then
-            local okT, _, _, _, _, _, c = pcall(GetQuestLogTitle, idx)
-            if okT then
-              isComplete = c
             end
           end
           if isComplete == 1 or isComplete == true then
