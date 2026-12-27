@@ -452,7 +452,13 @@ function TG:GetQuestLogIdByTitle(title)
 end
 
 function TG:OnQuestTurninDialog()
-  local title = GetTitleText and GetTitleText() or nil
+  local title = nil
+  if type(GetTitleText) == "function" then
+    local ok, v = pcall(GetTitleText)
+    if ok then
+      title = v
+    end
+  end
   if not title or title == "" then
     return
   end
@@ -466,7 +472,13 @@ end
 
 function TG:OnQuestFinished()
   local now = GetTime and GetTime() or 0
-  local title = GetTitleText and GetTitleText() or nil
+  local title = nil
+  if type(GetTitleText) == "function" then
+    local ok, v = pcall(GetTitleText)
+    if ok then
+      title = v
+    end
+  end
   local candidate = title and self._turninCandidates[title] or nil
   if candidate then
     candidate.closedAt = now
