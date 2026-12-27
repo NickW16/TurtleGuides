@@ -549,9 +549,9 @@ local function applyMinimizeVisual(main, minimized)
 end
 
 local function expandedHeight()
-  local h = tonumber(TG.db and TG.db.frame and TG.db.frame.h) or 280
+  local h = tonumber(TG.db and TG.db.frame and TG.db.frame.h) or 300
   if h < MIN_EXPANDED_HEIGHT then
-    return 280
+    return 300
   end
   return math.min(h, 420)
 end
@@ -588,17 +588,30 @@ function TG:InitUI()
   State.main = main
   main:SetFrameStrata("MEDIUM")
   panel(main, 0.92)
-  local p = TG.db.frame or { point = "RIGHT", relPoint = "RIGHT", x = -40, y = 0, w = 260, h = 280 }
-  local savedHeight = math.min(p.h or 280, 420)
+  local p = TG.db.frame or { point = "RIGHT", relPoint = "RIGHT", x = -40, y = 0, w = 300, h = 300 }
+  -- migrate old tiny defaults to larger Forever defaults
+  if (tonumber(p.w) or 0) > 0 and (tonumber(p.w) or 0) <= 220 then
+    p.w = 300
+    if TG.db and TG.db.frame then
+      TG.db.frame.w = 300
+    end
+  end
+  if (tonumber(p.h) or 0) > 0 and (tonumber(p.h) or 0) <= 250 then
+    p.h = 300
+    if TG.db and TG.db.frame then
+      TG.db.frame.h = 300
+    end
+  end
+  local savedHeight = math.min(p.h or 300, 420)
   local minimized = p.minimized == true or (p.minimized == nil and savedHeight <= AUTO_MINIMIZE_HEIGHT)
   if minimized and TG.db and TG.db.frame then
     TG.db.frame.minimized = true
     if savedHeight <= AUTO_MINIMIZE_HEIGHT then
-      savedHeight = 280
+      savedHeight = 300
       TG.db.frame.h = savedHeight
     end
   end
-  main:SetWidth(math.max(220, math.min(p.w or 260, 340)))
+  main:SetWidth(math.max(240, math.min(p.w or 300, 380)))
   main:SetHeight(minimized and MINIMIZED_HEIGHT or savedHeight)
   main:SetPoint(p.point or "RIGHT", UIParent, p.relPoint or "RIGHT", p.x or -40, p.y or 0)
   main:SetMovable(true)
