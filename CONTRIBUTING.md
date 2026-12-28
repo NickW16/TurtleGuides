@@ -81,7 +81,7 @@ It checks formatting, lints, and runs the tests without modifying anything. Use 
    bash scripts/bump-version.sh X.Y.Z
    ```
 
-   This updates `TurtleGuides.toc`, `src/Core.lua`, `src/ui/Picker.lua`, and `tests/docked_settings_test.lua`.
+   This updates `TurtleGuides.toc`, `TurtleGuides-Forever.toc`, `src/classic/Core.lua`, `src/forever/Core.lua`, `src/classic/ui/Picker.lua`, `src/forever/ui/Picker.lua`, and `tests/docked_settings_test.lua`.
 
 4. Verify:
 
@@ -94,7 +94,7 @@ It checks formatting, lints, and runs the tests without modifying anything. Use 
 
    ```sh
    git switch -c chore/release-X.Y.Z
-   git add RELEASE.md TurtleGuides.toc src/Core.lua src/ui/Picker.lua tests/docked_settings_test.lua
+   git add RELEASE.md TurtleGuides.toc TurtleGuides-Forever.toc src/classic/Core.lua src/forever/Core.lua src/classic/ui/Picker.lua src/forever/ui/Picker.lua tests/docked_settings_test.lua
    git commit -m "chore(release): X.Y.Z"
    git push -u origin chore/release-X.Y.Z
    ```
